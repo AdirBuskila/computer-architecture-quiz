@@ -1,0 +1,679 @@
+{
+ "examCode": "20A-C",
+ "examLabel": "2020 סמסטר א' מועד ג'",
+ "year": 2020,
+ "examDate": "1.6.2020",
+ "sourceFile": "20A-C exam",
+ "contexts": {
+  "c1": {
+   "kind": "text",
+   "title": "נתוני שאלה 1",
+   "text": "במחשב עם זיכרון 4GB (BYTE addressable), החל מכתובת `22002020H` נמצאים הנתונים `x, y` שהוגדרו (ערך דצימלי):\n```c\nint   x = -202;    // word signed integer\nfloat y = -202.0;  // floating point single precision\n```\nייצוג המספרים: LITTLE ENDIAN."
+  },
+  "c4": {
+   "kind": "text",
+   "title": "נתוני שאלה 4",
+   "text": "במחשב עם זיכרון 4GB (BYTE addressable) יש DATA CACHE בגודל כולל 1K bytes המחולק לשמונה BLOCK-ים.\n```c\nfloat res[120];     // every item is 32 bits\n...\nint k;\nfor (k=0; k < 120; k++)\n{\n  if (res[k] > 2200.0) printf (\"\\n OK \");\n  else printf (\"\\n NO\");\n}\n```\nלפני ביצוע הלולאה ה-CACHE ריק, וכתובת ההתחלה של המערך `res` היא `22002020H`."
+  },
+  "c5": {
+   "kind": "code",
+   "title": "קטע התוכנית של שאלה 5",
+   "code": "#define N 120\nvoid main ()\n{\n  int a [N], b [N], c [N], d [N], sumcd [N], difcd [N];\n  int i, j, suma = 0, sumb = 0;\n  ...\n  for (i=0; i<N; i++)\n  {\n    suma += a[i];\n    sumb += b[i];\n    sumcd[i] = c[i] + d[i];\n    difcd[i] = c[i] - d[i];\n  }\n  ...\n  suma = suma/N;\n  sumb = sumb/N;\n  ...\n  printf (\"\\n suma = %d \", suma);\n  printf (\"\\n sumb = %d \", sumb);\n}"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "number_rep",
+   "points": 10,
+   "question": "כתבו את תוכן הזיכרון (בקוד HEX או בבינארי) בהתאם לערכים של `x` ו-`y`. יש להוסיף כתובות לטבלה לפי הצורך.\n```\nAddress (hex)  22002020  22002021  ...\nData (hex)     ...       ...       ...\n```",
+   "solution": "מניחים ש-`word` הוא 16 סיביות (כמו בשאר המבחנים בקורס) ו-`y` נשמר מיד אחרי `x`.\n**x:** $202 = 00CA_{16}$, ומשלים ל-2: `FF36`.\n**y:** $202 = 11001010_2 = 1.100101_2 \\cdot 2^7$. סימן 1, אקספוננט מוטה $134=10000110_2$, ולכן `y = C34A0000`.\n```\nAddress  22002020 22002021 22002022 22002023 22002024 22002025\nData     36       FF       00       00       4A       C3\nvar      x        x        y        y        y        y\n```",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "x = FF36",
+     "points": 3
+    },
+    {
+     "text": "y = C34A0000",
+     "points": 4
+    },
+    {
+     "text": "LITTLE ENDIAN בכתובות עוקבות",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשמור את הבית העליון בכתובת הנמוכה.",
+    "לשכוח את ה-1 המובלע במנטיסה."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "כתבו את `x` כ-4 ספרות hex.",
+     "accept": [
+      "ff36",
+      "ff36h",
+      "0xff36"
+     ],
+     "normalize": "lower",
+     "explain": "$10000_{16}-00CA_{16}=FF36_{16}$."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את `y` כ-8 ספרות hex.",
+     "accept": [
+      "c34a0000",
+      "c34a0000h",
+      "0xc34a0000"
+     ],
+     "normalize": "lower",
+     "explain": "סימן 1, אקספוננט 134, מנטיסה 100101."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה בית נמצא בכתובת `22002024`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`4A`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`C3`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`36`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "בתי `y` לפי הסדר: `00 00 4A C3`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 10,
+   "question": "הניחו שיש לשדר את הנתון `x` באמצעות תקשורת טורית.\n- כתבו את סדרת הסיביות שיש לשלוח בתקשורת USB (פורמט NRZI). הסבירו מתי ולמה יש צורך בהוספת סיבית (STUFFED BIT).\n- כתבו את סדרת הסיביות שיש לשלוח בתקשורת I²C על ידי ה-MASTER ל-SLAVE בכתובת `H22`.",
+   "solution": "**USB:** שולחים את `36` ואחריו `FF`, כל בית LSB ראשון; רמת התחלה 1.\n```\nDATA (LSB first)       01101100 11111111\nwith stuffed bit       01101100 11111101 1\nNRZI (start level 1)   00011101 11111100 0\n```\n**STUFFED BIT:** אחרי שש `1` רצופות מוסיפים `0`. ב-NRZI אחדות לא משנות את הקו, ובלי מעבר המקלט מאבד סנכרון.\n**I²C:** `22H` קטן מ-128, ולכן כתובת של 7 סיביות `0100010` וסיבית `W = 0`. MSB ראשון, הבית `FF` ואחריו `36` (אותו סדר בתים כמו בפתרונות הקורס):\n```\nS 01000100 A 11111111 A 00110110 A P\n```",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "DATA ב-LSB first",
+     "points": 2
+    },
+    {
+     "text": "STUFFED BIT והסבר",
+     "points": 3
+    },
+    {
+     "text": "NRZI",
+     "points": 2
+    },
+    {
+     "text": "רצף I2C",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשלוח MSB ראשון ב-USB.",
+    "להשתמש בכתובת של 10 סיביות כשהכתובת נכנסת ב-7."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "כתבו את סיביות הנתון ב-USB אחרי ה-STUFFED BIT (ללא רווחים).",
+     "accept": [
+      "01101100111111011",
+      "01101100 11111101 1"
+     ],
+     "normalize": "lower",
+     "explain": "0 נוסף אחרי שש אחדות."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את אות ה-NRZI (רמת התחלה 1, ללא רווחים).",
+     "accept": [
+      "00011101111111000",
+      "00011101 11111100 0"
+     ],
+     "normalize": "lower",
+     "explain": "0 הופך, 1 משאיר."
+    },
+    {
+     "type": "text",
+     "prompt": "מהו הבית הראשון ב-I²C (כתובת וסיבית W)?",
+     "accept": [
+      "01000100"
+     ],
+     "normalize": "lower",
+     "explain": "`0100010` ואחריה `0`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c1"
+  },
+  {
+   "num": 2,
+   "kind": "code",
+   "topic": "basic_prog",
+   "points": 12,
+   "question": "עבור המחשב הבסיסי מסוג HARDWIRED או עבור מחשב MIPS (לבחירתכם), כתבו קטע תוכנית להחלפת תוכן הזיכרון בערך המוחלט שלו. כל הכתובות לבחירתכם.",
+   "solution": "בוחרים במחשב הבסיסי, ובבלוק של 10 מספרים החל מכתובת `300H`.\n```asm\n        ORG 100\n        LDA ADR         / address of the first number\n        STA PTR\n        LDA M10\n        STA CNT         / counter = -10\nLOOP,   LDA PTR I       / AC = current number\n        SNA             / skip if negative\n        BUN NEXT        / non-negative: nothing to do\n        CMA\n        INC             / AC = -AC\n        STA PTR I\nNEXT,   ISZ PTR\n        ISZ CNT         / skip when the counter reaches 0\n        BUN LOOP\n        HLT\nADR,    HEX 300\nPTR,    HEX 0\nM10,    DEC -10\nCNT,    HEX 0\n        END\n```\nלכל מספר שלילי מחשבים משלים ל-2 (`CMA`, `INC`) וכותבים חזרה. (`8000H`, כלומר $-32768$, נשאר כפי שהוא, כי אין לו ערך מוחלט ב-16 סיביות.)",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "מצביע ומונה ואתחולם",
+     "points": 3
+    },
+    {
+     "text": "בדיקת סימן",
+     "points": 3
+    },
+    {
+     "text": "שלילה וכתיבה חזרה",
+     "points": 3
+    },
+    {
+     "text": "קידום המצביע וסגירת הלולאה",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח `ISZ PTR` ולטפל 10 פעמים באותו תא.",
+    "לבלבל בין `SPA` ל-`SNA`: `SNA` מדלגת כשהמספר שלילי."
+   ],
+   "steps": [
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את ההוראה החסרה.",
+     "lines": [
+      "LOOP, LDA PTR I",
+      "___",
+      "BUN NEXT",
+      "CMA",
+      "INC",
+      "STA PTR I"
+     ],
+     "blankIndex": 1,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "SNA"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "SPA"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "SZA"
+      }
+     ],
+     "correctId": "a",
+     "explain": "מספר שלילי מדלג על `BUN NEXT` ומגיע לשלילה.",
+     "code": true
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את שלבי השלילה של מספר שלילי.",
+     "lines": [
+      "LDA PTR I",
+      "CMA",
+      "INC",
+      "STA PTR I"
+     ],
+     "explain": "טעינה, משלים ל-1, הוספת 1, שמירה.",
+     "code": true
+    },
+    {
+     "type": "findbug",
+     "prompt": "איזו שורה שגויה?",
+     "lines": [
+      "CMA",
+      "INC",
+      "STA PTR",
+      "ISZ PTR",
+      "ISZ CNT",
+      "BUN LOOP"
+     ],
+     "bugIndex": 2,
+     "explain": "חסר `I`: התוצאה תדרוס את המצביע במקום את הנתון.",
+     "code": true
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "io_interrupts",
+   "points": 8,
+   "question": "הניחו שהמעבד מקבל פסיקה בזמן ביצוע התוכנית. הסבירו בקצרה את התהליך לטיפול בפסיקה.",
+   "solution": "1. המעבד משלים את ההוראה הנוכחית.\n2. אם `IEN = 1` הוא נכנס למחזור פסיקה: שומר את ה-PC (במחשב הבסיסי ב-`M[0]`), קופץ לכתובת 1 ומאפס את `IEN`.\n3. שגרת הטיפול שומרת את האוגרים (`AC`, `E`), מזהה את מקור הפסיקה (`FGI`/`FGO`) ומטפלת בו.\n4. משחזרים את האוגרים, מפעילים `ION` וחוזרים (`BUN 0 I`).",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "סיום ההוראה ושמירת PC",
+     "points": 3
+    },
+    {
+     "text": "שגרת טיפול ושמירת אוגרים",
+     "points": 3
+    },
+    {
+     "text": "שחזור וחזרה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח לשמור ולשחזר את `AC` ו-`E`."
+   ],
+   "steps": [
+    {
+     "type": "order",
+     "prompt": "סדרו את שלבי הטיפול.",
+     "lines": [
+      "השלמת ההוראה הנוכחית",
+      "שמירת ה-PC ואיפוס `IEN`",
+      "שמירת אוגרים וטיפול בהתקן",
+      "שחזור אוגרים, `ION` וחזרה"
+     ],
+     "explain": "מסיימים, שומרים, מטפלים, חוזרים."
+    },
+    {
+     "type": "numeric",
+     "prompt": "באיזו כתובת נמצאת ההוראה הראשונה שמתבצעת אחרי מחזור הפסיקה?",
+     "answer": 1,
+     "tol": 0,
+     "explain": "`PC <- 1`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "pipeline",
+   "points": 8,
+   "question": "תארו את שלבי ה-PIPELINE לביצוע הוראה במעבד MIPS.",
+   "solution": "- **F** - שליפת ההוראה מהזיכרון וקידום PC.\n- **D** - פיענוח וקריאת האוגרים.\n- **E** - פעולת ALU או חישוב כתובת.\n- **M** - גישה לזיכרון הנתונים.\n- **W** - כתיבת התוצאה לאוגר.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חמשת השלבים בסדר הנכון",
+     "points": 5
+    },
+    {
+     "text": "תפקיד כל שלב",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להחליף בין M ל-W."
+   ],
+   "steps": [
+    {
+     "type": "order",
+     "prompt": "סדרו את השלבים.",
+     "lines": [
+      "F",
+      "D",
+      "E",
+      "M",
+      "W"
+     ],
+     "explain": "שליפה, פיענוח, ביצוע, זיכרון, כתיבה."
+    },
+    {
+     "type": "choice",
+     "prompt": "באיזה שלב מחשבים את כתובת הזיכרון של `lw`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "E"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "M"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "D"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ה-ALU מחשב את הכתובת, והגישה עצמה ב-M."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "pipeline",
+   "points": 12,
+   "question": "חשבו את זמן הביצוע של תוכנית בעלת $n$ הוראות במעבד RISC עם PIPELINE (Perfectly balanced) הכולל $p$ שלבים, בהנחה שאין תלות בין הוראות וזמן הביצוע של כל הוראה בנפרד הוא $t$.",
+   "solution": "כל שלב נמשך $t/p$. ההוראה הראשונה מסתיימת אחרי $p$ מחזורים, ואחריה מסתיימת הוראה בכל מחזור:\n$$T = (p + n - 1)\\cdot \\frac{t}{p}$$\nעבור $n \\gg p$ מתקבל $T \\approx n t / p$, כלומר האצה של בערך $p$ לעומת $nt$ בלי pipeline.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זמן שלב t/p",
+     "points": 3
+    },
+    {
+     "text": "מספר מחזורים p+n-1",
+     "points": 6
+    },
+    {
+     "text": "הביטוי הסופי",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לכתוב $n\\cdot p$ מחזורים.",
+    "לשכוח את $p-1$ המחזורים של מילוי ה-pipeline."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "כמה זמן נמשך כל שלב?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$t/p$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$t$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$t \\cdot p$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "השלבים מאוזנים."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורים נדרשים עבור 100 הוראות ו-5 שלבים?",
+     "answer": 104,
+     "tol": 0,
+     "explain": "$5+100-1=104$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מהו זמן הביצוע?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$(p+n-1)t/p$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$(p+n)t$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$n t / p - p$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "מספר המחזורים כפול זמן מחזור."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 7,
+   "question": "חשבו את גודל ה-TAG.",
+   "solution": "בלוק: $1024/8 = 128$ בתים, ולכן 7 סיביות היסט. השאלה לא מציינת את שיטת המיפוי. מניחים **fully associative** (טבלה של 8 בלוקים עם מונה LRU בלי חלוקה לקבוצות):\n**TAG** = $32-7 = 25$ סיביות.\nהערה: בהנחת 4-way set associative (כמו במבחנים אחרים בקורס) יש 2 קבוצות וה-TAG הוא 24 סיביות.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "med",
+   "rubric": [
+    {
+     "text": "גודל בלוק 128",
+     "points": 2
+    },
+    {
+     "text": "ציון ההנחה על המיפוי",
+     "points": 2
+    },
+    {
+     "text": "TAG מתאים להנחה",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח לציין הנחה על המיפוי.",
+    "לחשב היסט לפי מספר האיברים (32) במקום לפי בתים (128)."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה גודל הבלוק בבתים?",
+     "answer": 128,
+     "tol": 0,
+     "explain": "$1024/8$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות ב-TAG ב-fully associative?",
+     "answer": 25,
+     "tol": 0,
+     "explain": "$32-7$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "וכמה ב-4-way set associative?",
+     "answer": 24,
+     "tol": 0,
+     "explain": "סיבית אחת הולכת לאינדקס."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c4"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 18,
+   "question": "חשבו את ה-HIT RATE ותארו את תוכן ה-CACHE (כולל ערך המונה של LRU) בסוף ביצוע הלולאה. מלאו את הטבלה:\n```\n# Block   0  1  2  3  4  5  6  7\nData\nLRU\n```",
+   "solution": "המערך תופס 480 בתים, `22002020` עד `220021FF`. מניחים fully associative ו-`k` באוגר.\n```\nrange                 block  elements\n22002000-2200207F     0      24\n22002080-220020FF     1      32\n22002100-2200217F     2      32\n22002180-220021FF     3      32\n```\n4 החטאות ו-116 פגיעות:\n$$HIT\\ RATE = \\frac{116}{120} = 96.67\\%$$\n```\n# Block  0         1         2         3         4  5  6  7\nData     22002000  22002080  22002100  22002180  -  -  -  -\nLRU      3         2         1         0         -  -  -  -\n```\nהערה: ב-4-way set associative ה-HIT RATE זהה, והבלוקים נמצאים במקומות 0, 4, 1, 5 (קבוצה 0: `22002000`, `22002100`; קבוצה 1: `22002080`, `22002180`) עם LRU של 1, 1, 0, 0 בהתאמה.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "med",
+   "rubric": [
+    {
+     "text": "חלוקת המערך לבלוקים",
+     "points": 6
+    },
+    {
+     "text": "HIT RATE = 116/120",
+     "points": 6
+    },
+    {
+     "text": "תוכן ה-CACHE ו-LRU",
+     "points": 6
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להניח שהמערך מתחיל בתחילת בלוק: בבלוק הראשון יש רק 24 איברים."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה איברים של `res` נמצאים בבלוק הראשון?",
+     "answer": 24,
+     "tol": 0,
+     "explain": "$(128-32)/4=24$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה החטאות יש?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "ארבעה בלוקים."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ה-HIT RATE באחוזים (שתי ספרות אחרי הנקודה)?",
+     "answer": 96.67,
+     "tol": 0.01,
+     "explain": "$116/120$."
+    },
+    {
+     "type": "choice",
+     "prompt": "בהנחת fully associative, איזה בלוק קיבל LRU = 0 בסוף?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "הבלוק של `22002180`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "הבלוק של `22002000`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "הבלוק של `22002100`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "הוא האחרון שניגשו אליו."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c4"
+  },
+  {
+   "num": 5,
+   "kind": "computation",
+   "topic": "parallel",
+   "points": 15,
+   "question": "זמן ביצוע הלולאה הוא 80% מזמן ביצוע התוכנית. תנו פתרון, בעזרת PARALLEL COMPUTING, כדי שזמן ביצוע התוכנית יהיה 40% מהזמן בלי שימוש ב-PARALLEL COMPUTING.\n- הסבירו האם השתמשתם ב-DOMAIN DECOMPOSITION או ב-FUNCTIONAL DECOMPOSITION.\n- חשבו את מספר המעבדים שעובדים במקביל. הסבירו האם החישוב הוא לפי החוק של Amdahl או לפי Gustafson.\n**הערה:** אין להתייחס לזמן הסנכרון בין המעבדים.",
+   "solution": "לפי **Amdahl** (גודל הבעיה קבוע): $0.2 + \\frac{0.8}{N} = 0.4$, ולכן $N = 4$.\n**Domain decomposition:** כל מעבד מקבל 30 אינדקסים. את `suma` ו-`sumb` צוברים בסכום חלקי לכל מעבד ומחברים בסוף.\nאפשר גם **functional decomposition**: ארבע הפעולות בלולאה בלתי תלויות, מעבד אחד לכל פעולה (בהנחה שזמניהן שווים).\nGustafson לא מתאים כאן, כי הוא מניח שגודל הבעיה גדל עם מספר המעבדים.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "סוג הפירוק והסבר",
+     "points": 5
+    },
+    {
+     "text": "נוסחת Amdahl",
+     "points": 5
+    },
+    {
+     "text": "N = 4",
+     "points": 5
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחשב $0.8/N = 0.4$ ולשכוח את החלק הסדרתי.",
+    "לעדכן את `suma` מכמה מעבדים בלי סכומים חלקיים."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה החלק הסדרתי של התוכנית (כשבר עשרוני)?",
+     "answer": 0.2,
+     "tol": 0.001,
+     "explain": "$1-0.8$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מעבדים נדרשים?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "$0.2+0.8/4=0.4$."
+    },
+    {
+     "type": "choice",
+     "prompt": "איך מטפלים ב-`suma` בפירוק domain?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "סכום חלקי לכל מעבד וחיבור בסוף"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כל המעבדים כותבים לאותו משתנה בלי תיאום"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "מדלגים על `suma`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "כך נמנעת התנגשות."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c5"
+  }
+ ]
+}

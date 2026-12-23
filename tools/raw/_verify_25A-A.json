@@ -1,0 +1,112 @@
+{
+ "answers": {
+  "1a": {
+   "answer": "46/49; RD needs D7'IT3",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "1b": {
+   "answer": "18/23 official, 16/21 dependencies only",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "FIXED: exam asks the student to WRITE the MIPS program ('given' was wrong); solution chart D/F of instr 5 and 7 differed from the official chart (F5=5, D5=8), now the official 23-clock chart; 18 derived from it; rubric regraded",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2a": {
+   "answer": "0 1 1 2 3 5 (+8 beyond)",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2b": {
+   "answer": "39/43, blocks 8,12,16,20 tag 031010",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2c": {
+   "answer": "lru 3,2,1,0; unchanged",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "3a": {
+   "answer": "-8.370e21",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "3b": {
+   "answer": "00101000 00101000; CRC16; 11110000 11011110 00000010 C3 C2",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4": {
+   "answer": "SIMD/MIMD; add 4",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  }
+ }
+}

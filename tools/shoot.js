@@ -7,7 +7,7 @@
 //   self-grade results.
 // Also fails if any screen overflows horizontally (the mobile guard) or if display math is clipped by a parent
 // (a math block must stay inside the viewport and scroll by itself).
-// Env: CHROME=<path to chrome.exe>, APP_URL=<url>, APP_ROOT=<app folder>. Output: tools/raw/shots/<viewport>-<theme>-NN-<name>.png
+// Env: ONLY=<viewport>-<theme> (one combination, e.g. m390-dark; run the four side by side), CHROME=<path to chrome.exe>, APP_URL=<url>, APP_ROOT=<app folder>. Output: tools/raw/shots/<viewport>-<theme>-NN-<name>.png
 // NOTE: --headless=new clamps the window to 512px wide, so the viewport is set with page.setViewport (works).
 const puppeteer = require("puppeteer-core");
 const path = require("path"), fs = require("fs"), url = require("url");
@@ -41,6 +41,7 @@ const THEMES = ["dark", "light"];
     args: ["--no-sandbox", "--force-color-profile=srgb", "--hide-scrollbars", "--allow-file-access-from-files"] });
   const errors = [], overflow = [], clipped = [];
   for (const [vpName, vp] of VIEWPORTS) for (const theme of THEMES) {
+    if (process.env.ONLY && process.env.ONLY !== vpName + "-" + theme) continue;
     const page = await browser.newPage();
     page.on("pageerror", e => errors.push(`${vpName}/${theme} PAGEERROR: ${e.message}`));
     page.on("console", m => { if (m.type() === "error" && !/goatcounter|gc\.zgo\.at|ERR_/.test(m.text())) errors.push(`${vpName}/${theme} CONSOLE: ${m.text()}`); });

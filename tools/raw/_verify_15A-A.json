@@ -1,0 +1,125 @@
+{
+ "examCode": "15A-A",
+ "answers": {
+  "1a": {
+   "answer": "010110110101010010001 for 55 51 in printed order",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "points now follow the solution pages (sum 100; the form sums to 115)",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "LSB-first word added to the note"
+  },
+  "1b": {
+   "answer": "01010101001 01000101011, 1.146 ms",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "points now follow the solution pages (sum 100; the form sums to 115)",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "1c": {
+   "answer": "00110011 00110100 in printed order; 10011001 10100110 LSB first",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "points now follow the solution pages (sum 100; the form sums to 115)",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "main answer returned to the official bit order, USB order moved to the note; step 2 now gives the order"
+  },
+  "1d": {
+   "answer": "D = xnor(data,Q); differential pair, stuffing, SYNC/EOP",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "points now follow the solution pages (sum 100; the form sums to 115)",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "2a": {
+   "answer": "X/Y table; A(i+1), bit 3 = A3",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "points now follow the solution pages (sum 100; the form sums to 115)",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "numbering argument and SAR/ROR note added"
+  },
+  "2b": {
+   "answer": "RAR A, no carry",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "points now follow the solution pages (sum 100; the form sums to 115)",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "3": {
+   "answer": "AC=5000 IR=F400 OUTR=00 PC=235 AR=400 DR=7000, 22 clocks",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "points now follow the solution pages (sum 100; the form sums to 115)",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "4": {
+   "answer": "READ U; SUB, then test S and Z",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "points now follow the solution pages (sum 100; the form sums to 115)",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "timing note added"
+  },
+  "5a": {
+   "answer": "tag 25, 87%, final table with LRU",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "points now follow the solution pages (sum 100; the form sums to 115)",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "5b": {
+   "answer": "sum and prod in parallel, then dif",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "points now follow the solution pages (sum 100; the form sums to 115)",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  }
+ }
+}

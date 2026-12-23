@@ -1,0 +1,134 @@
+{
+ "answers": {
+  "1a": {
+   "answer": "-741158448; -4.724e14",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "1b": {
+   "answer": "01100111 10011000 11100111 11100111; IN/CRC5 DATA0/CRC16 ACK",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "1c": {
+   "answer": "parity 0 even, 1 odd",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2a": {
+   "answer": "blocks 0,4,8 tag 402662 lru 0; 18/21",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2b": {
+   "answer": "blocks 0,1,2 lru 2,1,0",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2c": {
+   "answer": "E3=6, E4=7",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "FIXED: missing printed note with the chart format",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "3a": {
+   "answer": "CLA CLE INP CIL CIL STA; same time",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "3b": {
+   "answer": "CLR=rB10, D as official with LD",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4a": {
+   "answer": "hardware then software",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4b": {
+   "answer": "0.7t; MESI all; MISD, MIMD",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  }
+ }
+}

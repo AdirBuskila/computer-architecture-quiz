@@ -1,0 +1,951 @@
+{
+ "examCode": "26A-B",
+ "examLabel": "2026 סמסטר א' מועד ב'",
+ "year": 2026,
+ "examDate": "28.4.2026",
+ "sourceFile": "26A-B exam",
+ "solutionFile": "26A-B exam",
+ "contexts": {
+  "c1": {
+   "kind": "text",
+   "title": "נתוני שאלה 1",
+   "text": "בזיכרון של מחשב (BYTE addressable), החל מכתובת `1020 3040 H`, נמצאים הנתונים `a` ו-`b` שהוגדרו כך:\n```c\nint   a;   // word signed integer (32 bits)\nfloat b;   // floating point single precision (32 bits)\n```\nתוכן הזיכרון (HEX), ייצוג המספרים ב-LITTLE ENDIAN:\n```\nAddress  10203040 10203041 ... 1020304F\nData           D0       D1 ...       DF\n```"
+  },
+  "c2": {
+   "kind": "text",
+   "title": "שאלה 2: קטע תוכנית למחשב בארכיטקטורת MIPS",
+   "text": "נתון קטע התוכנית:\n```asm\n.data\n    cnt:  .word 10\n    vec1: .space 40      # initial value 0 in every byte\n.text\n_start:\n        lw   $t4, cnt            #1\n        la   $t1, vec1           #2\n        add  $t3, $t4, $zero     #3\nLoop1:  lw   $t0, 0($t1)         #4\n        addi $t4, $t4, -1        #5\n        addi $t3, $t3, 1         #6\n        addu $t0, $t0, $t3       #7\n        sw   $t0, 0($t1)         #8\n        addi $t1, $t1, 4         #9\n        bne  $t4, $zero, Loop1   #10\n_done\n```"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "part": "א",
+   "kind": "computation",
+   "topic": "floating_point",
+   "points": 10,
+   "question": "נתון תוכן הזיכרון (בקוד HEX). חשבו את הערך הדצימלי של `a` ושל `b`.",
+   "solution": "ב-LITTLE ENDIAN הבית בכתובת הנמוכה הוא הבית הנמוך.\n**a** (כתובות `10203040` עד `10203043`): `a = D3D2D1D0`. הסיבית העליונה 1, לכן המספר שלילי, וגודלו במשלים ל-2 הוא `2C2D2E30`:\n$a = -\\mathrm{2C2D2E30}_{16} = -741158448$\n**b** (כתובות `10203044` עד `10203047`): `b = D7D6D5D4`:\n```\n1 10101111 10101101101010111010100\n```\nסימן שלילי, מעריך מוטה $10101111_2 = 175$, מעריך $175-127=48$, מנטיסה $1.10101101101010111010100_2$.\n$b = -1.10101101101010111010100_2 \\times 2^{48} \\approx -4.724 \\times 10^{14}$\nהערה: מניחים ש-`b` מוקצה מיד אחרי `a`, בכתובת `10203044`.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "הרכבת המילים לפי Little Endian",
+     "points": 3
+    },
+    {
+     "text": "ערך a במשלים ל-2",
+     "points": 3
+    },
+    {
+     "text": "סימן ומעריך של b",
+     "points": 2
+    },
+    {
+     "text": "מנטיסה וערך b",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקרוא את הבתים בסדר הפוך (`D0D1D2D3`).",
+    "לשכוח את ה-1 המובלע לפני הנקודה במנטיסה."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מהי המילה `a` ב-HEX?",
+     "correctId": "a",
+     "explain": "הבית בכתובת הגבוהה הוא ה-MSB.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "D3D2D1D0"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "D0D1D2D3"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "0D1D2D3D"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "prompt": "מהו הגודל (ערך מוחלט) של `a` ב-HEX?",
+     "accept": [
+      "2C2D2E30",
+      "0x2C2D2E30"
+     ],
+     "normalize": "lower",
+     "explain": "משלים ל-2 של `D3D2D1D0`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו המעריך המוטה (biased exponent) של `b`?",
+     "answer": 175,
+     "tol": 0,
+     "explain": "8 הסיביות שאחרי הסימן: `10101111`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו המעריך האמיתי של `b`?",
+     "answer": 48,
+     "tol": 0,
+     "explain": "$175-127$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "part": "ב",
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 8,
+   "question": "הניחו שנשלח את הנתון `b` בתקשורת USB.\n- כתבו את סדרת הסיביות (קוד NRZI). האם יש צורך ב-STUFFED BIT?\n- כתבו את ה-PID ואת סוג ה-CRC בכל שלבי ה-TRANSACTION כאשר ה-HOST קורא בהצלחה את הנתון `b` מה-SLAVE.",
+   "solution": "הפתרון הרשמי עם תיקון: סדרת ה-NRZI שנכתבה בפתרון (`01100001100...`) שגויה החל מהסיבית השישית; הסדרה הנכונה מתחילה ב-`01100111`.\nשולחים את הבתים `D4 D5 D6 D7`, וכל בית מה-LSB:\n```\ndata : 00101011 10101011 01101011 11101011\nNRZI : 01100111 10011000 11100111 11100111   (level before the data: 1)\n```\nב-NRZI: 0 הופך את הרמה, 1 משאיר אותה.\n**STUFFED BIT**: אין צורך, כי אין רצף של 6 אחדות (הרצף הארוך ביותר הוא 5).\n**TRANSACTION** (קריאה):\n```\nphase       PID      CRC\ntoken       IN       CRC5\ndata        DATA0    CRC16\nhandshake   ACK      none\n```",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "סדר הבתים והסיביות (LSB ראשון)",
+     "points": 2
+    },
+    {
+     "text": "קידוד NRZI נכון",
+     "points": 3
+    },
+    {
+     "text": "אין צורך ב-stuffing, עם נימוק",
+     "points": 1
+    },
+    {
+     "text": "PID ו-CRC בשלושת השלבים",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשלוח MSB ראשון.",
+    "להפוך את הרמה ב-1 במקום ב-0.",
+    "להוסיף CRC לחבילת ה-ACK."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזה בית נשלח ראשון?",
+     "correctId": "a",
+     "explain": "Little Endian, ו-USB שולח את הבית הנמוך ראשון.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "D4"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "D7"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "D0"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את 8 הסיביות של הבית `D4` בסדר השליחה.",
+     "accept": [
+      "00101011"
+     ],
+     "normalize": "lower",
+     "explain": "`11010100` מהסוף להתחלה."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את 8 רמות ה-NRZI של הבית הראשון (רמה לפני הנתון: 1).",
+     "accept": [
+      "01100111"
+     ],
+     "normalize": "lower",
+     "explain": "0 הופך, 1 משאיר."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו אורך רצף האחדות הארוך ביותר בנתונים?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "לכן אין stuffing."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה CRC מצורף לחבילת ה-DATA?",
+     "correctId": "a",
+     "explain": "חבילות נתונים מוגנות ב-CRC16.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "CRC16"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "CRC5"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "אין CRC"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "part": "ג",
+   "kind": "algorithm",
+   "topic": "serial_comm",
+   "points": 7,
+   "question": "הסבירו את תהליך בקרת תקינות התקשורת ב-RS232. תנו דוגמה.",
+   "solution": "משתמשים ב-**PARITY bit**: המשדר מוסיף אחרי סיביות הנתונים סיבית כך שמספר האחדות הכולל (נתונים ו-parity) יהיה זוגי (even) או אי-זוגי (odd), לפי מה שסוכם. המקלט סופר את האחדות, ואם הזוגיות לא מתאימה הוא מזהה שגיאה.\nדוגמה לנתון `10101010` (ארבע אחדות):\n```\ndata       parity\n10101010   0      (even)\n10101010   1      (odd)\n```\nparity מזהה מספר אי-זוגי של סיביות שגויות, ואינו מתקן.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי Parity bit כמנגנון הבקרה",
+     "points": 2
+    },
+    {
+     "text": "הסבר הבדיקה בצד המקלט",
+     "points": 2
+    },
+    {
+     "text": "דוגמה נכונה ל-even או odd",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לבלבל בין even ל-odd: סופרים את האחדות כולל סיבית ה-parity."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה אחדות יש בנתון `10101010`?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "ארבע."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהי סיבית ה-even parity של `10101010`?",
+     "answer": 0,
+     "tol": 0,
+     "explain": "מספר האחדות כבר זוגי."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהי סיבית ה-odd parity של `10101010`?",
+     "answer": 1,
+     "tol": 0,
+     "explain": "משלימים למספר אי-זוגי."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו שגיאה parity לא יזהה?",
+     "correctId": "a",
+     "explain": "שני היפוכים לא משנים את הזוגיות.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "היפוך של שתי סיביות"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "היפוך של סיבית אחת"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "היפוך של שלוש סיביות"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 2,
+   "part": "א",
+   "kind": "computation",
+   "topic": "cache",
+   "points": 20,
+   "question": "הניחו שלמעבד יש זיכרון מטמון DATA CACHE מסוג FOUR WAYS SET ASSOCIATIVE, LRU REPLACEMENT, בגודל 1 Kbytes המחולק ל-64 בלוקים. הניחו שהסגמנט `data` נמצא בזיכרון החל מכתובת `40266204`.\n- תארו את תוכן הבלוקים של ה-CACHE בסוף ביצוע התוכנית: עבור כל בלוק תפוס ציינו את ערך הבתים, את ה-TAG ואת ערך ה-LRU.\n- הסבירו האם יש צורך גם בסיבית MODIFIED (DIRTY).\n- חשבו את ה-HIT RATE בסוף ביצוע התוכנית.",
+   "solution": "1 Kbyte / 64 בלוקים = 16 בתים בבלוק; 4 בלוקים בכל set ולכן 16 sets. כתובת: TAG = 24, set = 4, byte = 4.\n`cnt` בכתובת `40266204`, ו-`vec1` בכתובות `40266208` עד `4026622F`. בסוף `vec1[i] = 11+i`.\n```\nblock set TAG     LRU  address   bytes (+0 ... +F)\n  0    0  402662   0   40266200  -- -- -- -- 0A 00 00 00 0B 00 00 00 0C 00 00 00\n  4    1  402662   0   40266210  0D 00 00 00 0E 00 00 00 0F 00 00 00 10 00 00 00\n  8    2  402662   0   40266220  11 00 00 00 12 00 00 00 13 00 00 00 14 00 00 00\n```\n(`--` = בתים שאינם חלק מהסגמנט.)\n**DIRTY**: נדרשת רק אם הכתיבה היא WRITE BACK.\n**HIT RATE**: $1 + 10\\cdot 2 = 21$ גישות לנתונים, 3 החטאות, ולכן $18/21 = 85.71\\%$.\nהערה: בפתרון הרשמי יש שגיאת הקלדה בכתובות הבלוקים השני והשלישי; הכתובות הנכונות הן `40266210` ו-`40266220`.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חלוקת הכתובת ל-TAG, set ו-byte",
+     "points": 4
+    },
+    {
+     "text": "שיוך הנתונים לבלוקים 0, 4, 8",
+     "points": 5
+    },
+    {
+     "text": "ערכי הבתים, TAG ו-LRU",
+     "points": 5
+    },
+    {
+     "text": "DIRTY רק ב-write back",
+     "points": 2
+    },
+    {
+     "text": "HIT RATE של 18/21",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח ש-`cnt` נמצא באותו בלוק עם שני האיברים הראשונים של `vec1`.",
+    "לספור גם גישות להוראות, בעוד שזה מטמון נתונים."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "לאיזה set שייכת הכתובת `40266210`?",
+     "answer": 1,
+     "tol": 0,
+     "explain": "סיביות 4 עד 7."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה גישות לזיכרון הנתונים מבצעת התוכנית?",
+     "answer": 21,
+     "tol": 0,
+     "explain": "`lw cnt` ועוד 10 פעמים `lw` ו-`sw`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה החטאות יש?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "אחת לכל אחד משלושת הבלוקים."
+    },
+    {
+     "type": "text",
+     "prompt": "מה ערך `vec1[0]` בסוף (HEX, בית נמוך)?",
+     "accept": [
+      "0B",
+      "0x0B",
+      "B"
+     ],
+     "normalize": "lower",
+     "explain": "$0 + 11$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מתי נדרשת סיבית DIRTY?",
+     "correctId": "a",
+     "explain": "ב-write through הזיכרון מעודכן מיד.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כאשר הכתיבה היא Write Back"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כאשר הכתיבה היא Write Through"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "רק במטמון קוד"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c2"
+  },
+  {
+   "num": 2,
+   "part": "ב",
+   "kind": "computation",
+   "topic": "cache",
+   "points": 8,
+   "question": "במקרה שמדובר ב-CACHE מסוג ASSOCIATIVE, ציינו באילו BLOCKים יהיו הנתונים ומה יהיה ערך ה-LRU עבור כל BLOCK.",
+   "solution": "ב-fully associative אין sets: הבלוקים מתמלאים לפי הסדר (בהנחה שהמטמון ריק), וה-TAG הוא הכתובת בלי 4 הסיביות הנמוכות.\n```\nblock  TAG       addresses            LRU\n  0    4026620   40266200-4026620F    2\n  1    4026621   40266210-4026621F    1\n  2    4026622   40266220-4026622F    0\n```",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "הנתונים בבלוקים 0, 1, 2",
+     "points": 3
+    },
+    {
+     "text": "LRU: 2, 1, 0 לפי סדר הגישה האחרון",
+     "points": 4
+    },
+    {
+     "text": "הנחת מטמון ריק והקצאה לפי הסדר",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחשוב שהבלוק שנטען ראשון מקבל LRU 0: ב-LRU הזה 0 הוא האחרון שנגעו בו."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה ערך ה-LRU של בלוק 0 בסוף?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "ניגשו אליו הכי מזמן."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ערך ה-LRU של בלוק 2 בסוף?",
+     "answer": 0,
+     "tol": 0,
+     "explain": "ניגשו אליו אחרון."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה בלוקים תפוסים?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "48 בתים של בלוקים."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c2"
+  },
+  {
+   "num": 2,
+   "part": "ג",
+   "kind": "code",
+   "topic": "pipeline",
+   "points": 7,
+   "question": "הדגימו את ביצוע ההוראות בתוכנית הנתונה ב-PIPELINE.\n- ציינו מתי יש השעיה בזמן ביצוע ה-PIPELINE והסבירו את הסיבה.\n- הסבירו את הצורך ב-BRANCH PREDICTION.\nהערה: יש לעשות את ההדגמה כך:\n```\nclock#    1   2   3   4   5   6  ...\ninstr1    F1  D1  E1  M1  WB1\ninstr2        F2  ...\n```",
+   "solution": "איטרציה ראשונה ותחילת השנייה (ללא forwarding, בהנחת חיזוי הסתעפות נכון ובלי החטאות מטמון):\n```\nclock                       1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21\nlw $t4, cnt                 F  D  E  M  W\nla $t1, vec1                   F  D  E  M  W\nadd $t3, $t4, $zero               F  D     E  M  W\nlw $t0, 0($t1)                       F     D  E  M  W\naddi $t4, $t4, -1                          F  D  E  M  W\naddi $t3, $t3, 1                              F  D  E  M  W\naddu $t0, $t0, $t3                               F  D        E  M  W\nsw $t0, 0($t1)                                      F        D        E  M  W\naddi $t1, $t1, 4                                             F        D  E  M  W\nbne $t4, $zero, Loop1                                                 F  D  E  M  W\nlw $t0, 0($t1)                                                           F  D     E  M  W\n```\n**השעיה** נוצרת בגלל:\n- תלות בתוצאה של הוראה קודמת (`add` מחכה ל-`lw` של `cnt`, `addu` מחכה ל-`addi` של `$t3`, ו-`sw` מחכה ל-`addu`).\n- CACHE MISS.\n\n**BRANCH PREDICTION**: כן, יש בו צורך בביצוע הלולאה. בלי חיזוי, ה-Fetch של ההוראה הבאה אחרי `bne` מחכה לשלב E של ההסתעפות, בכל איטרציה. חיזוי נכון מאפשר להמשיך בלי עיכוב.\nהערה: בתרשים החלקי שבפתרון הרשמי, E של הוראה 3 מופיע מחזור מאוחר יותר (כאילו היא מחכה גם לסיום הוראה 2); לפי תלות הנתונים בלבד E3 הוא במחזור 6.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "תרשים pipeline עם שלבי F D E M W",
+     "points": 3
+    },
+    {
+     "text": "זיהוי סיבות ההשעיה: תלות נתונים והחטאת מטמון",
+     "points": 2
+    },
+    {
+     "text": "הסבר הצורך בחיזוי הסתעפות בלולאה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להריץ את E של ההוראה התלויה לפני ה-W של ההוראה המייצרת (אין forwarding)."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "באיזה מחזור ההוראה `add $t3, $t4, $zero` נמצאת בשלב E?",
+     "answer": 6,
+     "tol": 0,
+     "explain": "היא מחכה ל-W של `lw` שבמחזור 5."
+    },
+    {
+     "type": "numeric",
+     "prompt": "באיזה מחזור `lw $t0, 0($t1)` הראשונה נמצאת בשלב E?",
+     "answer": 7,
+     "tol": 0,
+     "explain": "`la` כותבת ב-W במחזור 6."
+    },
+    {
+     "type": "choice",
+     "prompt": "למה `sw $t0, 0($t1)` מתעכבת?",
+     "correctId": "a",
+     "explain": "`$t0` נכתב רק ב-W של `addu`.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "היא מחכה לתוצאה של `addu`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "היא מחכה לתוצאה של `bne`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כתיבה לזיכרון תמיד נמשכת שני מחזורים"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "מתי חיזוי הסתעפות חוסך זמן בתוכנית הזו?",
+     "correctId": "a",
+     "explain": "`bne` נלקחת 9 מתוך 10 פעמים.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "בכל איטרציה של הלולאה שבה החיזוי נכון"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "רק בהוראה הראשונה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "רק כאשר יש cache miss"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c2"
+  },
+  {
+   "num": 3,
+   "part": "א",
+   "kind": "code",
+   "topic": "basic_prog",
+   "points": 15,
+   "question": "עבור מחשב מהסוג הבסיסי מסוג HARDWIRED: כתבו תוכנית קצרה המבצעת:\n- קליטת תו ASCII (8 סיביות) באמצעות האוגר INPR.\n- כפל ב-4 של הערך הנקלט.\n- אחסון התוצאה בזיכרון (פנייה לזיכרון: מיון ישיר או עקיף לבחירתכם).\n\nהסבירו האם זמן ביצוע התוכנית משתנה בשימוש במיון עקיף במקום מיון ישיר.",
+   "solution": "```\nORG 100\n        CLA\n        CLE\n        INP          / AC(0-7) <- INPR\n        CIL          / x2\n        CIL          / x4\n        STA 300\n        HLT\n```\n`CLA` מאפס את החלק העליון של AC (ההוראה `INP` כותבת רק את 8 הסיביות הנמוכות), `CLE` מבטיח שלסיבית 0 נכנס 0, ושתי הזזות `CIL` כופלות ב-4.\n**זמן הביצוע**: אין שינוי. בכל הוראת זיכרון יש את שלב $T_3$ (שלב ה-indirect): במיון עקיף קוראים בו את הכתובת, ובמיון ישיר לא עושים בו כלום.\nהערה: מניחים שהתו כבר ממתין ב-INPR (FGI=1). אחרת מוסיפים לפני `INP` לולאת המתנה `SKI` ו-`BUN`.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "איפוס AC ו-E",
+     "points": 3
+    },
+    {
+     "text": "קליטה עם INP",
+     "points": 3
+    },
+    {
+     "text": "כפל ב-4 בשתי הזזות CIL",
+     "points": 4
+    },
+    {
+     "text": "אחסון בזיכרון",
+     "points": 2
+    },
+    {
+     "text": "זמן הביצוע לא משתנה, עם נימוק",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להשתמש ב-`CIL` בלי `CLE`, כך שסיבית E ישנה נכנסת לתוצאה.",
+    "לטעון שמיון עקיף מוסיף מחזורי שעון."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "למה צריך `CLA` לפני `INP`?",
+     "correctId": "a",
+     "explain": "`INP` כותבת רק ל-`AC(0-7)`.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כי INP טוענת רק את 8 הסיביות הנמוכות"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כי INP מחברת את התו ל-AC"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כדי להפעיל את FGI"
+      }
+     ]
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה הזזות `CIL` נדרשות לכפל ב-4?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "כל הזזה כופלת ב-2."
+    },
+    {
+     "type": "numeric",
+     "prompt": "אם התו הנקלט הוא `A` (קוד 65), מה יישמר בזיכרון (עשרוני)?",
+     "answer": 260,
+     "tol": 0,
+     "explain": "$65\\cdot 4$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה קורה לזמן הביצוע אם `STA` הופכת למיון עקיף?",
+     "correctId": "a",
+     "explain": "$T_3$ קיים בכל מקרה.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לא משתנה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "גדל במחזור שעון אחד"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "גדל בשני מחזורי שעון"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 3,
+   "part": "ב",
+   "kind": "computation",
+   "topic": "basic_control",
+   "points": 10,
+   "question": "תכננו את הדלגלג E (סוג ה-FLIP FLOP לבחירתכם).",
+   "solution": "משתמשים בדלגלג D עם קווי LD ו-CLR:\n```\nCLR = r·B10                                   (CLE)\nD   = D1·T5·Cout + r·B8·E' + r·B7·AC(0) + r·B6·AC(15)\n                (ADD)       (CME)      (CIR)         (CIL)\n```\n$r = D_7 I' T_3$.\nהערה: הפתרון מניח דלגלג עם טעינה מבוקרת, $LD = D_1T_5 + r(B_8+B_7+B_6)$; בלי LD היה צריך להוסיף ל-D איבר שמשמר את E בשאר הזמן.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "איפוס E בהוראת CLE",
+     "points": 2
+    },
+    {
+     "text": "טעינת Cout בחיבור ADD ב-D1T5",
+     "points": 2
+    },
+    {
+     "text": "השלמת E בהוראת CME",
+     "points": 2
+    },
+    {
+     "text": "טעינה מ-AC(0) ב-CIR ומ-AC(15) ב-CIL",
+     "points": 3
+    },
+    {
+     "text": "שמירת הערך כשאין הוראה שמשנה את E",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להחליף בין `AC(0)` ל-`AC(15)` בהוראות CIR ו-CIL.",
+    "לשכוח תנאי טעינה, ואז E מתאפס בכל מחזור."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה נטען ל-E בהוראת CIR?",
+     "correctId": "a",
+     "explain": "הזזה ימינה מוציאה את הסיבית הנמוכה.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "AC(0)"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "AC(15)"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "Cout"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "מה נטען ל-E בהוראת CIL?",
+     "correctId": "a",
+     "explain": "הזזה שמאלה מוציאה את הסיבית העליונה.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "AC(15)"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "AC(0)"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "E'"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "באיזה זמן ואיזו הוראה נטען Cout ל-E?",
+     "correctId": "a",
+     "explain": "זו המיקרו-פעולה של ADD.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "D1T5"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "D2T5"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "D7I'T3"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה קו מאפס את E?",
+     "correctId": "a",
+     "explain": "CLE היא סיבית $B_{10}$.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$r \\cdot B_{10}$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$r \\cdot B_{11}$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$r \\cdot B_8$"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 4,
+   "part": "א",
+   "kind": "algorithm",
+   "topic": "io_interrupts",
+   "points": 6,
+   "question": "הסבירו בקצרה את התהליך לקבלת פסיקה וטיפול בה. יש לציין מה מבצעים בחומרה ומה מבצעים בתוכנה.",
+   "solution": "**בחומרה** (מחשב HARDWIRED):\n1. זיהוי בקשת הפסיקה (דגל FGI או FGO כאשר IEN=1).\n2. סיום ביצוע ההוראה הנוכחית.\n3. שמירת ה-PC (כתובת החזרה), ביטול קבלת פסיקה נוספת ($IEN \\leftarrow 0$) וקפיצה לשגרת הטיפול.\n\n**בתוכנה** (שגרת הטיפול):\n1. שמירת האוגרים והדגלים.\n2. זיהוי סוג הפסיקה (SKI, SKO) וביצוע הטיפול.\n3. שחזור, אישור פסיקות (ION) וחזרה לתוכנית הראשית.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי הפסיקה וסיום ההוראה הנוכחית",
+     "points": 2
+    },
+    {
+     "text": "שמירת PC וביטול פסיקות בחומרה",
+     "points": 2
+    },
+    {
+     "text": "שגרת טיפול, שמירת דגלים וחזרה בתוכנה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקטוע הוראה באמצע כדי לטפל בפסיקה.",
+    "לשכוח לאשר מחדש פסיקות לפני החזרה."
+   ],
+   "steps": [
+    {
+     "type": "order",
+     "prompt": "סדרו את שלבי הטיפול בפסיקה.",
+     "lines": [
+      "זיהוי בקשת הפסיקה וסיום ההוראה הנוכחית",
+      "שמירת PC, ביטול IEN וקפיצה לשגרה",
+      "שמירת הדגלים, זיהוי המקור והטיפול בו",
+      "אישור פסיקות וחזרה לתוכנית הראשית"
+     ],
+     "explain": "קודם החומרה ואז שגרת התוכנה."
+    },
+    {
+     "type": "choice",
+     "prompt": "מי שומר את כתובת החזרה?",
+     "correctId": "a",
+     "explain": "זה חלק ממחזור הפסיקה.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "החומרה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "שגרת הטיפול בתוכנה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "המשתמש"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "מה עושה `ION`?",
+     "correctId": "a",
+     "explain": "IEN חוזר ל-1.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "מאשרת קבלת פסיקות"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "מאפסת את FGI"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "שומרת את PC"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 4,
+   "part": "ב",
+   "kind": "computation",
+   "topic": "parallel",
+   "points": 9,
+   "question": "נתונה תוכנית שבאמצעות FUNCTION DECOMPOSITION מבצעים במקביל 80% מהתוכנית על ידי 4 מעבדים, וכך זמן ביצוע התוכנית הוא $t$.\n- בעזרת חוק AMDAHL, חשבו מה יהיה זמן ביצוע התוכנית אם ניתן להוסיף עוד 6 מעבדים לעבודה במקביל.\n- מה יכול להיות מצב הבלוקים ב-DATA CACHE של כל מעבד בהתאם ל-MESI PROTOCOL?\n- באיזה סוג של מחשבים ניתן לבצע FUNCTION DECOMPOSITION (בהתאם ל-FLYNN TAXONOMY)?",
+   "solution": "$X$ = זמן על מעבד יחיד.\n$t = (0.2 + 0.8/4)X = 0.4X \\Rightarrow X = 2.5t$\nעם $4+6=10$ מעבדים: $(0.2 + 0.8/10)X = 0.28X = 0.7t$.\n**MESI**: כל האפשרויות: Modified, Exclusive, Shared, Invalid.\n**FLYNN**: MISD, MIMD.\nהערה: מניחים שהעבודה ניתנת לחלוקה גם ל-10 מעבדים.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "t ביחס לזמן מעבד יחיד",
+     "points": 2
+    },
+    {
+     "text": "זמן עם 10 מעבדים: 0.7t",
+     "points": 3
+    },
+    {
+     "text": "מצבי MESI: M, E, S, I",
+     "points": 2
+    },
+    {
+     "text": "MISD או MIMD",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להוסיף 6 מעבדים ולחשב עם 6 במקום עם 10."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה פעמים $t$ הוא זמן הביצוע על מעבד יחיד?",
+     "answer": 2.5,
+     "tol": 0,
+     "explain": "$1/0.4$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מעבדים יש אחרי ההוספה?",
+     "answer": 10,
+     "tol": 0,
+     "explain": "$4+6$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו זמן הביצוע החדש כמקדם של $t$?",
+     "answer": 0.7,
+     "tol": 0,
+     "explain": "$0.28 \\cdot 2.5$."
+    },
+    {
+     "type": "choice",
+     "prompt": "למה ייתכן מצב Shared?",
+     "correctId": "a",
+     "explain": "פונקציות שונות יכולות לקרוא את אותם נתונים.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כמה מעבדים יכולים לקרוא את אותם נתונים"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כי כל מעבד עובד תמיד על נתונים נפרדים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כי המטמון הוא מטמון קוד"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified"
+  }
+ ]
+}

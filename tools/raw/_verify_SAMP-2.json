@@ -1,0 +1,108 @@
+{
+ "examCode": "SAMP-2",
+ "answers": {
+  "1a": {
+   "answer": "PUSH AX,PUSH BX,POP AX,POP BX",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "garbled pitfall wording",
+   "fixed": "garbled pitfall wording"
+  },
+  "1b": {
+   "answer": "SP-implicit vs explicit address",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "1c": {
+   "answer": "return addresses, interrupts, locals",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "2": {
+   "answer": "program tested on all 65536 values",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3a": {
+   "answer": "30060; 168088880",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3b": {
+   "answer": "8; 20 and 24",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3c": {
+   "answer": "three 16-byte blocks, tag/valid/LRU/dirty",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3d": {
+   "answer": "boundary crossing, two accesses",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  }
+ }
+}

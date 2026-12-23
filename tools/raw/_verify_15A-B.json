@@ -1,0 +1,123 @@
+{
+ "examCode": "15A-B",
+ "answers": {
+  "1a": {
+   "answer": "syndrome 12, data 2E",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "1b": {
+   "answer": "7D, parity ok, frame error",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "1c": {
+   "answer": "asynchronous; USB",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "2a": {
+   "answer": "BUN 42F I -> 32F <-> 42F, infinite loop",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "2b": {
+   "answer": "save, disable, serve, restore; LIFO",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "3a": {
+   "answer": "X/Y table; rotate left A(i-1)",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "numbering argument added to solution and step 1"
+  },
+  "3b": {
+   "answer": "Rll A, no carry",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "4": {
+   "answer": "READ S JMP LEFT before DRTAC",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "5a": {
+   "answer": "tag 25, 13 misses, 87%, blocks 2 and 4",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "official restored: element labels 1..16 moved to a note"
+  },
+  "5b": {
+   "answer": "two independent groups; prefix sums block a plain split",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  }
+ }
+}

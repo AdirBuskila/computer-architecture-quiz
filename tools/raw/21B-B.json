@@ -1,0 +1,738 @@
+{
+ "examCode": "21B-B",
+ "examLabel": "2021 סמסטר ב' מועד ב'",
+ "year": 2021,
+ "examDate": "28.07.2021",
+ "sourceFile": "21B-B exam",
+ "contexts": {
+  "mem": {
+   "kind": "text",
+   "title": "שאלה 3: תוכן הזיכרון",
+   "text": "נתון תוכן הזיכרון (BYTE addressable) החל מכתובת `20202020H`:\n```\nAddress(hex) | 20202020 | 20202021 | 20202022 | 20202023 | ... | 2020202F\nData(hex)    |       20 |       21 |       22 |       23 | ... |       2F\nAddress(hex) | 20202030 | 20202031 | 20202032 | 20202033 | ... | 2020203F\nData(hex)    |       30 |       31 |       32 |       33 | ... |       3F\n```\n**הערה:** ייצוג המספרים לפי LITTLE ENDIAN."
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "algorithm",
+   "topic": "memory_org",
+   "points": 20,
+   "question": "- הסבר את ההבדל בין זיכרון התוכנה (CODE MEMORY) לזיכרון הנתונים (DATA MEMORY).\n- הסבר את ההבדל בין הארכיטקטורות VON NEUMANN ו-HARVARD בקשר לחיבור הזיכרון.\n- האם יש הבדל בין ההוראות במחשב RISC לעומת ההוראות במחשב CISC בקשר לפנייה לזיכרון?\n- הסבר את ההבדל בין פניה למחסנית (STACK MEMORY) לפנייה לזיכרון הנתונים (DATA MEMORY).",
+   "solution": "- **CODE** מכיל את ההוראות: נקרא בשלב ה-fetch לפי ה-`PC` ובדרך כלל לא משתנה בזמן הריצה. **DATA** מכיל את האופרנדים והתוצאות: נקרא ונכתב לפי כתובת שההוראה מגדירה.\n- **Von Neumann:** זיכרון אחד ו-bus אחד להוראות ולנתונים. **Harvard:** שני זיכרונות ושני buses, ולכן אפשר לגשת להוראה ולנתון בו-זמנית.\n- **RISC:** רק `load` ו-`store` ניגשות לנתונים; שאר ההוראות עובדות על אוגרים. **CISC:** הרבה הוראות (גם אריתמטיות) יכולות לקרוא או לכתוב אופרנד בזיכרון.\n- **Stack** הוא אזור בזיכרון שניגשים אליו לפי `SP` בשיטת LIFO (`push`/`pop`), בעיקר לכתובות חזרה ולשמירת אוגרים. ל-**DATA** ניגשים לכל כתובת לפי השיטות של המיעון (ישיר, עקיף, בסיס והיסט).",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "CODE מול DATA",
+     "points": 5
+    },
+    {
+     "text": "Von Neumann מול Harvard",
+     "points": 5
+    },
+    {
+     "text": "RISC מול CISC",
+     "points": 5
+    },
+    {
+     "text": "Stack מול DATA",
+     "points": 5
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחשוב שה-stack הוא רכיב זיכרון נפרד. זה אזור בזיכרון שיש לו שיטת גישה משלו."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "לפי איזה אוגר ניגשים ל-CODE MEMORY?",
+     "explain": "ה-PC מצביע על ההוראה הבאה.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`PC`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`SP`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "אוגר הצובר"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "מה מאפשרת ארכיטקטורת Harvard?",
+     "explain": "שני נתיבים נפרדים.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "להביא הוראה ולגשת לנתון באותו הזמן"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "להריץ הוראות בלי זיכרון"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "לאחסן את הקוד והנתונים באותו תא"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "באיזה סדר ניגשים למחסנית?",
+     "explain": "push ו-pop דרך SP.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "LIFO: האחרון שנכנס יוצא ראשון"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "FIFO: הראשון שנכנס יוצא ראשון"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "גישה אקראית בלבד לפי כתובת קבועה"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "basic_control",
+   "points": 10,
+   "question": "עבור המחשב הבסיסי HARDWIRED:\n- ציין מהו הקשר בין גודל האוגר AC לגודל הזיכרון.\n- תכנן / צייר את מעגל הבקרה עבור רכיב הזיכרון (READ, WRITE).",
+   "solution": "- **AC והזיכרון:** `AC` הוא ברוחב 16 סיביות, כרוחב מילה בזיכרון. אין לו קשר למספר המילים: הזיכרון הוא $4096\\times16$, ומספר המילים נקבע לפי `AR` בן 12 סיביות.\n- **בקרה** (שער OR לכל אות, המוזן משערי AND):\n```\nREAD  = R'.T1 + D7'.I.T3 + (D0 + D1 + D2 + D6).T4\nWRITE = R.T1  + (D3 + D5).T4 + D6.T6\n```\n`READ`: ‏fetch, קריאת כתובת עקיפה, וקריאת אופרנד ב-AND, ADD, LDA, ISZ. `WRITE`: שמירת כתובת החזרה בפסיקה, STA, BSA, ו-ISZ.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "AC ברוחב מילה, ואין קשר למספר המילים",
+     "points": 3
+    },
+    {
+     "text": "ביטוי READ",
+     "points": 4
+    },
+    {
+     "text": "ביטוי WRITE",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח את הקריאה של המיעון העקיף `D7'.I.T3`.",
+    "לשכוח את הכתיבה של מחזור הפסיקה `R.T1`."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות יש ב-AC?",
+     "answer": 16,
+     "tol": 0,
+     "explain": "כרוחב מילה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מילים יש בזיכרון של המחשב הבסיסי?",
+     "answer": 4096,
+     "tol": 0,
+     "explain": "$2^{12}$."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה איבר שייך לביטוי WRITE?",
+     "explain": "ISZ כותבת את הערך המוגדל ב-T6.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`D6.T6`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`D6.T4`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`D2.T4`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`R'.T1`"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה איבר ב-READ מטפל במיעון עקיף?",
+     "explain": "AR ← M[AR] כש-I=1.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`D7'.I.T3`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`R'.T1`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`D7.T3`"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 2,
+   "kind": "code",
+   "topic": "basic_prog",
+   "points": 10,
+   "question": "כתוב קטע תכנית לביצוע הכפל בין 2 מספרים מסוג INTEGER הנמצאים בזיכרון בכתובות סמוכות. התוצאה יש לכתוב בזיכרון בכתובת הבאה (כל הכתובות לבחירתך). בצעו עבור **המחשב הבסיסי HARDWIRED**, כל נתון 16 סיביות.",
+   "solution": "הנתונים ב-`300`, ‏`301`, התוצאה ב-`302`. כפל בשיטת shift and add: 16 איטרציות, ובכל אחת אם הסיבית הנמוכה של הכופל היא 1 מוסיפים את הנכפל, ואז מכפילים את הנכפל ב-2.\n```\nORG 100\n      LDA 300\n      STA X        / multiplicand copy\n      LDA 301\n      STA Y        / multiplier copy\n      LDA NEG16\n      STA CNT\n      CLA\n      STA 302      / product = 0\nLOOP, CLE\n      LDA Y\n      CIR          / E = low bit of Y\n      STA Y\n      SZE          / E = 0: skip the jump to ADDX\n      BUN ADDX\n      BUN NEXT\nADDX, LDA 302\n      ADD X\n      STA 302\nNEXT, CLE\n      LDA X\n      CIL          / X = 2X\n      STA X\n      ISZ CNT\n      BUN LOOP\n      HLT\nX,    DEC 0\nY,    DEC 0\nCNT,  DEC 0\nNEG16, DEC -16\n```\nהתוצאה היא 16 הסיביות הנמוכות של המכפלה. היא נכונה גם למספרים שליליים (משלים ל-2) כל עוד המכפלה נכנסת ב-16 סיביות.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "אתחול תוצאה ומונה",
+     "points": 2
+    },
+    {
+     "text": "בדיקת הסיבית הנמוכה וחיבור מותנה",
+     "points": 4
+    },
+    {
+     "text": "הזזה ולולאה של 16",
+     "points": 3
+    },
+    {
+     "text": "כתיבת התוצאה",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח `CLE` לפני `CIL` ולהכניס זבל לסיבית הנמוכה.",
+    "לחשוב ש-`SZE` קופצת. היא מדלגת כש-E=0."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה איטרציות מבצעת הלולאה?",
+     "answer": 16,
+     "tol": 0,
+     "explain": "אחת לכל סיבית של הכופל."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה עושה `SZE` כאן?",
+     "explain": "skip if E is zero.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כש-E=0 מדלגת על `BUN ADDX`, ולכן לא מחברים"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כש-E=1 מדלגת על `BUN ADDX`, ולכן לא מחברים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "מאפסת את E"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "fillblank",
+     "code": true,
+     "prompt": "השלימו את הזזת הנכפל.",
+     "lines": [
+      "NEXT, CLE",
+      "LDA X",
+      "___",
+      "STA X"
+     ],
+     "blankIndex": 2,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "CIL"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "CIR"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "INC"
+      }
+     ],
+     "correctId": "a",
+     "explain": "הזזה שמאלה היא כפל ב-2."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה יהיה ב-`302` עבור $-7$ ו-$6$ (כמספר מסומן)?",
+     "answer": -42,
+     "tol": 0,
+     "explain": "משלים ל-2 נותן את התוצאה הנכונה."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 2,
+   "kind": "code",
+   "topic": "mips_prog",
+   "points": 10,
+   "question": "כתוב קטע תכנית לביצוע הכפל בין 2 מספרים מסוג INTEGER הנמצאים בזיכרון בכתובות סמוכות, וכתוב את התוצאה בכתובת הבאה. בצעו עבור מחשב בארכיטקטורה **MIPS**, כל נתון 32 סיביות.",
+   "solution": "```\n.data\nnums: .word 0, 0, 0      # a, b, product\n.text\nla    $s0, nums\nlw    $t0, 0($s0)\nlw    $t1, 4($s0)\nmult  $t0, $t1\nmflo  $t2\nsw    $t2, 8($s0)\n```\n`mflo` לוקחת את 32 הסיביות הנמוכות של המכפלה; מניחים שהתוצאה נכנסת ב-32 סיביות.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "טעינת שני הנתונים מכתובות סמוכות (היסט 4)",
+     "points": 4
+    },
+    {
+     "text": "כפל וקבלת התוצאה",
+     "points": 4
+    },
+    {
+     "text": "שמירה בכתובת הבאה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להשתמש בהיסט 1 במקום 4.",
+    "לשכוח `mflo` אחרי `mult`."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה ההיסט (בבתים) של הנתון השני מהראשון?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "מילה היא 4 בתים."
+    },
+    {
+     "type": "order",
+     "code": true,
+     "prompt": "סדרו את ההוראות.",
+     "lines": [
+      "la $s0, nums\nlw $t0, 0($s0)\nlw $t1, 4($s0)",
+      "mult $t0, $t1",
+      "mflo $t2",
+      "sw $t2, 8($s0)"
+     ],
+     "explain": "טוענים, כופלים, קוראים מ-LO ושומרים."
+    },
+    {
+     "type": "choice",
+     "prompt": "איפה נמצאת תוצאת `mult`?",
+     "explain": "את LO קוראים עם `mflo`.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "באוגרים HI ו-LO"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "באוגר `$t0`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "ישירות בזיכרון"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 2,
+   "kind": "algorithm",
+   "topic": "alu_arith",
+   "points": 10,
+   "question": "בעזרת דוגמה הסבר את העקרונות והיתרונות של אלגוריתם BOOTH (אין צורך לבצע את כל שלבי התהליך).",
+   "solution": "Booth בודק בכל צעד את זוג הסיביות $(q_0,q_{-1})$ של הכופל: `10` מחסרים את הנכפל, `01` מחברים אותו, `00` או `11` לא עושים כלום. אחרי כל צעד הזזה אריתמטית ימינה.\n**דוגמה:** $7\\times30$ ב-8 סיביות. $30=00011110_2=32-2$, ולכן במקום 4 חיבורים (אחד לכל סיבית 1) יש רק 2 פעולות: חיסור של 7 בתחילת רצף האחדות, וחיבור בסופו: $7\\cdot32-7\\cdot2=210$.\n**יתרונות:** עובד ישירות על מספרים מסומנים במשלים ל-2, וחוסך פעולות כשיש רצפים ארוכים של אחדות או אפסים. כשהסיביות מתחלפות (`0101...`) אין חיסכון.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "כלל ההחלטה לפי זוג סיביות",
+     "points": 4
+    },
+    {
+     "text": "דוגמה",
+     "points": 3
+    },
+    {
+     "text": "יתרונות",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להחליף בין `10` (חיסור) ל-`01` (חיבור).",
+    "לבצע הזזה לוגית במקום אריתמטית."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה עושים כאשר $(q_0,q_{-1})=(1,0)$?",
+     "explain": "תחילת רצף אחדות.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "מחסרים את הנכפל"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "מחברים את הנכפל"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "רק מזיזים"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה פעולות חיבור / חיסור מבצע Booth עבור הכופל `00011110`?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "חיסור אחד וחיבור אחד."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה כופל לא נהנה מחיסכון ב-Booth?",
+     "explain": "כל זוג סיביות שונה, ולכן יש פעולה בכל צעד.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`01010101`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`00011110`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`11110000`"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "floating_point",
+   "points": 10,
+   "question": "חשב את הערך הדצימלי של הנתון שנמצא מכתובת `20202030H` במקרה ש:\n- הוגדר כ-INTEGER במחשב בארכיטקטורה MIPS.\n- הוגדר כ-REAL (FLOATING POINT SINGLE PRECISION).",
+   "solution": "little endian: המילה היא `33323130H`.\n- **INTEGER:** חיובי, $33323130_{16}=858927408$.\n- **REAL:** `0 01100110 01100100011000100110000`. סימן 0, מעריך $102-127=-25$, ולכן\n$$x=1.0110010\\,0011000\\,1001100\\,00_2\\times2^{-25}\\approx 4.1489\\times10^{-8}$$",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "בניית המילה 33323130",
+     "points": 3
+    },
+    {
+     "text": "ערך INTEGER",
+     "points": 3
+    },
+    {
+     "text": "פירוק ל-sign, exponent, fraction",
+     "points": 3
+    },
+    {
+     "text": "ערך REAL",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקרוא `30313233`.",
+    "לשכוח את ה-1 המובלע לפני המנטיסה."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "מהי המילה (hex) בכתובת `20202030`?",
+     "accept": [
+      "33323130",
+      "0x33323130"
+     ],
+     "normalize": "lower",
+     "explain": "little endian."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו ערך ה-INTEGER?",
+     "answer": 858927408,
+     "tol": 0,
+     "explain": ""
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו ה-biased exponent?",
+     "answer": 102,
+     "tol": 0,
+     "explain": "סיביות 30-23."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו המעריך האמיתי?",
+     "answer": -25,
+     "tol": 0,
+     "explain": "$102-127$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "mem"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 20,
+   "question": "הנח שהווקטור Vec עם 25 נתונים מסוג INTEGER נמצא מכתובת `20202020H` בזיכרון ולמעבד יש זיכרון מטמון (**DATA CACHE**) מסוג FOUR WAYS SET ASSOCIATIVE, בגודל 1 Kbytes, מחולק ל-32 BLOCK-ים.\n- חשב את גודל ה-TAG.\n- הנח שהמעבד צריך לקרוא נתון מכתובת `20202034H`. **תאר את התהליך** (במקרה של MISS) וכתוב את התוכן של ה-CACHE אחרי ביצוע הפעולה (כולל ערך ה-TAG).\n- בהמשך, הנח שהמעבד צריך לכתוב נתון בכתובת `20202038H`. **תאר את התהליך** (שיטת הכתיבה WRITE BACK או WRITE THROUGH לבחירתך).",
+   "solution": "$1024/32=32$ בתים בבלוק; $32/4=8$ sets. offset 5 סיביות, set 3 סיביות, ולכן **TAG = 24 סיביות**.\n**קריאה מ-`20202034`:** set = 1 (בלוקים 4-7), tag = `202020`. נניח cache ריק: MISS. טוענים את 32 הבתים `20202020`-`2020203F` לבלוק 4, מדליקים valid, שומרים את ה-tag, ‏LRU=0, ואז מעבירים למעבד את המילה `37363534`.\n```\nset block tag(hex) V D LRU data (20202020..2020203F)\n  1     4   202020 1 0   0 20 21 .. 2F 30 31 .. 3F\n```\n**כתיבה ל-`20202038`:** אותו set ואותו tag, ולכן HIT. ב-**write back** מעדכנים את בתים 24-27 של הבלוק ומדליקים dirty (הזיכרון יתעדכן כשהבלוק יוחלף).",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "גודל בלוק, sets ו-TAG של 24",
+     "points": 6
+    },
+    {
+     "text": "MISS, set 1 וטעינת 32 בתים",
+     "points": 7
+    },
+    {
+     "text": "תוכן ה-cache",
+     "points": 3
+    },
+    {
+     "text": "כתיבה: HIT ו-dirty",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקחת את 32 כמספר ה-sets. זה מספר הבלוקים, ולכן יש $32/4=8$ sets.",
+    "לטעון רק את 4 הבתים המבוקשים ולא את כל הבלוק."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה גודל בלוק בבתים?",
+     "answer": 32,
+     "tol": 0,
+     "explain": "$1024/32$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות ב-TAG?",
+     "answer": 24,
+     "tol": 0,
+     "explain": "$32-3-5$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "לאיזה set ממופה `20202034`?",
+     "answer": 1,
+     "tol": 0,
+     "explain": "סיביות 7-5 של `34` הן `001`."
+    },
+    {
+     "type": "text",
+     "prompt": "מהי המילה (hex) שמעבירים למעבד מכתובת `20202034`?",
+     "accept": [
+      "37363534",
+      "0x37363534"
+     ],
+     "normalize": "lower",
+     "explain": "little endian."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה קורה בכתיבה ל-`20202038` ב-write back?",
+     "explain": "הכתובת באותו בלוק.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "HIT: מעדכנים את הבלוק ב-cache ומדליקים dirty"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "MISS: טוענים בלוק חדש ל-set 1"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "HIT: כותבים רק לזיכרון הראשי"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "mem"
+  },
+  {
+   "num": 4,
+   "kind": "algorithm",
+   "topic": "io_interrupts",
+   "points": 10,
+   "question": "- תאר את תהליך קבלה וטיפול בפסיקה (באופן כללי או במחשב מסוג HARDWIRED, לבחירתך).\n- הסבר האם / איך הפסיקה מפריעה לעבודה ב-PARALLEL COMPUTING.",
+   "solution": "**במחשב הבסיסי:** התקן מדליק דגל (FGI/FGO). אם IEN=1, בסוף ההוראה נדלק R ומתבצע מחזור פסיקה: ה-PC נשמר ב-`M[0]`, ‏PC=1, ‏IEN=0. שגרת הטיפול מזהה את ההתקן (SKI/SKO), מטפלת בו, מריצה `ION` וחוזרת בעזרת `BUN 0 I`.\n**ב-parallel computing:** המעבד שקיבל את הפסיקה עוצר את חלקו בחישוב. כשיש נקודת סנכרון, שאר המעבדים מחכים לו, ולכן כל התוכנית מתעכבת וההאצה קטנה. אפשר לצמצם זאת אם מפנים את הפסיקות למעבד ייעודי או משתמשים ב-DMA.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי הפסיקה ומחזור הפסיקה",
+     "points": 3
+    },
+    {
+     "text": "שגרת טיפול וחזרה",
+     "points": 3
+    },
+    {
+     "text": "ההשפעה על סנכרון והאצה",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לתאר רק את הפסיקה ולשכוח את ההשפעה על העבודה המקבילית."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "באיזו כתובת נשמר ה-PC בפסיקה במחשב הבסיסי?",
+     "answer": 0,
+     "tol": 0,
+     "explain": "M[0] ← PC."
+    },
+    {
+     "type": "choice",
+     "prompt": "למה פסיקה במעבד אחד יכולה לעכב את כולם?",
+     "explain": "החישוב מסתיים רק כשהאיטי ביותר מסתיים.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "השאר מחכים לו בנקודת הסנכרון"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כל המעבדים מריצים תמיד את אותה שגרת פסיקה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "הפסיקה מוחקת את תוצאות הביניים של כולם"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "מה עוזר לצמצם את ההפרעה?",
+     "explain": "כך שאר המעבדים לא נעצרים.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "להפנות את הפסיקות למעבד ייעודי"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "להוסיף מעבדים בלי לשנות דבר"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "להשאיר IEN=1 בתוך שגרת הטיפול"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified"
+  }
+ ]
+}

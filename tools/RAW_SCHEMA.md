@@ -130,7 +130,7 @@ like person names; keep it out of git (it is a list of the very names being hidd
 "פתרון סטודנט"; the transcriber strips names, initials, student ids and handles from the text and from figure crops.
 
 ## Guided courses ("צריך עזרה?")
-Per hard topic area (4-8 per app, chosen at the triage gate) a ladder of 6-10 levels, small to exam-sized. Each level
+Per hard topic area (2-5 per app, chosen at the triage gate) a ladder of 6-10 levels, small to exam-sized. Each level
 runs **lesson -> quiz -> summary**; levels are all open (soft unlock), a level is passed at **PASS = 80%** (constant in
 `course-ui.js`; `course_lint.js` checks it), the first unpassed level is highlighted, progress lives in
 `localStorage` under `<storePrefix>_course_<id>_v1` (every access in try/catch, in-memory fallback), separate from the

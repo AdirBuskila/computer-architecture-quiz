@@ -1,0 +1,118 @@
+{
+ "examCode": "23A-B",
+ "answers": {
+  "1a": {
+   "answer": "05000474",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "1b": {
+   "answer": "tag 25 bits, 4 blocks in sets 0-3, 16/20",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "1c": {
+   "answer": "re-derived; same result",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "2a": {
+   "answer": "re-derived; same result",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "2b": {
+   "answer": "re-derived; same result",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "3a": {
+   "answer": "re-derived; same result",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "3b": {
+   "answer": "re-derived; same result",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "4a": {
+   "answer": "11000011 01001100 11001100 -> 11010111 00100010 00100010, CRC16",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "PID wire order: was 00111100, step answers changed"
+  },
+  "4b": {
+   "answer": "5 stages; k=4 gives 100/28=3.57",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "speedup for 4 stages was 3.70 (27 clocks)"
+  }
+ }
+}

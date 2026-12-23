@@ -1,0 +1,753 @@
+{
+ "examCode": "20B-A",
+ "examLabel": "2020 סמסטר ב' מועד א'",
+ "year": 2020,
+ "examDate": "17.6.2020",
+ "sourceFile": "20B-A exam",
+ "contexts": {
+  "c1": {
+   "kind": "text",
+   "title": "נתוני שאלה 1",
+   "text": "בזיכרון של מחשב (BYTE addressable), החל מכתובת `10204030H`, נמצאים הנתונים `x, y` שהוגדרו (ערך דצימלי):\n```c\nint   x = -203;    // word signed integer (16 bits)\nfloat y = -203.0;  // floating point single precision (32 bits)\n```\nייצוג המספרים: LITTLE ENDIAN."
+  },
+  "c4": {
+   "kind": "code",
+   "title": "קטע התוכנית של שאלה 4",
+   "code": "#define N 120\nvoid main ()\n{\n  int a [N], b [N], sumab [N], prodab [N];\n  float c [N], d [N], sumcd [N], prodcd [N];   // every item is 32 bits\n  int i, j;\n  ...\n  for (i=0; i<N; i++)        // 1\n  {\n    sumab [i] = a[i] + b[i];\n    prodab [i] = a[i] * b[i];\n    sumcd [i] = c[i] + d[i];\n    prodcd [i] = c[i] * d[i];\n  }\n  ...\n  for (j=0; j < N; j++)      // 2\n  {\n    if (sumcd[j] > 1234.5) printf (\"\\n GT \");\n    else printf (\"\\n LE \");\n  }\n}"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "number_rep",
+   "points": 10,
+   "question": "כתבו את תוכן הזיכרון (בקוד HEX או בבינארי) בהתאם לערכים של `x` ו-`y`. יש להוסיף כתובות לטבלה לפי הצורך.\n```\nAddress (hex)     10204030  10204031  ...\nData (hex/bin)    ...       ...       ...\n```",
+   "solution": "**x:** $203 = 00CB_{16}$, ומשלים ל-2 ב-16 סיביות: `FF35`.\n**y:** $203 = 11001011_2 = 1.1001011_2 \\cdot 2^7$. סימן 1, אקספוננט מוטה $127+7=134=10000110_2$, ולכן `y = C34B0000`.\nLITTLE ENDIAN, כש-`y` נשמר מיד אחרי `x`:\n```\nAddress   10204030 10204031 10204032 10204033 10204034 10204035\nData      35       FF       00       00       4B       C3\nvar       x        x        y        y        y        y\n```\nהערה: בטופס המודפס ובפתרון הרשמי כותרות הכתובות הן `10204030, 10204130, ...`, כלומר קפיצה של `100H`. זו טעות דפוס בטופס: בזיכרון שממוען לפי בתים הכתובות עוקבות, וכך הן כתובות כאן. הבתים וסדרם זהים לפתרון הרשמי.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "ייצוג x: FF35",
+     "points": 3
+    },
+    {
+     "text": "ייצוג y: C34B0000",
+     "points": 4
+    },
+    {
+     "text": "סדר LITTLE ENDIAN בכתובות עוקבות",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לכתוב את הבית העליון בכתובת הנמוכה.",
+    "להמציא כתובות שקופצות ב-`100H` במקום ב-1."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "כתבו את `x` כ-4 ספרות hex.",
+     "accept": [
+      "ff35",
+      "ff35h",
+      "0xff35"
+     ],
+     "normalize": "lower",
+     "explain": "$10000_{16}-00CB_{16}=FF35_{16}$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו האקספוננט המוטה של `y`?",
+     "answer": 134,
+     "tol": 0,
+     "explain": "$127+7=134$."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את `y` כ-8 ספרות hex.",
+     "accept": [
+      "c34b0000",
+      "c34b0000h",
+      "0xc34b0000"
+     ],
+     "normalize": "lower",
+     "explain": "סימן 1, אקספוננט 134, מנטיסה 1001011."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה בית נמצא בכתובת `10204035`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`C3`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`4B`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`00`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "הבית העליון של `y` בכתובת הגבוהה."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 10,
+   "question": "הניחו שיש לשדר את הנתון `x`.\n- כתבו את סדרת הסיביות שיש לשלוח בתקשורת USB (בפורמט NRZI). הסבירו מתי ולמה יש צורך בהוספת סיבית (STUFFED BIT).\n- כתבו את סדרת הסיביות שיש לשלוח בתקשורת I²C על ידי ה-MASTER ל-SLAVE בכתובת `H88`.",
+   "solution": "**USB:** שולחים את `35` ואחריו `FF`, כל בית LSB ראשון. רמת ההתחלה היא 1; 0 הופך את הרמה ו-1 משאיר אותה.\n```\nDATA (LSB first)       10101100 11111111\nwith stuffed bit       10101100 11111101 1\nNRZI (start level 1)   10011101 11111100 0\n```\n**STUFFED BIT:** אחרי שש סיביות `1` רצופות מוסיפים `0`, כי רצף אחדות לא יוצר מעבר בקו והמקלט מאבד סנכרון. המקלט מסיר את ה-`0` המוסף.\n**I²C:** `88H = 136 > 127`, ולכן משתמשים בכתובת של 10 סיביות, `00 1000 1000`. שולחים MSB ראשון, הבית `FF` ואחריו `35`:\n```\nS 11110000 A 10001000 A 11111111 A 00110101 A P\n```",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "DATA ב-LSB first",
+     "points": 2
+    },
+    {
+     "text": "סיבית מוספת במקום הנכון וההסבר",
+     "points": 3
+    },
+    {
+     "text": "NRZI",
+     "points": 2
+    },
+    {
+     "text": "רצף I2C עם כתובת 10 סיביות",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להוסיף את ה-0 אחרי חמש אחדות (זה ב-CAN), במקום אחרי שש.",
+    "להתייחס ל-`88H` ככתובת של 7 סיביות."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "כתבו את סיביות הנתון ב-USB אחרי הוספת ה-STUFFED BIT (ללא רווחים).",
+     "accept": [
+      "10101100111111011",
+      "10101100 11111101 1"
+     ],
+     "normalize": "lower",
+     "explain": "ה-0 נוסף אחרי שש האחדות הראשונות של הבית `FF`."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את אות ה-NRZI (רמת התחלה 1, ללא רווחים).",
+     "accept": [
+      "10011101111111000",
+      "10011101 11111100 0"
+     ],
+     "normalize": "lower",
+     "explain": "0 הופך, 1 משאיר."
+    },
+    {
+     "type": "text",
+     "prompt": "מהו הבית הראשון שנשלח ב-I²C אחרי START?",
+     "accept": [
+      "11110000"
+     ],
+     "normalize": "lower",
+     "explain": "`11110`, אחריו `a9 a8 = 00` ו-`W = 0`."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה בית נתון נשלח ראשון ב-I²C?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`FF`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`35`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ה-MSB קודם, כמו בפתרון."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c1"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "basic_control",
+   "points": 10,
+   "question": "עבור המחשב הבסיסי מסוג HARDWIRED: תכננו את המעגל להפעלת קווי הבקרה READ ו-WRITE של הזיכרון. כתבו את הנוסחאות או שרטטו את המעגל.",
+   "solution": "הפתרון הרשמי עם תיקון: ביטוי ה-READ הרשמי נכון, אבל ביטוי ה-WRITE הרשמי הוא העתק של ביטוי ה-READ ואינו מתאר כתיבה.\n$$READ = R'T_1 + D_7'IT_3 + (D_0+D_1+D_2+D_6)T_4$$\n$$WRITE = RT_1 + (D_3+D_5)T_4 + D_6T_6$$\n**READ:** שליפת הוראה (`IR <- M[AR]`), קריאת כתובת בעקיפין (`AR <- M[AR]`), וקריאת אופרנד ב-AND, ADD, LDA, ISZ (`DR <- M[AR]`).\n**WRITE:** שמירת כתובת החזרה במחזור הפסיקה (`M[AR] <- TR`), STA (`M[AR] <- AC`), BSA (`M[AR] <- PC`) ו-ISZ (`M[AR] <- DR`).\nהמעגל: שערי AND לכל מכפלה ושער OR אחד לכל קו.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "ביטוי READ",
+     "points": 4
+    },
+    {
+     "text": "ביטוי WRITE",
+     "points": 5
+    },
+    {
+     "text": "הסבר או שרטוט שערים",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח את הכתיבה במחזור הפסיקה.",
+    "לשייך את הכתיבה של ISZ ל-`T4` במקום ל-`T6`."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזה ביטוי מפעיל את WRITE?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$RT_1 + (D_3+D_5)T_4 + D_6T_6$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$R'T_1 + D_7'IT_3 + (D_0+D_1+D_2+D_6)T_4$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$RT_1 + (D_3+D_5+D_6)T_4$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "STA ו-BSA כותבות ב-`T4`, ISZ ב-`T6`, והפסיקה ב-`RT1`."
+    },
+    {
+     "type": "choice",
+     "prompt": "אילו הוראות קוראות אופרנד מהזיכרון ב-`T4`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "AND, ADD, LDA, ISZ"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "STA, BSA, BUN"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "AND, ADD, STA, BSA"
+      }
+     ],
+     "correctId": "a",
+     "explain": "אלה ההוראות שצריכות את ערך האופרנד."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו מיקרו-פעולה היא כתיבה של ISZ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`M[AR] <- DR` בזמן `T6`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`DR <- M[AR]` בזמן `T4`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`DR <- DR+1` בזמן `T5`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "רק היא כותבת לזיכרון."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "io_interrupts",
+   "points": 5,
+   "question": "עבור המחשב הבסיסי: הסבירו בקצרה את התהליך לטיפול בפסיקות.",
+   "solution": "1. מסיימים את ההוראה הנוכחית.\n2. שומרים את ה-PC (כתובת ההוראה הבאה); במחשב הבסיסי ב-`M[0]`, וקופצים לכתובת 1.\n3. חוסמים קבלת פסיקה חדשה (`IEN <- 0`).\n4. מבצעים את השגרה המטפלת בפסיקה.\n5. מאפשרים פסיקות (`ION`) וחוזרים לתוכנית הראשית (`BUN 0 I`).",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "סיום ההוראה ושמירת PC",
+     "points": 2
+    },
+    {
+     "text": "חסימת פסיקות ושגרת טיפול",
+     "points": 2
+    },
+    {
+     "text": "חזרה לתוכנית",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחשוב שהפסיקה קוטעת הוראה באמצע."
+   ],
+   "steps": [
+    {
+     "type": "order",
+     "prompt": "סדרו את שלבי הטיפול בפסיקה.",
+     "lines": [
+      "סיום ההוראה הנוכחית",
+      "שמירת ה-PC",
+      "ביצוע השגרה המטפלת",
+      "חזרה לתוכנית הראשית"
+     ],
+     "explain": "זה הסדר בפתרון."
+    },
+    {
+     "type": "numeric",
+     "prompt": "באיזו כתובת במחשב הבסיסי נשמרת כתובת החזרה?",
+     "answer": 0,
+     "tol": 0,
+     "explain": "`M[0]`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "parallel",
+   "points": 5,
+   "question": "ציינו מהו סוג המחשב הבסיסי לפי FLYNN TAXONOMY.",
+   "solution": "**SISD** (Single Instruction, Single Data): זרם הוראות אחד וזרם נתונים אחד, ושום דבר לא מתבצע במקביל.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "SISD",
+     "points": 3
+    },
+    {
+     "text": "נימוק",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להתבלבל עם סיווג RISC/CISC, שאינו חלק מ-Flynn."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מהו הסוג?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "SISD"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "SIMD"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "MISD"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "MIMD"
+      }
+     ],
+     "correctId": "a",
+     "explain": "מעבד אחד, הוראה אחת על נתון אחד."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה פירוש SISD?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "Single Instruction, Single Data"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "Single Input, Single Device"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "Simple Instruction Set Design"
+      }
+     ],
+     "correctId": "a",
+     "explain": "הסיווג של Flynn לפי זרמי הוראות ונתונים."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג"
+  },
+  {
+   "num": 3,
+   "kind": "code",
+   "topic": "mips_prog",
+   "points": 10,
+   "question": "עבור מחשב MIPS: כתבו קטע תוכנית המאפשרת עדכון של 25 נתונים מסוג INTEGER מווקטור `Vec` בזיכרון כדלקמן:\n```\nVec     Vec[0]  Vec[1]  Vec[2]  ...  Vec[24]\nתוכן    1       2       3       ...  25\n```",
+   "solution": "הפתרון הרשמי עם תיקון: בתוכנית הרשמית כתוב `addi $t1, $t1, 1` כש-`$t1 = 4i`, ולכן נשמרים הערכים 1, 5, 9, ... במקום 1, 2, 3, .... התיקון: `addi $t1, $t0, 1`.\n```asm\n.data\nVec:  .space 100              # 25 integers\n.text\n      la   $a0, Vec\n      li   $a1, 25\n      move $t0, $zero         # i = 0\nloop: sll  $t1, $t0, 2        # i*4\n      add  $t2, $a0, $t1      # address of Vec[i]\n      addi $t1, $t0, 1        # value i+1\n      sw   $t1, 0($t2)\n      addi $t0, $t0, 1        # i++\n      slt  $t3, $t0, $a1\n      bne  $t3, $zero, loop\n```",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חישוב כתובת האיבר",
+     "points": 3
+    },
+    {
+     "text": "שמירת הערך i+1",
+     "points": 4
+    },
+    {
+     "text": "בקרת הלולאה ל-25 איברים",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להוסיף 1 לאוגר שמחזיק את ההיסט `i*4`, ולשמור 1, 5, 9 וכן הלאה."
+   ],
+   "steps": [
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את ההוראה שמכינה את הערך לשמירה.",
+     "lines": [
+      "sll  $t1, $t0, 2",
+      "add  $t2, $a0, $t1",
+      "___",
+      "sw   $t1, 0($t2)"
+     ],
+     "blankIndex": 2,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "addi $t1, $t0, 1"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "addi $t1, $t1, 1"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "addi $t1, $t0, 0"
+      }
+     ],
+     "correctId": "a",
+     "explain": "הערך הוא `i+1`.",
+     "code": true
+    },
+    {
+     "type": "findbug",
+     "prompt": "איזו שורה שגויה?",
+     "lines": [
+      "sll $t1, $t0, 2",
+      "add $t2, $a0, $t1",
+      "addi $t1, $t1, 1",
+      "sw $t1, 0($t2)",
+      "addi $t0, $t0, 1"
+     ],
+     "bugIndex": 2,
+     "explain": "כאן `$t1 = 4i`, ולכן נשמר `4i+1`.",
+     "code": true
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה יישמר ב-`Vec[2]` אם משתמשים ב-`addi $t1, $t1, 1`?",
+     "answer": 9,
+     "tol": 0,
+     "explain": "$4\\cdot 2+1=9$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "pipeline",
+   "points": 10,
+   "question": "תארו את שלבי ה-PIPELINE לביצוע הוראה במעבד MIPS, והסבירו בעזרת התוכנית שלכם את הבעיות בעבודה עם PIPELINE.",
+   "solution": "השלבים: Fetch (F), Decode וקריאת אוגרים (D), Execute (E), Memory (M), Write back (W).\nהבעיות:\n- **תלות בנתונים:** למשל `add` צריכה את `$t1` מ-`sll`, ו-`sw` צריכה את `$t1` מ-`addi`. בלי forwarding זה 2 מחזורי השהיה.\n- **הסתעפות:** ב-`bne` צריך לחזות מה ההוראה הבאה; חיזוי שגוי עולה במחזורים.\n- **החטאת CACHE:** גישה לזיכרון שמפספסת את ה-CACHE עוצרת את ה-PIPELINE.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חמשת השלבים",
+     "points": 4
+    },
+    {
+     "text": "תלות בנתונים עם דוגמה",
+     "points": 3
+    },
+    {
+     "text": "הסתעפות והחטאת cache",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לתאר את הבעיות בלי להצביע על הוראות בתוכנית."
+   ],
+   "steps": [
+    {
+     "type": "order",
+     "prompt": "סדרו את שלבי ה-PIPELINE.",
+     "lines": [
+      "F",
+      "D",
+      "E",
+      "M",
+      "W"
+     ],
+     "explain": "שליפה, פיענוח, ביצוע, זיכרון, כתיבה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "בלי forwarding, כמה מחזורי השהיה יש בין `sll $t1` ל-`add` שאחריה?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "E של `add` מחכה ל-W של `sll`."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו בעיה יוצרת `bne`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "בעיית הסתעפות (חיזוי)"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "תלות בזיכרון"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "החטאת CACHE של נתונים"
+      }
+     ],
+     "correctId": "a",
+     "explain": "היא משנה את רצף השליפה."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "parallel",
+   "points": 15,
+   "question": "נתון שזמן ביצוע הלולאה `for (i=0; i<N; i++) // 1` הוא 80% מזמן ביצוע התוכנית. תנו פתרון, בעזרת PARALLEL COMPUTING, כדי שזמן ביצוע התוכנית יהיה פחות משליש הזמן בלי שימוש ב-PARALLEL COMPUTING.\n- הסבירו האם ניתן להשתמש ב-DOMAIN DECOMPOSITION או ב-FUNCTIONAL DECOMPOSITION.\n- חשבו את מספר המעבדים שעובדים במקביל. הסבירו האם החישוב הוא לפי החוק של Amdahl או לפי Gustafson.\n**הערה:** אין להתייחס לזמן הסנכרון בין המעבדים.",
+   "solution": "הפתרון הרשמי עם תיקון: עם 6 מעבדים הזמן הוא בדיוק שליש, ונדרש **פחות** משליש. לכן צריך 7 מעבדים.\nאפשר **domain decomposition** (האיטרציות בלתי תלויות, ומחלקים את 120 האינדקסים בין המעבדים), ואפשר גם **functional decomposition** (ארבע הפעולות בגוף הלולאה בלתי תלויות), וגם שילוב שלהם.\nלפי **Amdahl** (גודל הבעיה קבוע), עם חלק סדרתי 0.2:\n$$0.2+\\frac{0.8}{N} < \\frac13 \\Rightarrow N > 6 \\Rightarrow N = 7$$\nעם $N=7$ הזמן הוא בערך $0.314$ מהזמן המקורי.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "פירוק אפשרי והסבר אי-התלות",
+     "points": 5
+    },
+    {
+     "text": "נוסחת Amdahl ונימוק",
+     "points": 5
+    },
+    {
+     "text": "N = 7",
+     "points": 5
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לענות 6: אז הזמן שווה לשליש ולא קטן ממנו.",
+    "להשתמש ב-Gustafson כשגודל הבעיה קבוע."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "למה אפשר domain decomposition בלולאה 1?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "האיטרציות בלתי תלויות זו בזו"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כל איטרציה משתמשת בתוצאת הקודמת"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "יש בלולאה הדפסה"
+      }
+     ],
+     "correctId": "a",
+     "explain": "כל אינדקס מחושב לבדו."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מעבדים נותנים בדיוק שליש מהזמן?",
+     "answer": 6,
+     "tol": 0,
+     "explain": "$0.2+\\frac{0.8}{6}=\\frac13$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה מספר המעבדים המינימלי כדי שהזמן יהיה פחות משליש?",
+     "answer": 7,
+     "tol": 0,
+     "explain": "צריך יותר מ-6."
+    },
+    {
+     "type": "choice",
+     "prompt": "לפי איזה חוק החישוב?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "Amdahl"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "Gustafson"
+      }
+     ],
+     "correctId": "a",
+     "explain": "התוכנית קבועה ומקצרים את זמנה."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c4"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 25,
+   "question": "הניחו שמעבד בעל זיכרון 4GB (BYTE addressable) עם DATA CACHE מסוג 4 ways set associative, בגודל כולל 1024 bytes המחולקים לשמונה BLOCK-ים, מבצע את לולאה 2:\n```c\nfor (j=0; j < N; j++) // 2\n{\n  if (sumcd[j] > 1234.5) printf (\"\\n GT \");\n  else printf (\"\\n LE \");\n}\n```\nחשבו את ה-HIT RATE ותארו את תוכן ה-CACHE (כולל ערך המונה של LRU) בסוף ביצוע הלולאה.\n- הניחו שלפני ביצוע הלולאה ה-CACHE ריק.\n- כתובת ההתחלה של המערך `sumcd` היא `10203040H`.\n- העתיקו ומלאו את הטבלה:\n```\n# Block   0  1  2  3  4  5  6  7\nData\nLRU\n```\n- הסבירו האם ב-CACHE יהיו עוד נתונים (חוץ מ-DATA ומונה LRU), ואם כן, אילו.",
+   "solution": "בלוק: $1024/8=128$ בתים (32 מספרי float). $8/4=2$ קבוצות. כתובת: 24 סיביות TAG, סיבית קבוצה אחת, 7 סיביות היסט.\n`sumcd` תופס 480 בתים, `10203040` עד `1020321F`:\n```\nrange                 set  block  elements\n10203000-1020307F     0    0      16\n10203080-102030FF     1    4      32\n10203100-1020317F     0    1      32\n10203180-102031FF     1    5      32\n10203200-1020327F     0    2       8\n```\nבכל בלוק הגישה הראשונה היא החטאה: 5 החטאות, 115 פגיעות.\n$$HIT\\ RATE = \\frac{115}{120} = 95.83\\%$$\n```\nset       0                                   1\n# Block   0         1         2         3     4         5         6   7\nData      10203000  10203100  10203200  -     10203080  10203180  -   -\nLRU       2         1         0         -     1         0         -   -\n```\n(בטבלה מצוינת כתובת ההתחלה של כל בלוק.) בנוסף יש בכל בלוק **TAG** וסיבית **valid**, וסיבית **dirty** אם הכתיבה היא WRITE BACK.\nמניחים ש-`j` נמצא באוגר, כך שהגישות היחידות ל-DATA CACHE הן ל-`sumcd`.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חלוקת הכתובת: בלוק 128, שתי קבוצות, TAG 24",
+     "points": 6
+    },
+    {
+     "text": "HIT RATE = 115/120",
+     "points": 8
+    },
+    {
+     "text": "תוכן הבלוקים ו-LRU",
+     "points": 8
+    },
+    {
+     "text": "מידע נוסף: tag, valid, dirty",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להניח שהמערך מתחיל בתחילת בלוק: בבלוק הראשון יש רק 16 איברים.",
+    "לכתוב את ה-LRU הגבוה לבלוק החדש; 0 הוא האחרון שהיה בשימוש."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה קבוצות (sets) יש?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "$8/4=2$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה איברים של `sumcd` נמצאים בבלוק הראשון?",
+     "answer": 16,
+     "tol": 0,
+     "explain": "`10203040` נמצאת באמצע בלוק של 128 בתים."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה החטאות יש בלולאה?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "חמישה בלוקים שונים."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ה-HIT RATE באחוזים (שתי ספרות אחרי הנקודה)?",
+     "answer": 95.83,
+     "tol": 0.01,
+     "explain": "$115/120$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ערך ה-LRU של בלוק 0 בסוף?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "הוא הוותיק ביותר מבין שלושת הבלוקים בקבוצה 0."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c4"
+  }
+ ],
+ "solutionFile": "20B-A solution"
+}

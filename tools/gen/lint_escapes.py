@@ -4,22 +4,25 @@ import json, re, glob, sys
 # an escaped dollar (backslash + $, e.g. a MIPS register) is not a math delimiter
 RX = re.compile(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$|(?<!\\)\$(.+?)(?<!\\)\$", re.S)
 bad = 0
-def walk(x, where):
+def walk(x, where, literal=False):
     global bad
     if isinstance(x, str):
         for ch in "\t\r\x08\x0b\x0c\x07":
             if ch in x:
                 bad += 1; print(f"{where}: control char {ch!r}: ...{x[max(0,x.index(ch)-40):x.index(ch)+20]!r}")
         # fenced code blocks are literal (no math): drop them before looking for $...$ spans
+        if literal: return
         scan = re.sub(r"^```[A-Za-z0-9+#_-]{0,12}[ \t]*\n.*?^```[ \t]*$", "", x, flags=re.S | re.M)
         for m in RX.finditer(scan):
             span = m.group(1) or m.group(2)
             if "\n" in span:
                 bad += 1; print(f"{where}: newline inside math: {span[:80]!r}")
     elif isinstance(x, list):
-        for i, v in enumerate(x): walk(v, f"{where}[{i}]")
+        for i, v in enumerate(x): walk(v, f"{where}[{i}]", literal)
     elif isinstance(x, dict):
-        for k, v in x.items(): walk(v, f"{where}.{k}")
+        # literal code (a code context, or the lines of a code:true step) has no math: "$t4, x\nla $t1" is MIPS
+        code = x.get("code") is True
+        for k, v in x.items(): walk(v, f"{where}.{k}", literal or (k == "code" and isinstance(v, str)) or (code and k in ("lines", "options")))
 EXAM_RE = re.compile(r"^(\d{2}[A-Z]-[A-Z]|SAMP-\d+|DEMO-[A-Z])\.json$")
 for f in sorted(glob.glob("tools/raw/*.json")):
     if not EXAM_RE.match(f.replace("\\", "/").split("/")[-1]): continue

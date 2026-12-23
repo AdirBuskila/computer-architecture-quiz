@@ -4,7 +4,7 @@
   "descriptionHe": "תרגול מבחנים - מבוא לארכיטקטורת מחשבים",
   "accent": "#f59e0b",
   "accent2": "#7c3aed",
-  "sourceFolder": "C:/Users/Adir/Desktop/BSC/../Rockey",
+  "sourceFolder": "",
   "topics": [
     [
       "number_rep",
@@ -67,42 +67,139 @@
       "מחשוב מקבילי"
     ]
   ],
-  "briefs": [],
+  "briefs": [
+    [
+      "01 - number_rep.md",
+      "number_rep",
+      "number_rep",
+      "topic"
+    ],
+    [
+      "02 - floating_point.md",
+      "floating_point",
+      "floating_point",
+      "topic"
+    ],
+    [
+      "03 - error_codes.md",
+      "error_codes",
+      "error_codes",
+      "topic"
+    ],
+    [
+      "04 - serial_comm.md",
+      "serial_comm",
+      "serial_comm",
+      "topic"
+    ],
+    [
+      "05 - logic_circuits.md",
+      "logic_circuits",
+      "logic_circuits",
+      "topic"
+    ],
+    [
+      "06 - alu_arith.md",
+      "alu_arith",
+      "alu_arith",
+      "topic"
+    ],
+    [
+      "07 - basic_prog.md",
+      "basic_prog",
+      "basic_prog",
+      "topic"
+    ],
+    [
+      "08 - basic_control.md",
+      "basic_control",
+      "basic_control",
+      "topic"
+    ],
+    [
+      "09 - microprog.md",
+      "microprog",
+      "microprog",
+      "topic"
+    ],
+    [
+      "10 - mips_prog.md",
+      "mips_prog",
+      "mips_prog",
+      "topic"
+    ],
+    [
+      "11 - pipeline.md",
+      "pipeline",
+      "pipeline",
+      "topic"
+    ],
+    [
+      "12 - cache.md",
+      "cache",
+      "cache",
+      "topic"
+    ],
+    [
+      "13 - memory_org.md",
+      "memory_org",
+      "memory_org",
+      "topic"
+    ],
+    [
+      "14 - io_interrupts.md",
+      "io_interrupts",
+      "io_interrupts",
+      "topic"
+    ],
+    [
+      "15 - parallel.md",
+      "parallel",
+      "parallel",
+      "topic"
+    ],
+    [
+      "16 - cheat.md",
+      "cheat",
+      "number_rep",
+      "cheat"
+    ]
+  ],
   "needHelp": [
     {
       "id": "numbers",
-      "title": "מספרים בזיכרון",
       "icon": "🔢",
       "topic": "floating_point",
-      "entry": "מתבלבלים בין Endian, משלים ל-2 ו-Float?"
+      "titleHe": "מספרים בזיכרון",
+      "entryLabelHe": "מתבלבלים בין Endian, משלים ל-2 ו-Float?"
     },
     {
       "id": "serial",
-      "title": "תקשורת טורית",
       "icon": "📡",
       "topic": "serial_comm",
-      "entry": "לא בטוחים איך כותבים את סדרת הסיביות?"
+      "titleHe": "תקשורת טורית",
+      "entryLabelHe": "לא בטוחים איך כותבים את סדרת הסיביות?"
     },
     {
       "id": "basicprog",
-      "title": "תוכניות למחשב הבסיסי",
       "icon": "🖥️",
       "topic": "basic_prog",
-      "entry": "נתקעים בכתיבת תוכנית למחשב הבסיסי?"
+      "titleHe": "תוכניות למחשב הבסיסי",
+      "entryLabelHe": "נתקעים בכתיבת תוכנית למחשב הבסיסי?"
     },
     {
       "id": "cache",
-      "title": "זיכרון מטמון",
       "icon": "🗄️",
       "topic": "cache",
-      "entry": "לא יודעים איך למלא את טבלת ה-Cache?"
+      "titleHe": "זיכרון מטמון",
+      "entryLabelHe": "לא יודעים איך למלא את טבלת ה-Cache?"
     },
     {
       "id": "pipeline",
-      "title": "Pipeline של MIPS",
       "icon": "⛓️",
       "topic": "pipeline",
-      "entry": "לא רואים איפה נוצרות ההשהיות?"
+      "titleHe": "Pipeline של MIPS",
+      "entryLabelHe": "לא רואים איפה נוצרות ההשהיות?"
     }
   ],
   "storePrefix": "computer-architecture",

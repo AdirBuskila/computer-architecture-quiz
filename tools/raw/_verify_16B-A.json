@@ -1,0 +1,124 @@
+{
+ "examCode": "16B-A",
+ "answers": {
+  "1a": {
+   "answer": "FFFB",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "1b": {
+   "answer": "001010111111111111111; 625us; 110000000111111100",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "2": {
+   "answer": "IEN, priority, stack",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "3a": {
+   "answer": "E=sign then CIR",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "3b": {
+   "answer": "ORG 56, S->SHR",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "step 1 prompt now says decimal (56 = 38h)"
+  },
+  "4a": {
+   "answer": "25",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "4b": {
+   "answer": "valid, dirty, LRU 2 bits",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "4c": {
+   "answer": "set 5, 6/8 = 75% (word = 16 bit)",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "5a": {
+   "answer": "2.5 Amdahl",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "5b": {
+   "answer": "3.8x; slowest stage; RAW + branch",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  }
+ }
+}

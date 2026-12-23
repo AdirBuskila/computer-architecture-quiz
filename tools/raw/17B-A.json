@@ -1,0 +1,713 @@
+{
+ "examCode": "17B-A",
+ "examLabel": "2017 סמסטר ב' מועד א'",
+ "year": 2017,
+ "examDate": "11.7.2017",
+ "sourceFile": "17B-A exam",
+ "solutionFile": "17B-A solution",
+ "contexts": {
+  "c1": {
+   "kind": "text",
+   "title": "שאלה 1 - המשימה",
+   "text": "כתבו קטע תוכנית לביצוע הפעולות הבאות:\n- קריאת נתון מהזיכרון מכתובת `EA`\n- בדיקה האם הוא חיובי או שלילי\n- ביצוע הזזה לוגית (ביט אחד) בהתאם: שמאלה (אם היה חיובי) או ימינה (אם היה שלילי)\n- כתיבת התוצאה בזיכרון במקום הנתון המקורי"
+  },
+  "c2": {
+   "kind": "code",
+   "title": "תוכן ה-Data Memory (מעבד עם 32 ביט כתובת), 4da0 עד 4e9F",
+   "code": "Address  Data (bytes +0 ... +F)\n4da0     4e 47 0d 0a 00 20 56 61 6c 75 65 20 3d 20 00 20\n4db0     57 72 6f 6e 67 21 21 21 43 68 6f 6f 73 65 20 66\n4dc0     72 6f 6d 20 74 68 65 20 4d 45 4e 55 0d 0a 00 20\n4dd0     47 53 4d 20 4d 4f 44 45 4d 3a 0d 0a 00 20 31 2e\n4de0     20 47 53 4d 20 4d 4f 44 45 4d 20 3a 20 41 44 44\n4df0     20 54 45 4c 45 50 48 4f 4e 45 20 4e 55 4d 42 45\n4e00     52 0d 0a 00 20 32 2e 20 47 53 4d 20 4d 4f 44 45\n4e10     4d 20 3a 20 44 45 4c 45 54 45 20 54 45 4c 45 50\n4e20     48 4f 4e 45 20 4e 55 4d 42 45 52 20 46 52 4f 4d\n4e30     20 4c 49 53 54 0d 0a 00 20 33 2e 20 47 53 4d 20\n4e40     4d 4f 44 45 4d 20 3a 20 47 45 54 20 50 48 4f 4e\n4e50     45 20 4c 49 53 54 0d 0a 00 20 34 2e 20 47 53 4d\n4e60     20 4d 4f 44 45 4d 20 3a 20 44 45 4c 45 54 45 20\n4e70     41 4c 4c 20 4c 49 53 54 0d 0a 00 54 79 70 65 20\n4e80     61 20 74 65 6c 65 70 68 6f 6e 65 20 6e 75 6d 62\n4e90     65 72 20 26 20 70 72 65 73 73 20 3c 45 4e 54 45"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "code",
+   "topic": "basic_prog",
+   "points": 15,
+   "question": "כתבו את קטע התוכנית עבור **המחשב הבסיסי (Hardwired)**. הניחו ש-`EA = 700H`, `PC = 300H`. חשבו את זמן ההרצה של התוכנית שלכם (מספר מחזורי שעון).",
+   "solution": "הפתרון הרשמי עם תיקון: קוד המכונה של שלוש פקודות נכתב שגוי. `LDA 700` הוא `2700` (ולא `2300`), `BUN 306` הוא `4306` (ולא `4305`), ו-`STA 700` הוא `3700` (ולא `3300`). התוכנית עצמה והמחזורים ללא שינוי.\n```asm\n      ORG 300\n      CLE          / 300  7400  E = 0            4\n      LDA 700      / 301  2700  AC = M[700]      6\n      SNA          / 302  7008  skip if AC < 0   4\n      BUN POS      / 303  4306  AC >= 0          5\n      CIR          / 304  7080  shift right      4\n      BUN DONE     / 305  4307                   5\nPOS,  CIL          / 306  7040  shift left       4\nDONE, STA 700      / 307  3700  M[700] = AC      5\n```\nאין במחשב הבסיסי פקודת הזזה לוגית, רק הזזה מעגלית דרך `E`. לכן מאפסים את `E` מראש (`CLE`), ואז `CIR`/`CIL` מכניסות 0, בדיוק כמו הזזה לוגית. `LDA` ו-`SNA` אינן משנות את `E`.\n**זמן ריצה** (רק הפקודות שבאמת מתבצעות):\n- נתון חיובי: `CLE, LDA, SNA, BUN, CIL, STA` = $4+6+4+5+4+5=28$ מחזורים.\n- נתון שלילי: `CLE, LDA, SNA, CIR, BUN, STA` = $4+6+4+4+5+5=28$ מחזורים.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "איפוס `E` וטעינת הנתון",
+     "points": 3
+    },
+    {
+     "text": "בדיקת סימן והסתעפות נכונה לשני המקרים",
+     "points": 5
+    },
+    {
+     "text": "`CIL` לחיובי, `CIR` לשלילי, ושמירה חזרה ל-`700`",
+     "points": 4
+    },
+    {
+     "text": "חישוב מחזורי השעון לפי המסלול שמתבצע",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח `CLE`: בלי איפוס `E` ההזזה מעגלית ולא לוגית.",
+    "לסכם את כל 8 הפקודות: בכל ריצה מתבצע רק אחד משני הענפים."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "למה פותחים ב-`CLE`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כדי ש-`CIR` ו-`CIL` יכניסו 0, כמו בהזזה לוגית"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כדי לאפס את `AC` לפני הטעינה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כדי לאפשר פסיקות"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`CIR` ו-`CIL` מכניסות את `E` אל `AC`."
+    },
+    {
+     "type": "text",
+     "prompt": "מהו קוד המכונה (4 ספרות הקס) של `LDA 700` במצב ישיר?",
+     "accept": [
+      "2700",
+      "0x2700",
+      "2700h"
+     ],
+     "normalize": "lower",
+     "explain": "קוד הפעולה של `LDA` הוא 2 והכתובת `700`."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את התוכנית שאחרי `CLE`.",
+     "lines": [
+      "LDA 700",
+      "SNA",
+      "BUN POS",
+      "CIR",
+      "BUN DONE",
+      "POS, CIL",
+      "DONE, STA 700"
+     ],
+     "explain": "אחרי האיפוס: טעינה, בדיקת סימן, שני ענפים ושמירה.",
+     "code": true
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורי שעון אורכת הריצה כשהנתון חיובי?",
+     "answer": 28,
+     "tol": 0,
+     "explain": "$4+6+4+5+4+5=28$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "code",
+   "topic": "microprog",
+   "points": 15,
+   "question": "כתבו את קטע התוכנית עבור **מחשב מסוג Microprogrammed**, כהוספת הוראה בשם `SHRL` עם `OPCODE = 1100`.",
+   "solution": "הפתרון הרשמי עם תיקון: בפתרון הרשמי הנתון נקרא ל-`DR` בלבד ולא מועבר ל-`AC`, ולכן בדיקת הסימן `S` וההזזות פועלות על הערך הישן של `AC`. בנוסף, ההסתעפות על `S` (כלומר מספר שלילי) הובילה ל-`SHL` - הפוך מהנדרש. התיקון: הוספת `DRTAC` לפני הבדיקה, וקפיצה על `S` אל `SHR`.\nכתובת ההתחלה של השגרה: `0 1100 00` = $12\\cdot 4=48$.\n```\n        ORG 48\nSHRL:   NOP     I   CALL  INDRCT\n        READ    U   JMP   NEXT\n        DRTAC   U   JMP   NEXT\n        NOP     U   JMP   CHECK\n\n        ORG 90\nCHECK:  NOP     S   JMP   NEG\n        SHL     U   JMP   STORE\nNEG:    SHR     U   JMP   NEXT\nSTORE:  ACTDR   U   JMP   NEXT\n        WRITE   U   JMP   FETCH\n```\n- לכל קוד פעולה יש 4 מילים בזיכרון הבקרה, לכן ממשיכים בכתובת פנויה (90).\n- `SHL` ו-`SHR` הן הזזות לוגיות של `AC` - בדיוק הנדרש.\n- `AR` עדיין מכיל את `EA`, ולכן `WRITE` כותב למקום המקורי.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "כתובת השגרה 48 וקריאה ל-`INDRCT`",
+     "points": 3
+    },
+    {
+     "text": "קריאת הנתון והעברתו ל-`AC`",
+     "points": 4
+    },
+    {
+     "text": "בדיקת `S` והזזה בכיוון הנכון בכל מקרה",
+     "points": 5
+    },
+    {
+     "text": "`ACTDR`, `WRITE` וחזרה ל-`FETCH`",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לבדוק את `S` לפני שהנתון הועבר ל-`AC`: התנאי `S` הוא `AC(15)` ולא `DR(15)`.",
+    "להפוך את הענפים: `S JMP` קופץ כשהמספר **שלילי**."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "באיזו כתובת בזיכרון הבקרה מתחילה השגרה (במספר עשרוני)?",
+     "answer": 48,
+     "tol": 0,
+     "explain": "המיפוי הוא `0` + קוד הפעולה + `00`."
+    },
+    {
+     "type": "choice",
+     "prompt": "למה צריך `DRTAC` אחרי `READ`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כי הנתון נקרא ל-`DR`, ואילו תנאי `S` וההזזות פועלים על `AC`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כדי לשמור את הכתובת `EA`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כי `WRITE` כותב ישירות מ-`AC`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`READ` מבצע `DR <- M[AR]` בלבד."
+    },
+    {
+     "type": "choice",
+     "prompt": "לאן צריכה להוביל ההסתעפות `S JMP`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "אל `SHR`, כי `S=1` אומר שהנתון שלילי"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "אל `SHL`, כי `S=1` אומר שהנתון חיובי"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "אל `FETCH` בלי לכתוב"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`S` הוא ביט הסימן `AC(15)`."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את סוף השגרה, אחרי ההזזה.",
+     "lines": [
+      "ACTDR   U   JMP NEXT",
+      "WRITE   U   JMP FETCH"
+     ],
+     "explain": "קודם `DR <- AC`, ואז `M[AR] <- DR`.",
+     "code": true
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c1"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "parallel",
+   "points": 10,
+   "question": "הניחו ש-25% מהתוכנית לא ניתן לבצע במקביל. חשבו את מספר המעבדים הנדרשים כדי שזמן ביצוע התוכנית יהיה:\n- חצי מזמן העבודה עם מעבד יחיד\n- שליש מזמן העבודה עם מעבד יחיד\n- רבע מזמן העבודה עם מעבד יחיד\nהסבירו את התוצאות לפי החוק של Amdahl.",
+   "solution": "לפי Amdahl (תוכנית בגודל קבוע), עם $N$ מעבדים:\n$$S(N)=\\frac{1}{0.25+0.75/N}$$\n- חצי הזמן ($S=2$): $0.25+0.75/N=0.5$, ולכן $N=3$.\n- שליש הזמן ($S=3$): $0.75/N=1/12$, ולכן $N=9$.\n- רבע הזמן ($S=4$): $0.75/N=0$, ולכן $N=\\infty$ - לא ניתן להשגה.\nהחלק הסדרתי (25%) מגביל את ההאצה: $S<1/0.25=4$ לכל מספר מעבדים.\nהערה: בפתרון הרשמי נכתב בשורה של שליש הזמן `3.33` במקום 3; התוצאה $N=9$ נכונה.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "נוסחת Amdahl עם חלק סדרתי 0.25",
+     "points": 3
+    },
+    {
+     "text": "$N=3$ לחצי הזמן",
+     "points": 2
+    },
+    {
+     "text": "$N=9$ לשליש הזמן",
+     "points": 2
+    },
+    {
+     "text": "רבע הזמן לא אפשרי והסבר הגבול",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להציב 0.25 כחלק המקבילי במקום כחלק הסדרתי.",
+    "לענות מספר מעבדים סופי עבור רבע הזמן."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה מעבדים נדרשים לחצי הזמן?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "$0.75/N=0.25$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מעבדים נדרשים לשליש הזמן?",
+     "answer": 9,
+     "tol": 0,
+     "explain": "$0.75/N=1/12$."
+    },
+    {
+     "type": "choice",
+     "prompt": "ומה לגבי רבע הזמן?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לא ניתן להשגה עם מספר סופי של מעבדים"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "מספיקים 27 מעבדים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "מספיקים 12 מעבדים"
+      }
+     ],
+     "correctId": "a",
+     "explain": "25% מהזמן נשארים תמיד."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהי ההאצה עם 9 מעבדים?",
+     "answer": 3,
+     "tol": 0.001,
+     "explain": "$1/(0.25+0.75/9)=3$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "pipeline",
+   "points": 10,
+   "question": "הניחו שהמעבד מבצע תוכנית הכוללת 25 הוראות לא תלויות אחת בשנייה. חשבו האם בעזרת Instruction Pipeline עם 5 שלבים (כאשר מדובר ב-pipeline מסוג \"Perfect Balanced\") ניתן לבצע את התוכנית ב-25% מזמן העבודה של מעבד בלי pipeline.",
+   "solution": "נסמן ב-$x$ את זמן ביצוע הוראה בלי pipeline. זמן התוכנית בלי pipeline: $25x$, ורבע ממנו: $6.25x$.\nב-pipeline מאוזן כל שלב אורך $x/5$. ההוראה הראשונה יוצאת אחרי 5 שלבים, וכל אחת מ-24 הבאות אחרי שלב נוסף:\n$$T=x+24\\cdot\\frac{x}{5}=\\frac{29x}{5}=5.8x$$\n$5.8x<6.25x$, ולכן **כן, אפשר**. ההאצה היא $25/5.8\\approx 4.31$.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זמן בלי pipeline ורבע ממנו",
+     "points": 2
+    },
+    {
+     "text": "זמן שלב $x/5$",
+     "points": 2
+    },
+    {
+     "text": "זמן ה-pipeline $5.8x$",
+     "points": 4
+    },
+    {
+     "text": "השוואה ומסקנה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להניח שההאצה תמיד 5: היא מתקרבת ל-5 רק כשמספר ההוראות גדול מאוד.",
+    "לשכוח את זמן מילוי ה-pipeline."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורי שלב נדרשים ל-25 הוראות ב-pipeline?",
+     "answer": 29,
+     "tol": 0,
+     "explain": "$5+24=29$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "זמן ה-pipeline הוא כמה כפול $x$?",
+     "answer": 5.8,
+     "tol": 0.001,
+     "explain": "$29x/5$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "רבע מהזמן בלי pipeline הוא כמה כפול $x$?",
+     "answer": 6.25,
+     "tol": 0.001,
+     "explain": "$25x/4$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה המסקנה?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "אפשר, כי זמן ה-pipeline קטן מרבע הזמן המקורי"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "אי אפשר, כי 5 שלבים נותנים האצה של 4 לכל היותר"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "אי אפשר, כי זמן ה-pipeline גדול מרבע הזמן המקורי"
+      }
+     ],
+     "correctId": "a",
+     "explain": "$5.8x<6.25x$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "floating_point",
+   "points": 10,
+   "question": "חשבו את הערך העשרוני של הנתונים הבאים:\n- נתון מסוג Word Signed Integer הנמצא בכתובת `4e36`\n- נתון מסוג Floating Point Single Precision הנמצא בכתובת `4e56`",
+   "solution": "הזיכרון Little Endian: הבית בכתובת הנמוכה הוא הפחות משמעותי.\n**Word בכתובת `4e36`** (16 ביט): הבתים `0a 00`, כלומר `000Ah` = $+10$.\n**Float בכתובת `4e56`**: הבתים `0d 0a 00 20`, כלומר `20000A0Dh`:\n```\nS  E (8 bits)  F (23 bits)\n0  01000000    000 0000 0000 1010 0000 1101\n```\nסימן חיובי, שדה המעריך 64, והמעריך האמיתי $64-127=-63$.\n$$N=2^{-63}\\left(1+2^{-12}+2^{-14}+2^{-20}+2^{-21}+2^{-23}\\right)\\approx 1.0845\\cdot 10^{-19}$$\nהערה: בפתרון הרשמי ביטי המעריך נכתבו `0010 0000` במקום `0100 0000`; הערך 64 והתוצאה נכונים.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "קריאת ה-Word ב-Little Endian וערך 10",
+     "points": 3
+    },
+    {
+     "text": "הרכבת `20000A0D`",
+     "points": 3
+    },
+    {
+     "text": "פירוק לסימן, מעריך ומנטיסה",
+     "points": 2
+    },
+    {
+     "text": "הביטוי הסופי",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקרוא את הבתים בסדר ההפוך (Big Endian).",
+    "לשכוח את ה-1 המובלע לפני המנטיסה."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה ערך ה-Word בכתובת `4e36` (עשרוני)?",
+     "answer": 10,
+     "tol": 0,
+     "explain": "`000Ah`."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את 32 הביטים של ה-Float כ-8 ספרות הקס.",
+     "accept": [
+      "20000A0D",
+      "0x20000A0D",
+      "20000A0Dh"
+     ],
+     "normalize": "lower",
+     "explain": "`0d 0a 00 20` מהסוף להתחלה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו שדה המעריך (8 הביטים, כמספר עשרוני)?",
+     "answer": 64,
+     "tol": 0,
+     "explain": "`01000000`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו המעריך האמיתי?",
+     "answer": -63,
+     "tol": 0,
+     "explain": "$64-127$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c2"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 15,
+   "question": "הניחו שלמערכת יש Data Cache בגודל 512 בתים, עם בלוקים בגודל 16 בתים. חשבו באיזה Block ב-Cache יהיו הנתונים מסעיף א':\n- כאשר ה-Cache מסוג Direct Mapped\n- כאשר ה-Cache מסוג Associative Mapped\n- כאשר ה-Cache מסוג Two Ways Set Associative Mapped\nוכתבו את התוכן של הבלוקים. הניחו שבהתחלה כל הבלוקים ב-Cache פנויים.",
+   "solution": "מספר הבלוקים: $512/16=32$ (0 עד 31). היסט בתוך בלוק: 4 ביט. הגישות: `4e36` ואחריה `4e56` (ארבעת הבתים `4e56`-`4e59` באותו בלוק).\n```\nmapping        TAG bits  index bits   4e36            4e56\ndirect         23        5 (block)    block 3         block 5\nassociative    28        0            block 0, LRU=1  block 1, LRU=0\n2-way (16 set) 24        4 (set)      set 3, block 6  set 5, block 10\n```\n- ב-Direct: $4E3h \\bmod 32=3$, $4E5h \\bmod 32=5$.\n- ב-2-way: $4E3h \\bmod 16=3$, ולכן בלוק $3\\cdot 2=6$; $4E5h \\bmod 16=5$, ולכן בלוק $5\\cdot 2=10$.\n**תוכן הבלוקים** (בכל שלושת המיפויים): כל 16 הבתים של הבלוק.\n```\n4e30-4e3F: 20 4c 49 53 54 0d 0a 00 20 33 2e 20 47 53 4d 20\n4e50-4e5F: 45 20 4c 49 53 54 0d 0a 00 20 34 2e 20 47 53 4d\n```",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "32 בלוקים ו-4 ביט היסט",
+     "points": 2
+    },
+    {
+     "text": "Direct: בלוקים 3 ו-5",
+     "points": 4
+    },
+    {
+     "text": "Associative: בלוקים 0 ו-1 עם LRU",
+     "points": 3
+    },
+    {
+     "text": "2-way: בלוקים 6 ו-10",
+     "points": 4
+    },
+    {
+     "text": "תוכן שני הבלוקים המלאים",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לכתוב ב-Cache רק את הבתים שהתבקשו ולא את הבלוק כולו.",
+    "ב-2-way לבלבל בין מספר הסט למספר הבלוק."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה בלוקים יש ב-Cache?",
+     "answer": 32,
+     "tol": 0,
+     "explain": "$512/16$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "Direct Mapped: באיזה בלוק יהיה הנתון מכתובת `4e36`?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "ביטים 4 עד 8 של הכתובת."
+    },
+    {
+     "type": "numeric",
+     "prompt": "2-way: מה מספר הבלוק של הנתון מכתובת `4e56`?",
+     "answer": 10,
+     "tol": 0,
+     "explain": "סט 5, הבלוק הפנוי הראשון בו הוא $5\\cdot 2$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "Associative: מה ערך ה-LRU של הבלוק עם `4e36` בסוף?",
+     "answer": 1,
+     "tol": 0,
+     "explain": "הוא נגיש לפני `4e56`, ו-0 הוא האחרון שניגשו אליו."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c2"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 15,
+   "question": "הניחו שיש לשדר את הקוד הבינארי של ה-Word מכתובת `4e36`.\n- כתבו את סדרת הסיביות שיש לשלוח בתקשורת RS232 עם פרמטרי התקשורת: Parity אי-זוגי, סיבית Stop אחת, 8 סיביות Data.\n- כתבו את סדרת הסיביות שיש לשלוח ב-USB. הסבירו האם יש צורך בביט נוסף (stuffed bit). הערה: המצב ההתחלתי של המוצא הוא '1'.",
+   "solution": "הפתרון הרשמי עם תיקון: בסדרת ה-RS232 חסרה סיבית Data אחת במסגרת הראשונה (7 במקום 8), וב-USB נכתבו 20 סיביות נתונים במקום 16.\nהנתון `000Ah`, נשלח הבית הנמוך `0Ah` ואחריו `00h`, בכל בית ה-LSB ראשון.\n**RS232** (Start = 0, שמונה סיביות, Parity אי-זוגי, Stop = 1):\n```\n       start  data      parity  stop\n0Ah:   0      01010000  1       1\n00h:   0      00000000  1       1\n```\n**USB** (NRZI ממצב 1: 0 הופך את הקו, 1 משאיר):\n```\ndata: 0101 0000 0000 0000\nNRZI: 0011 0101 0101 0101\n```\nאין צורך ב-stuffed bit, כי אין שישה '1' רצופים.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "סדר הבתים וה-LSB ראשון",
+     "points": 3
+    },
+    {
+     "text": "שתי מסגרות RS232 עם Parity אי-זוגי נכון",
+     "points": 5
+    },
+    {
+     "text": "סדרת NRZI של 16 סיביות",
+     "points": 5
+    },
+    {
+     "text": "הסבר ה-stuffed bit",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשלוח את ה-MSB ראשון.",
+    "ב-NRZI להפוך על 1 במקום על 0."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "כתבו את 8 סיביות ה-Data של הבית הראשון בסדר השידור.",
+     "accept": [
+      "01010000"
+     ],
+     "normalize": "lower",
+     "explain": "`0Ah` = `00001010`, ומשדרים מה-LSB."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהי סיבית ה-Parity (אי-זוגי) של הבית `0Ah`?",
+     "answer": 1,
+     "tol": 0,
+     "explain": "יש שתי ספרות 1, ולכן מוסיפים 1."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את 8 המצבים הראשונים של קו ה-USB (NRZI).",
+     "accept": [
+      "00110101"
+     ],
+     "normalize": "lower",
+     "explain": "מתחילים מ-1; כל 0 הופך."
+    },
+    {
+     "type": "choice",
+     "prompt": "למה לא נדרש bit stuffing?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "אין בנתון רצף של שישה 1"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כי הנתון באורך 16 ביט בלבד"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כי המצב ההתחלתי הוא 1"
+      }
+     ],
+     "correctId": "a",
+     "explain": "stuffing מתבצע רק אחרי שישה 1 רצופים."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג",
+   "contextId": "c2"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "memory_org",
+   "points": 10,
+   "question": "עבור זיכרון מחסנית (Stack Memory) - הסבירו:\n- מה ההבדל בין כתיבה ל-Stack Memory לבין כתיבה ל-Data Memory?\n- האם כל זיכרון, מסוג RAM או ROM, יכול להיות Stack Memory?\n- למה יש צורך ב-Stack Memory?",
+   "solution": "- **הבדל בכתיבה:** כתיבה למחסנית נעשית בעזרת ה-Stack Pointer (`PUSH`/`POP`) - הכתובת לא מופיעה בהוראה, והגישה היא לפי סדר LIFO. בכתיבה ל-Data Memory (`WRITE`) צריך לספק כתובת. לכן הכתיבה למחסנית מהירה יותר.\n- **RAM או ROM:** רק RAM, כי במחסנית צריך גם לכתוב.\n- **למה צריך:** המעבד שומר בה את ה-`PC` בקריאה לתת-שגרה, ואת ה-`PC` והדגלים בטיפול בפסיקה, וחוזר לפיהם.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "הבדל: Stack Pointer מול כתובת",
+     "points": 4
+    },
+    {
+     "text": "רק RAM, עם נימוק",
+     "points": 3
+    },
+    {
+     "text": "שמירת `PC` (ודגלים) בשגרה ובפסיקה",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחשוב שהמחסנית היא רכיב זיכרון מסוג מיוחד: זה אזור ב-RAM עם מצביע."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איך נקבעת הכתובת בכתיבה למחסנית?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לפי ה-Stack Pointer, בלי כתובת בהוראה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "לפי כתובת מלאה בהוראה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "לפי ה-Program Counter"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`PUSH` משתמש ב-`SP`."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה זיכרון יכול לשמש כמחסנית?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "רק RAM, כי צריך לכתוב אליו בזמן הריצה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "רק ROM, כי הוא שומר את התוכן"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כל אחד מהם"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ל-ROM לא כותבים בזמן ריצה."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה המעבד שומר במחסנית?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "את כתובת החזרה (ובפסיקה גם את הדגלים)"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "את קוד התוכנית"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "את תוכן ה-Cache"
+      }
+     ],
+     "correctId": "a",
+     "explain": "כך אפשר לחזור מתת-שגרה ומפסיקה."
+    }
+   ],
+   "stepsSource": "ai-verified"
+  }
+ ]
+}

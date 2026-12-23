@@ -1,0 +1,2 @@
+- Q1: official solves `11001110011` (syndrome 6); the question's word is `10011111001` -> syndrome 2, data D6..D0 = 1001110. Proof: tools/verify/SAMP-6/check.py.
+- Q4 (working table, typos only): 22C shown as "722F/6000", correct new value 5000 (STA of AC=5000); "4FFFF" should be 4FFF. Final register values and 27 clocks are correct.

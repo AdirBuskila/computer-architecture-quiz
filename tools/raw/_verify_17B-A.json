@@ -1,0 +1,108 @@
+{
+ "examCode": "17B-A",
+ "answers": {
+  "1a": {
+   "answer": "2700/4306/3700, 28 clocks both paths",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "step 2 accept list extended (0x2700, 2700h)"
+  },
+  "1b": {
+   "answer": "ORG 48, DRTAC before S test, S->SHR",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "step 1 prompt now says decimal (48 = 30h)"
+  },
+  "2a": {
+   "answer": "3, 9, infinity",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "solution note showed literal backslashes around 3.33; fixed"
+  },
+  "2b": {
+   "answer": "5.8x < 6.25x, yes",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "3a": {
+   "answer": "10; 20000A0D = 2^-63(1+0xA0D/2^23)",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "3b": {
+   "answer": "3,5 / 0,1 / 6,10",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "3c": {
+   "answer": "0 01010000 1 1, 0 00000000 1 1; 0011010101010101, no stuffing",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "4": {
+   "answer": "SP vs address; RAM only; return address",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  }
+ }
+}

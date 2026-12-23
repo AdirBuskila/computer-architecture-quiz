@@ -1,0 +1,440 @@
+{
+ "examCode": "SAMP-7",
+ "answers": {
+  "1": {
+   "answer": "LSB low / MSB low",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "2a": {
+   "answer": "DDCC=56780",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "2b": {
+   "answer": "9988=-26232",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "2c": {
+   "answer": "77665544=4.67e33",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "3a": {
+   "answer": "8 banks, A3..A15, BE0-7",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "added M/IO# to the control lines"
+  },
+  "3b": {
+   "answer": "BE6,7 then BE0,1; misaligned",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "4": {
+   "answer": "volatile/ROM; code,data,stack",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "5": {
+   "answer": "TAG 23; dirty if write back",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "6a": {
+   "answer": "4 blocks, final LRU 3,1,0,2",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "6b": {
+   "answer": "8/12",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "7": {
+   "answer": "unanswerable: no program printed",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [],
+   "fixed": "generic answer replaced by hold"
+  },
+  "8": {
+   "answer": "Y=B,0,1,B'",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "9": {
+   "answer": "A xor S1, Cin=S2",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "10": {
+   "answer": "MUX shifter, one step",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "11": {
+   "answer": "Booth 10 sub 01 add",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "12": {
+   "answer": "T4 read, T5 add+save AC, T6 write+restore",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "13a": {
+   "answer": "BUN 44D I -> 22F, loop",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "PC/address printed F22: docx runs are F (ltr) + 22 (rtl), displayed as 22F",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "13b": {
+   "answer": "J=pB7 K=pB6+RT2",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "14a": {
+   "answer": "29 ms, FFEF",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "14b": {
+   "answer": "307: 1000->FFEF",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "14c": {
+   "answer": "LD=T4(D0+D1+D2+D6), INR=D6T5",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "15": {
+   "answer": "7-word routine",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "original was correct but not minimal (8 words, 5 micro-ops) and ran into opcode 1111 cells; now 7 words, 4 micro-ops, continues at 70"
+  },
+  "16a": {
+   "answer": "PC+1 if M<AC / M>AC",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "16b": {
+   "answer": "SUB, test S/Z, ADD",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "17": {
+   "answer": "adds 10..1",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "18": {
+   "answer": "RISC load/store fixed length",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "19": {
+   "answer": "interrupt steps",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "M[0] step is numeric"
+  },
+  "20a": {
+   "answer": "01100001001",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "20b": {
+   "answer": "XNOR tree",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "21a": {
+   "answer": "syndrome 4, D2",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "D0=LSB assumption stated in note and step"
+  },
+  "21b": {
+   "answer": "00100111",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "21c": {
+   "answer": "D=XNOR(Q,data)",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "21d": {
+   "answer": "S 10100010 A 11010010 A P",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "22": {
+   "answer": "2 vs 4 wires",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "23": {
+   "answer": "3.33; Gustafson 6.6",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "24a": {
+   "answer": "Flynn",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": "MISD example per slides"
+  },
+  "24b": {
+   "answer": "split sum/prod, then dif",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "named functional decomposition / MIMD as in 15A-A"
+  }
+ }
+}

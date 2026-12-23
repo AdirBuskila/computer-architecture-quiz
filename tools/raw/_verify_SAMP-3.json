@@ -1,0 +1,84 @@
+{
+ "examCode": "SAMP-3",
+ "answers": {
+  "1": {
+   "answer": "MUX inputs 1,0,B,~B,0,~A,0,1; Cin=S0",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "2a": {
+   "answer": "8192; 836100.3125",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "2b": {
+   "answer": "8, 20; 26, 5",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "2c": {
+   "answer": "110000000000000100100",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3a": {
+   "answer": "PUSH AX,PUSH BX,POP AX,POP BX",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3b": {
+   "answer": "SP vs address",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  }
+ }
+}

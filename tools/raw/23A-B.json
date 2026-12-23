@@ -1,0 +1,806 @@
+{
+ "examCode": "23A-B",
+ "examLabel": "2023 סמסטר א' מועד ב'",
+ "year": 2023,
+ "examDate": "28.02.2023",
+ "sourceFile": "23A-B exam",
+ "contexts": {
+  "mips": {
+   "kind": "text",
+   "title": "שאלה 1: תוכנית MIPS",
+   "text": "הנח מחשב עם מעבד MIPS וזיכרון (BYTE ADDRESSABLE) בגודל 4GB. ב-DATA MEMORY, החל מכתובת `2500 248AH`, נמצאים האלמנטים של הווקטור `vecx`. ב-CODE MEMORY נמצא קטע תוכנה, כאשר ההוראה הראשונה (#1) היא בכתובת `0500 0468H`.\n```\n.data\n....\nvecx: .space 40\n...\n.text\n_start:\nla    $a0, vecx           # 1\nli    $a1, 10             # 2\nmove  $t0, $zero          # 3\nloop: sll   $t4, $t0, 2   # 4\n      add   $t2, $a0, $t4 # 5\n      lw    $t1, 0($t2)   # 6\n      addi  $t1, $t1, -10 # 7\n      sw    $t1, 0($t2)   # 8\n      addi  $t0, $t0, 1   # 9\n      slt   $t3, $t0, $a1 # 10\n      bne   $t3, $zero, loop # 11\ndone\n```"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "part": "א",
+   "kind": "computation",
+   "topic": "mips_prog",
+   "points": 10,
+   "question": "בתוכנית קיימת הוראה שהמעבד מבצע באמצעות **BARREL SHIFTER**. חשבו את הכתובת שלה בזיכרון.",
+   "solution": "ההוראה היא `sll $t4, $t0, 2` (הוראה 4): הזזה בכמה סיביות בבת אחת.\nכל הוראה תופסת 4 בתים, ולכן הכתובת היא $05000468_{16}+3\\cdot4=05000474_{16}$.\nהנחה: כל שורה בתוכנית היא הוראת מכונה אחת. אם `la` מתורגמת לשתי הוראות (`lui` ו-`ori`), הכתובת היא `05000478`.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי sll",
+     "points": 4
+    },
+    {
+     "text": "4 בתים לכל הוראה",
+     "points": 3
+    },
+    {
+     "text": "כתובת 05000474",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחבר 3 לכתובת במקום 12.",
+    "לחבר 12 בבסיס 10 לכתובת הקסדצימלית: $68_{16}+C_{16}=74_{16}$."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזו הוראה משתמשת ב-barrel shifter?",
+     "explain": "`sll` היא הזזה. `slt` היא השוואה.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`sll $t4, $t0, 2`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`slt $t3, $t0, $a1`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`add $t2, $a0, $t4`"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה בתים אחרי ההוראה הראשונה נמצאת הוראה 4?",
+     "answer": 12,
+     "tol": 0,
+     "explain": "3 הוראות של 4 בתים."
+    },
+    {
+     "type": "text",
+     "prompt": "מהי הכתובת (hex, 8 ספרות) של הוראת ההזזה?",
+     "accept": [
+      "05000474",
+      "0x05000474",
+      "05000474H"
+     ],
+     "normalize": "lower",
+     "explain": "`0468+C=0474`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "mips"
+  },
+  {
+   "num": 1,
+   "part": "ב",
+   "kind": "computation",
+   "topic": "cache",
+   "points": 20,
+   "question": "הנח שלמחשב יש DATA CACHE בגודל 512 bytes, עם בלוקים בגודל 16 בתים. ה-CACHE הוא מסוג FOUR WAYS SET ASSOCIATIVE MAPPED עם LRU REPLACEMENT.\n**הנח:**\n- בהתחלה כל הבלוקים ב-CACHE היו פנויים.\n- קטע הזיכרון `vecx` מאופס (40 בתים עם ערך 0).\n- ייצוג המספרים ב-LITTLE ENDIAN.\n**חשב:**\n- גודל ה-TAG.\n- תוכן ה-BLOCK-ים (בקוד HEX) בסוף ביצוע התוכנית. יש לציין גם את ערך סיביות ה-LRU ו-MODIFIED/DIRTY לפי הצורך.\n- HIT RATE בסוף ביצוע התוכנית.",
+   "solution": "**חלוקת הכתובת:** $512/16=32$ בלוקים, $32/4=8$ sets. offset 4 סיביות, set 3 סיביות, ולכן **TAG = 25 סיביות**.\nהתוכנית מפחיתה 10 מכל אחת מ-10 המילים, ולכן כל מילה היא $-10$ = `FFFFFFF6`, ובזיכרון `F6 FF FF FF`.\nהווקטור תופס את הכתובות `2500248A` עד `250024B1`, כלומר 4 בלוקים. לכולם tag = `4A0049`, וכל אחד ב-set אחר (`??` = בתים שאינם שייכים ל-`vecx` ותוכנם לא ידוע):\n```\nset block address   0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F  LRU D\n  0     0 25002480 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? F6 FF FF FF F6 FF    0 1\n  1     4 25002490 FF FF F6 FF FF FF F6 FF FF FF F6 FF FF FF F6 FF    0 1\n  2     8 250024A0 FF FF F6 FF FF FF F6 FF FF FF F6 FF FF FF F6 FF    0 1\n  3    12 250024B0 FF FF ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??    0 1\n```\n**HIT RATE:** יש 20 גישות לנתונים (10 `lw` ו-10 `sw`). ההחטאות הן ב-4 פעמים, בכל פעם שמגיעים לבלוק חדש, ולכן HIT RATE $=16/20=80\\%$.\nהערה: הכתובת `2500248A` איננה כפולה של 4, ומעבד MIPS אמיתי היה זורק חריגת יישור. כאן מניחים שהגישה מתבצעת, וכשמילה חוצה גבול של בלוק ניגשים לשני הבלוקים. אם סופרים כל גישה לבלוק בנפרד מקבלים $22/26$.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "גודל TAG: 25 סיביות",
+     "points": 4
+    },
+    {
+     "text": "מיפוי ארבעת הבלוקים ל-sets 0-3",
+     "points": 5
+    },
+    {
+     "text": "תוכן הבלוקים ב-little endian",
+     "points": 6
+    },
+    {
+     "text": "LRU ו-dirty",
+     "points": 2
+    },
+    {
+     "text": "HIT RATE",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להתייחס לווקטור כאילו הוא מתחיל בתחילת בלוק.",
+    "לכתוב את $-10$ כ-`FF FF FF F6` בסדר הכתובות.",
+    "לשכוח שבלוק שנכתב אליו הוא dirty."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות יש ב-TAG?",
+     "answer": 25,
+     "tol": 0,
+     "explain": "$32-3-4$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "לאיזה set ממופה הבלוק שמתחיל בכתובת `25002480`?",
+     "answer": 0,
+     "tol": 0,
+     "explain": "סיביות 6-4 של `80` הן `000`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "לכמה בלוקים שונים ניגשת התוכנית?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "מ-`2500248A` עד `250024B1`."
+    },
+    {
+     "type": "text",
+     "prompt": "אילו 4 בתים (hex, לפי סדר הכתובות, בלי רווחים) מייצגים את $-10$ בזיכרון?",
+     "accept": [
+      "F6FFFFFF"
+     ],
+     "normalize": "lower",
+     "explain": "little endian: הבית הנמוך ראשון."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו ה-HIT RATE באחוזים (לפי 20 הוראות `lw` ו-`sw`)?",
+     "answer": 80,
+     "tol": 0,
+     "explain": "16 מתוך 20."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "mips"
+  },
+  {
+   "num": 1,
+   "part": "ג",
+   "kind": "algorithm",
+   "topic": "pipeline",
+   "points": 10,
+   "question": "בעזרת התוכנית הנתונה, הסבר את הצורך ב-BRANCH PREDICTION.",
+   "solution": "ההוראה `bne` (#11) קובעת אם חוזרים ל-`loop` או יוצאים. התוצאה שלה ידועה רק בשלב E, והיא גם תלויה ב-`slt` שלפניה, ולכן בלי חיזוי ה-pipeline לא יודע איזו הוראה להביא ונאלץ להמתין בכל איטרציה (2 מחזורים נוספים אחרי כל אחת מ-9 הקפיצות שנלקחות, 18 בסך הכל).\n**עם חיזוי** (מניחים שהקפיצה נלקחת, כמקובל בקפיצה אחורה) מביאים מיד את הוראה 4. החיזוי נכון ב-9 מתוך 10 הפעמים ונכשל רק ביציאה מהלולאה, ואז מבטלים את ההוראות שהובאו בטעות.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי תלות הבקרה ב-bne",
+     "points": 3
+    },
+    {
+     "text": "העיכוב בלי חיזוי",
+     "points": 3
+    },
+    {
+     "text": "חיזוי 'נלקחת' ו-9 מתוך 10",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחשוב שהחיזוי משנה את תוצאת התוכנית. הוא משפיע רק על הזמן."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה פעמים מתבצעת `bne` בריצה?",
+     "answer": 10,
+     "tol": 0,
+     "explain": "`$t0` עולה מ-0 עד 10."
+    },
+    {
+     "type": "numeric",
+     "prompt": "בכמה מהפעמים הקפיצה נלקחת?",
+     "answer": 9,
+     "tol": 0,
+     "explain": "בפעם האחרונה `$t3=0`."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה חיזוי סטטי מתאים כאן?",
+     "explain": "9 מתוך 10 פעמים חוזרים ל-`loop`.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "הקפיצה נלקחת, ולכן מביאים את ה-`sll`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "הקפיצה לא נלקחת, ולכן ממשיכים אל `done`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "לא מביאים אף הוראה עד סוף שלב W"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "mips"
+  },
+  {
+   "num": 2,
+   "part": "א",
+   "kind": "algorithm",
+   "topic": "memory_org",
+   "points": 12,
+   "question": "הסבר את הקשר בין מעבד לזיכרון (MAIN MEMORY):\n- הסבר את ההבדל בין ארכיטקטורה VON NEUMANN ל-HARVARD.\n- ציין באילו אוגרים משתמשים בפניה לזיכרון. האם יש קשר בין גודל האוגרים לגודל הזיכרון?\n- באיזה שלב / שלבים של ביצוע ההוראה יש פניה לזיכרון? ציין האם הפניה היא לזיכרון של DATA או לזיכרון של CODE. הסבר האם יש הבדל בין מחשבי CISC ו-RISC.\n- הסבר בקצרה את תפקידו של ה-STACK.",
+   "solution": "- **Von Neumann:** זיכרון אחד (ואותו bus) להוראות ולנתונים. **Harvard:** זיכרון ו-bus נפרדים, ולכן אפשר להביא הוראה ולגשת לנתון באותו מחזור.\n- **אוגרים:** אוגר כתובת (`AR`, `PC`) ואוגר נתונים (`DR`, `IR`). רוחב אוגר הכתובת קובע כמה תאים אפשר למען ($n$ סיביות: $2^n$ תאים), ורוחב אוגר הנתונים מתאים לגודל המילה.\n- **שלבים:** ב-fetch פונים לזיכרון הקוד. בקריאת אופרנד או בכתיבת תוצאה פונים לזיכרון הנתונים (ב-MIPS: שלבים F ו-M). ב-**CISC** הוראות רבות יכולות לגשת לאופרנד בזיכרון. ב-**RISC** רק `load` ו-`store` ניגשות לנתונים.\n- **Stack:** אזור בזיכרון שעובד בשיטת LIFO, לשמירת כתובות חזרה, אוגרים, פרמטרים ומשתנים מקומיים בקריאות לשגרות ובפסיקות.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "Von Neumann מול Harvard",
+     "points": 3
+    },
+    {
+     "text": "אוגרים והקשר לגודל הזיכרון",
+     "points": 3
+    },
+    {
+     "text": "שלבי הגישה: קוד ונתונים",
+     "points": 2
+    },
+    {
+     "text": "CISC מול RISC",
+     "points": 2
+    },
+    {
+     "text": "תפקיד ה-stack",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקשור את גודל הזיכרון לרוחב אוגר הנתונים. מספר התאים נקבע לפי רוחב הכתובת."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה תאים אפשר למען עם אוגר כתובת בן 12 סיביות?",
+     "answer": 4096,
+     "tol": 0,
+     "explain": "$2^{12}$."
+    },
+    {
+     "type": "choice",
+     "prompt": "באיזה שלב של ה-pipeline ב-MIPS פונים לזיכרון הנתונים?",
+     "explain": "F פונה לזיכרון הקוד, M לזיכרון הנתונים.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "M"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "F"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "D"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "E"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "מה מאפיין גישה לזיכרון ב-RISC?",
+     "explain": "ב-RISC החישובים נעשים בין אוגרים.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "רק הוראות load ו-store ניגשות לנתונים בזיכרון"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כל הוראה אריתמטית יכולה לקרוא אופרנד מהזיכרון"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "אין פניה לזיכרון בזמן fetch"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "מה היתרון של Harvard?",
+     "explain": "יש שני נתיבים נפרדים.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "גישה להוראה ולנתון באותו הזמן"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "זיכרון אחד פשוט יותר"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "אין צורך באוגר כתובת"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 2,
+   "part": "ב",
+   "kind": "computation",
+   "topic": "basic_control",
+   "points": 8,
+   "question": "עבור המחשב הבסיסי מסוג HARDWIRED, ציין אילו הוראות מבצעות קריאה מזיכרון ואילו הוראות מבצעות כתיבה לזיכרון (DATA MEMORY).",
+   "solution": "- **קריאה:** `AND`, `ADD`, `LDA`, `ISZ`.\n- **כתיבה:** `STA`, `BSA`, `ISZ`.\n`ISZ` גם קוראת וגם כותבת. `BUN` לא ניגשת לנתון, אבל בכל הוראת memory reference עם מיעון עקיף (I=1) יש קריאה נוספת של הכתובת. הוראות register ו-I/O לא ניגשות לזיכרון הנתונים.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "קוראות: AND, ADD, LDA, ISZ",
+     "points": 4
+    },
+    {
+     "text": "כותבות: STA, BSA, ISZ",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח ש-BSA כותבת את כתובת החזרה לזיכרון.",
+    "לשכוח ש-ISZ כותבת את הערך המוגדל."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזו הוראה גם קוראת וגם כותבת את אותו תא?",
+     "explain": "ISZ קוראת, מגדילה ב-1 וכותבת בחזרה.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`ISZ`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`LDA`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`STA`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`BUN`"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו מההוראות כותבת לזיכרון?",
+     "explain": "BSA שומרת את ה-PC בתא שהיא פונה אליו.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`BSA`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`ADD`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`CMA`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`LDA`"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה הוראות memory reference כותבות לזיכרון?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "STA, BSA, ISZ."
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 3,
+   "part": "א",
+   "kind": "code",
+   "topic": "basic_prog",
+   "points": 15,
+   "question": "עבור המחשב הבסיסי **HARDWIRED** כתבו קטע תוכנית לביצוע הזזה **אריתמטית** ימינה (1 ביט) של נתון בגודל **32** סיביות הנמצא בזיכרון בכתובות `400H` ו-`401H` (most significant). התוצאה תיכתב בכתובות `402` ו-`403`.\n**דוגמאות:**\n```\naddr | 401               | 400\ndata | 10100011 10000000 | 10100011 10000000\naddr | 403               | 402\ndata | 11010001 11000000 | 01010001 11000000\n\naddr | 401               | 400\ndata | 01100011 10000000 | 10100011 10000000\naddr | 403               | 402\ndata | 00110001 11000000 | 01010001 11000000\n```",
+   "solution": "קודם מזיזים את החלק העליון: מעבירים את סיבית הסימן ל-E, ואז `CIR` מחזירה אותה לסיבית 15 ומוציאה ל-E את הסיבית הנמוכה. `LDA` ו-`STA` לא משנות את E, ולכן היא נכנסת לראש החלק התחתון.\n```\nLDA 401      / AC = MS word\nCIL          / E = sign bit\nLDA 401      / reload MS word\nCIR          / AC = sign : a15..a1 , E = a0\nSTA 403\nLDA 400\nCIR          / AC = a0 : b15..b1\nSTA 402\n```",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "העתקת סיבית הסימן ל-E",
+     "points": 5
+    },
+    {
+     "text": "הזזת החלק העליון",
+     "points": 4
+    },
+    {
+     "text": "העברת הנשא לחלק התחתון",
+     "points": 4
+    },
+    {
+     "text": "כתיבה ל-402 ו-403",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להזיז קודם את החלק התחתון, ואז הסיבית מהחלק העליון לא מגיעה אליו.",
+    "לשכוח לטעון מחדש אחרי `CIL` ולהזיז ערך שכבר הוזז שמאלה.",
+    "להשתמש ב-`CLE` לפני `CIR` ולקבל הזזה לוגית."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "למה מבצעים `CIL` על המילה העליונה?",
+     "explain": "CIL מוציאה את סיבית 15 אל E.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כדי להכניס ל-E את סיבית הסימן"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כדי לכפול את המילה ב-2 לפני השמירה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כדי לאפס את E"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "order",
+     "code": true,
+     "prompt": "סדרו את קטע התוכנית.",
+     "lines": [
+      "LDA 401\nCIL",
+      "LDA 401\nCIR\nSTA 403",
+      "LDA 400\nCIR\nSTA 402"
+     ],
+     "explain": "קודם הסימן ל-E, אחר כך המילה העליונה, ולבסוף התחתונה."
+    },
+    {
+     "type": "findbug",
+     "code": true,
+     "prompt": "איזו שורה שגויה?",
+     "lines": [
+      "LDA 401",
+      "CIL",
+      "LDA 401",
+      "CIR",
+      "STA 403",
+      "LDA 400",
+      "CIL",
+      "STA 402"
+     ],
+     "bugIndex": 6,
+     "explain": "את המילה התחתונה מזיזים ימינה, ולכן `CIR`."
+    },
+    {
+     "type": "text",
+     "prompt": "בדוגמה שבה `401` מתחיל ב-1: מה הערך (hex, 4 ספרות) שנכתב ב-`403`?",
+     "accept": [
+      "D1C0",
+      "0xD1C0",
+      "D1C0H"
+     ],
+     "normalize": "lower",
+     "explain": "`A380` מוזז אריתמטית הוא `D1C0`."
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 3,
+   "part": "ב",
+   "kind": "code",
+   "topic": "io_interrupts",
+   "points": 5,
+   "question": "יש להוסיף הוראות כדי לאפשר קבלת פסיקה רק אחרי ביצוע קטע התוכנית שלך.",
+   "solution": "מבטלים פסיקות בתחילת הקטע ומאפשרים אותן בסופו:\n```\nIOF\nLDA 401\nCIL\nLDA 401\nCIR\nSTA 403\nLDA 400\nCIR\nSTA 402\nION\n```",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "IOF בתחילת הקטע",
+     "points": 3
+    },
+    {
+     "text": "ION בסופו",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להוסיף רק `ION` בסוף. אם פסיקות כבר מאופשרות, הן יתקבלו באמצע הקטע."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזו הוראה מוסיפים לפני `LDA 401` הראשונה?",
+     "explain": "IOF מאפסת את IEN.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`IOF`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`ION`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`HLT`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`SKI`"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו הוראה מוסיפים אחרי `STA 402`?",
+     "explain": "מדליקים את IEN רק בסיום.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`ION`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`IOF`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`CLE`"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 4,
+   "part": "א",
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 10,
+   "question": "כתוב את סדרת הסיביות בתקשורת **USB (קוד NRZI)** כאשר ה-HOST שולח PID \"DAT0\" (`3C`) ובהמשך את קודי ה-ASCII של 2 (`32H`) ושל 3 (`33H`).\n- הסבר האם בהמשך יש לשלוח CRC16 או CRC5 (אין צורך לחשב את ה-CRC).",
+   "solution": "בייצוג של הקורס `3C` הוא קוד ה-PID של DATA0 (`0011`) ואחריו המשלים שלו (`1100`). כל אחד מהם משודר LSB ראשון, ולכן בקו: `1100 0011`. אחר כך כל בית נתונים משודר LSB ראשון. אין רצף של שש אחדות, ולכן אין bit stuffing.\n```\nbyte    : PID DATA0       32       33\nbits    :  11000011 01001100 11001100\nNRZI    :  11010111 00100010 00100010     (start level 1)\n```\nאחרי חבילת נתונים שולחים **CRC16**. ‏CRC5 משמש בחבילות token.\nהערה: בתקן USB אותו PID נכתב כבית `C3`, ושידור `C3` עם LSB ראשון נותן בדיוק את אותן סיביות. מי שמשדר את `3C` כבית רגיל (`00111100`) מקבל בקו PID אחר (ERR).",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "סדר השידור של ה-PID ושל הבתים",
+     "points": 3
+    },
+    {
+     "text": "קידוד NRZI נכון",
+     "points": 5
+    },
+    {
+     "text": "CRC16 לחבילת נתונים",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשדר את הסיביות MSB ראשון.",
+    "להתחיל את ה-NRZI מהרמה 0.",
+    "לשדר את `3C` כבית נתונים רגיל. ב-PID קודם נשלח הקוד ואחריו המשלים."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "קוד ה-PID של DATA0 הוא `0011` ואחריו המשלים. כתבו את 8 סיביות ה-PID לפי סדר השידור בקו.",
+     "accept": [
+      "11000011"
+     ],
+     "normalize": "lower",
+     "explain": "`0011` עם LSB ראשון הוא `1100`, והמשלים `1100` עם LSB ראשון הוא `0011`."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את 8 הסיביות של `32H` לפי סדר השידור.",
+     "accept": [
+      "01001100"
+     ],
+     "normalize": "lower",
+     "explain": "`00110010` בסדר הפוך."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את כל 24 רמות ה-NRZI (PID, ‏`32`, ‏`33`), ברמה התחלתית 1, בלי רווחים.",
+     "accept": [
+      "110101110010001000100010"
+     ],
+     "normalize": "lower",
+     "explain": "0 הופך, 1 משאיר, וממשיכים מהרמה שבה הסתיים הבית הקודם."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה CRC מצרפים לחבילת DATA0?",
+     "explain": "CRC5 שייך לחבילות token.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "CRC16"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "CRC5"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "אין CRC בחבילת נתונים"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 4,
+   "part": "ב",
+   "kind": "computation",
+   "topic": "pipeline",
+   "points": 10,
+   "question": "הנח שמחשב מבצע תוכנית הכוללת 25 הוראות לא תלויות אחת בשניה.\n- חשב מספר המינימלי של שלבים (STAGES) של INSTRUCTION PIPELINE (כאשר מדובר ב-PIPELINE מסוג \"PERFECT BALANCED\") שמאפשר לבצע את התוכנית **בפחות מרבע זמן** העבודה של מעבד בלי PIPELINE.\n- הסבר האם התשובה מתאימה גם למחשב בארכיטקטורה MIPS.",
+   "solution": "עם $k$ שלבים מאוזנים, זמן שלב הוא $T/k$ (כאשר $T$ זמן הוראה בלי pipeline).\n$$\\frac{(k+24)\\cdot T/k}{25T}<\\frac14 \\Rightarrow 4(k+24)<25k \\Rightarrow k>4.57$$\nלכן נדרשים **לפחות 5 שלבים** (עם 5 שלבים ההאצה היא $125/29\\approx4.31$, ועם 4 רק $100/28\\approx3.57$).\n**MIPS:** כן, ל-MIPS יש pipeline של 5 שלבים (F, D, E, M, W), וכאן ההוראות לא תלויות ולכן אין השהיות. בפועל השלבים אינם מאוזנים לגמרי, ואז ההאצה מעט קטנה יותר.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "נוסחת הזמן עם pipeline",
+     "points": 3
+    },
+    {
+     "text": "אי-שוויון ופתרון",
+     "points": 3
+    },
+    {
+     "text": "k=5",
+     "points": 2
+    },
+    {
+     "text": "התאמה ל-MIPS",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לכתוב שההאצה שווה ל-$k$, בלי לחשב את זמן המילוי של ה-pipeline."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורי שעון נדרשים ל-25 הוראות ב-pipeline של 5 שלבים?",
+     "answer": 29,
+     "tol": 0,
+     "explain": "$5+24$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהי ההאצה עם 4 שלבים? (שתי ספרות אחרי הנקודה)",
+     "answer": 3.57,
+     "tol": 0.01,
+     "explain": "$25\\cdot4=100$ חלקי $4+24=28$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו מספר השלבים המינימלי?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "$k>4.57$."
+    },
+    {
+     "type": "choice",
+     "prompt": "למה התשובה מתאימה ל-MIPS?",
+     "explain": "F D E M W.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "יש בו 5 שלבים, וההוראות כאן לא תלויות"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "יש בו 4 שלבים בלבד"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "ב-MIPS אין pipeline להוראות לא תלויות"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified"
+  }
+ ]
+}

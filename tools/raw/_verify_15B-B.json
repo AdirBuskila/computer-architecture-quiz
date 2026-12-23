@@ -1,0 +1,113 @@
+{
+ "examCode": "15B-B",
+ "answers": {
+  "1a": {
+   "answer": "clock=master; SS vs address; MOSI/MISO vs R/W",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "1b": {
+   "answer": "IEN, daisy chain/software, stack keeps PC+flags",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "2": {
+   "answer": "7400 2300 7100 7008 7400 7080 3301; 8006->C003",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "official restored: only the mnemonics are wrong, moved to a note"
+  },
+  "3a": {
+   "answer": "27",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "3b": {
+   "answer": "4 misses, 7/11 = 63.6%; blocks 0,2,4,6",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "4": {
+   "answer": "READ, SUB, COM, INCAC, ACTDR, WRITE",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": "order step: jump target and label now match the solution"
+  },
+  "5a": {
+   "answer": "1.67",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "5b": {
+   "answer": "14",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  },
+  "5c": {
+   "answer": "cache misses, data dependence, ALU time, jumps, mispredicted branches",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "fixed": ""
+  }
+ }
+}

@@ -1,0 +1,663 @@
+{
+ "examCode": "SAMP-5",
+ "examLabel": "בוחן 13.4.2015",
+ "year": 2015,
+ "examDate": "13.4.2015",
+ "sourceFile": "SAMP-5 exam",
+ "solutionFile": "SAMP-5 solution",
+ "contexts": {
+  "c4": {
+   "kind": "text",
+   "title": "שאלה 4: נתונים",
+   "text": "במחשב הבסיסי (HARDWIRED) תוכן האוגר PC הוא `200H` ותוכן הזיכרון הוא:\n```\nAdd    200   201   202   203   204   205   206   207   208\nData   2345  1347  B343  7800  7040  1346  1348  B344  7001\n\nAdd    343   344   345   346   347   348   349   34A   (HEX)\nData   8349  734A  6349  5348  4347  3346  2345  1344  (HEX)\n```"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "error_codes",
+   "question": "הנח שהתקבל קוד Hamming (CODEWORD): `10011111001`. מה היה הנתון שנשלח?",
+   "solution": "הפתרון הרשמי עם תיקון: הפתרון המקורי פותר מילה אחרת (`11001110011`) ולא את המילה שבשאלה.\nהעמדות שערכן 1: 1,4,5,6,7,8,11. ה-XOR שלהן (ה-syndrome) הוא 2, לכן השגיאה בעמדה 2 ($P_2$). המילה שנשלחה:\n```\n11011111001\n```\nעמדות הנתונים 3,5,6,7,9,10,11 הן $D_0..D_6$: `0,1,1,1,0,0,1`. כלומר הנתון (מ-$D_6$ ל-$D_0$) הוא `1001110` $=$ `4E` (7 סיביות).\nהערה: כמו בקורס, זוגיות זוגית ו-$D_0$ בעמדה 3.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חישוב ה-syndrome",
+     "points": 8
+    },
+    {
+     "text": "תיקון עמדה 2",
+     "points": 4
+    },
+    {
+     "text": "חילוץ 7 סיביות הנתונים",
+     "points": 8
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להחזיר את כל 11 הסיביות כנתון: 4 מהן הן parity.",
+    "לערבב כיווני ספירה: את התיקון ואת חילוץ הנתונים עושים באותו כיוון."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה ערך ה-syndrome (בעשרוני)?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "XOR של מספרי העמדות שבהן יש 1."
+    },
+    {
+     "type": "text",
+     "prompt": "מהי המילה המתוקנת (11 סיביות, עמדה 1 משמאל)?",
+     "accept": [
+      "11011111001"
+     ],
+     "normalize": "lower",
+     "explain": "הופכים את הסיבית בעמדה 2."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות נתונים יש?",
+     "answer": 7,
+     "tol": 0,
+     "explain": "11 פחות 4 סיביות parity."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את הנתון מ-$D_6$ ל-$D_0$.",
+     "accept": [
+      "1001110"
+     ],
+     "normalize": "lower",
+     "explain": "הופכים את סדר הקריאה של עמדות הנתונים."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 20
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "memory_org",
+   "question": "במערכת מיקרו-מחשב עם מעבד PENTIUM מחוברים שמונה רכיבי RAM, כל אחד 8 KBYTES, החל מכתובת `00000000H`.\nציין איזה קווים BE (BANK ENABLE) יהיו פעילים כאשר המעבד מבצע הוראה שדורשת כתיבת DOUBLE WORD בכתובת `556H`, והסבר האם יש בעיית alignment.",
+   "solution": "Double word הוא 4 בתים: `556, 557, 558, 559`. `556H` mod 8 = 6, לכן:\n- BE6, BE7 (הבתים `556`, `557`).\n- BE0, BE1 (הבתים `558`, `559`, במילת 64 הסיביות הבאה).\n**יש בעיית alignment:** הנתון חוצה גבול של 8 בתים, ולכן נדרשות שתי גישות לזיכרון.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "4 הבתים",
+     "points": 2
+    },
+    {
+     "text": "BE6, BE7",
+     "points": 4
+    },
+    {
+     "text": "BE0, BE1",
+     "points": 4
+    },
+    {
+     "text": "בעיית יישור",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להניח ש-double word הוא 8 בתים: ב-x86 הוא 4 בתים."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה השארית של `556H` בחלוקה ב-8?",
+     "answer": 6,
+     "tol": 0,
+     "explain": "3 הסיביות הנמוכות `110`."
+    },
+    {
+     "type": "choice",
+     "prompt": "אילו קווי BE פעילים?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "BE6, BE7 ואז BE0, BE1"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "BE0 עד BE3"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "BE4 עד BE7"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "BE6 ו-BE7 בלבד"
+      }
+     ],
+     "correctId": "a",
+     "explain": "הנתון מתחיל בעמדה 6 וגולש."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורי bus נדרשים?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "שתי מילים של 64 סיביות."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "points": 12
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "cache",
+   "question": "הנח שלמעבד (בעל 32 קווי כתובת) יש CODE CACHE MEMORY בגודל 1 KB ובכל BLOCK של ה-CACHE יש 16 BYTES. שיטת המיפוי היא: 8 WAYs SET ASSOCIATIVE.\n- חשב את גודל ה-TAG.\n- ציין האם יש צורך ב-STATUS BIT בשם MODIFY (DIRTY).",
+   "solution": "$1024/16=64$ בלוקים, $64/8=8$ sets.\n```\n| tag 25 | set 3 | byte 4 |\n```\n**TAG** $=25$ סיביות.\nאין צורך ב-Dirty: ב-code cache המעבד רק קורא ואינו משנה את התוכן.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "64 בלוקים",
+     "points": 3
+    },
+    {
+     "text": "8 sets",
+     "points": 3
+    },
+    {
+     "text": "TAG 25",
+     "points": 4
+    },
+    {
+     "text": "אין Dirty עם נימוק",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחלק את הזיכרון ל-64 sets ולשכוח את 8 הדרכים."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה בלוקים יש ב-CACHE?",
+     "answer": 64,
+     "tol": 0,
+     "explain": "$1024/16$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה sets?",
+     "answer": 8,
+     "tol": 0,
+     "explain": "$64/8$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות TAG?",
+     "answer": 25,
+     "tol": 0,
+     "explain": "$32-3-4$."
+    },
+    {
+     "type": "choice",
+     "prompt": "האם צריך Dirty?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לא, זה cache של קוד בלבד"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כן, תמיד"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כן, בגלל 8-way"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "כן, בגלל LRU"
+      }
+     ],
+     "correctId": "a",
+     "explain": "אין כתיבות ל-code cache."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "points": 13
+  },
+  {
+   "num": 3,
+   "kind": "algorithm",
+   "topic": "logic_circuits",
+   "question": "בעזרת רכיבי 1 bit Full Adder, MUX ו-NOT בנה המעגל המבצע את הפעולות הבאות:\n```\nS1  S0   Output       Micro operation\n0   0    R = A + B    ADD   A + B\n0   1    R = A - B    SUB   A - B\n1   0    SAR B        SHIFT arithmetic right B\n1   1    R = B        Transfer B\n```\n- כניסות: A (4 סיביות: `A3...A0`), B (4 סיביות: `B3...B0`).\n- אותות בקרה: S1, S0.\n- התוצאה: R (4 סיביות: `R3...R0`), Cout.",
+   "solution": "לכל סיבית FA אחד עם שתי כניסות דרך MUX 4 ל-1 (קווי בחירה S1 S0), ו-$C_{in}=S_0$ לסיבית הנמוכה:\n```\nS1 S0   input1   input2          Cin   R\n0  0    Ai       Bi              0     A + B\n0  1    Ai       NOT Bi          1     A - B\n1  0    0        B(i+1), B3->B3  0     ASHR B\n1  1    1        Bi              1     B\n```\nבהזזה, כניסה 2 לסיביות 3..0 היא `B3, B3, B2, B1` (סיבית הסימן משוכפלת). בהעברה, `1111 + B + 1 = B` (mod 16).",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "4 FA בשרשרת ו-$C_{in}=S_0$",
+     "points": 4
+    },
+    {
+     "text": "מצבי חיבור וחיסור",
+     "points": 6
+    },
+    {
+     "text": "כניסות ההזזה האריתמטית",
+     "points": 5
+    },
+    {
+     "text": "העברת B",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "בהזזה אריתמטית להכניס 0 משמאל: צריך לשכפל את $B_3$.",
+    "לשכוח את $C_{in}=1$ בחיסור."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה מוזן לכניסה השנייה של ה-FA בחיסור?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`NOT Bi`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`Bi`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`NOT Ai`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`0`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "$A-B=A+\\overline{B}+1$."
+    },
+    {
+     "type": "choice",
+     "prompt": "בהזזה אריתמטית, מה מוזן לכניסה של סיבית 3?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$B_3$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$B_2$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "0"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$B_0$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "סיבית הסימן נשמרת."
+    },
+    {
+     "type": "numeric",
+     "prompt": "אם $B=1010$ ובוחרים הזזה, מה R כמספר ללא סימן?",
+     "answer": 13,
+     "tol": 0,
+     "explain": "`1101`."
+    },
+    {
+     "type": "choice",
+     "prompt": "בהעברת B עם input1=`1111`, למה צריך $C_{in}=1$?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כי $1111+1$ הוא 0 ב-4 סיביות, ונשאר B"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כדי להפוך את B"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כדי לאפס את Cout"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "כדי לקדם את B ב-1"
+      }
+     ],
+     "correctId": "a",
+     "explain": "$B+1111+1=B+16$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "points": 18
+  },
+  {
+   "num": 3,
+   "kind": "algorithm",
+   "topic": "logic_circuits",
+   "question": "מה הפעולה הכי מהירה מהטבלה הנ\"ל במעגל שלך? נמק.",
+   "solution": "**ההזזה (SHIFT).** כניסה 1 היא 0 ו-$C_{in}=0$, ולכן לא נוצרת ולא מתקדמת עֲבָרָה (carry) בין ה-FA: כל סיבית תוצאה מוכנה אחרי MUX ו-FA אחד. בחיבור ובחיסור צריך לחכות ל-carry שעובר בכל השרשרת.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי SHIFT",
+     "points": 3
+    },
+    {
+     "text": "נימוק: אין התפשטות carry",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לענות Transfer כי היא \"רק העתקה\": במעגל הזה היא עוברת דרך שרשרת carry עם $C_{in}=1$."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזו פעולה הכי מהירה?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "ההזזה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "החיבור"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "החיסור"
+      }
+     ],
+     "correctId": "a",
+     "explain": "אין התפשטות carry."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה גורם לעיכוב בחיבור?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "ה-carry צריך להתפשט מסיבית לסיבית"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "ה-MUX איטי יותר בחיבור"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "B עובר דרך NOT"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "יש יותר דלגלגים"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ripple carry."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "points": 7
+  },
+  {
+   "num": 4,
+   "kind": "code",
+   "topic": "basic_prog",
+   "question": "תאר את ההוראות שהמחשב יבצע. הסבר מה מבצעת את התוכנית הנ\"ל.",
+   "solution": "הפתרון הרשמי עם תיקון: בפתרון המקורי המילה העליונה של הסכום היא `8689`, אבל לפי הנתונים $5348+3346=868E$.\n```\naddr  code  instruction       effect\n200   2345  LDA 345           AC = 6349\n201   1347  ADD 347           AC = A690, E = 0\n202   B343  STA 343 I         M[349] = A690\n203   7800  CLA               AC = 0000\n204   7040  CIL               AC = E (carry)\n205   1346  ADD 346           AC = 5348\n206   1348  ADD 348           AC = 868E\n207   B344  STA 344 I         M[34A] = 868E\n208   7001  HLT\n```\nהתוכנית מחברת שני מספרים בני 32 סיביות: הראשון `5348 6349` (כתובות 345 נמוכה, 346 עליונה), השני `3346 4347` (347, 348). `CLA` ו-`CIL` מביאים את ה-carry של החצי הנמוך ל-AC לפני חיבור החצאים העליונים. התוצאה `868E A690` נשמרת דרך מצביעים בכתובת 349 (נמוכה) ו-34A (עליונה).",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "פענוח ההוראות כולל indirect",
+     "points": 5
+    },
+    {
+     "text": "תפקיד `CLA` ו-`CIL` (carry)",
+     "points": 3
+    },
+    {
+     "text": "הסבר: חיבור 32 סיביות",
+     "points": 3
+    },
+    {
+     "text": "מיקום התוצאה",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח ש-`B343` הוא STA עקיף: הכתובת היא תוכן התא 343.",
+    "לאפס את E עם `CLA`: `CLA` מאפסת רק את AC."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מהי ההוראה `B343`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "STA עקיף דרך כתובת 343"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "LDA עקיף דרך 343"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "STA ישיר ל-343"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "BSA עקיף דרך 343"
+      }
+     ],
+     "correctId": "a",
+     "explain": "I=1 וקוד 3 הוא STA."
+    },
+    {
+     "type": "numeric",
+     "prompt": "לאיזו כתובת (בהקסה, כתבו כספרות) נשמר החצי הנמוך?",
+     "answer": 349,
+     "tol": 0,
+     "explain": "`M[343]=8349`, ו-12 הסיביות הנמוכות הן `349`."
+    },
+    {
+     "type": "choice",
+     "prompt": "למה מבצעים `CLA` ואז `CIL`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כדי להכניס את ה-carry (E) ל-AC"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כדי להפוך את הסימן של AC"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כדי להכפיל ב-2 את התוצאה"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "כדי לבדוק סימן"
+      }
+     ],
+     "correctId": "a",
+     "explain": "E נכנס ל-LSB."
+    },
+    {
+     "type": "text",
+     "prompt": "מהו החצי העליון של התוצאה (4 ספרות הקסה)?",
+     "accept": [
+      "868E"
+     ],
+     "normalize": "lower",
+     "explain": "$0+5348+3346$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "points": 12,
+   "contextId": "c4"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "basic_prog",
+   "question": "תאר את תוכן האוגרים AC, PC בסיום קטע התוכנית הנ\"ל (ב-HEX).",
+   "solution": "הפתרון הרשמי עם תיקון: בפתרון המקורי `AC=8689`, אבל $5348+3346=868E$.\n**AC = `868E`**, **PC = `209`** (אחרי ביצוע `HLT` שבכתובת 208).",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "AC נכון",
+     "points": 6
+    },
+    {
+     "text": "PC = 209",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לרשום `PC=208`: ה-PC מקודם כבר בשלב ה-fetch."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "מה ערך AC בסיום?",
+     "accept": [
+      "868E"
+     ],
+     "normalize": "lower",
+     "explain": "התוצאה של `ADD 348`."
+    },
+    {
+     "type": "text",
+     "prompt": "מה ערך PC בסיום?",
+     "accept": [
+      "209"
+     ],
+     "normalize": "lower",
+     "explain": "כתובת ה-`HLT` ועוד 1."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "points": 10,
+   "contextId": "c4"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "basic_control",
+   "question": "חשב את זמן הביצוע של התוכנית (מספר מחזורי שעון).",
+   "solution": "`LDA`, `ADD` = 6 מחזורים; `STA` = 5; הוראות אוגר (`CLA`, `CIL`, `HLT`) = 4.\n$$6+6+5+4+4+6+6+5+4=46$$",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זמני הוראות זיכרון",
+     "points": 3
+    },
+    {
+     "text": "זמני הוראות אוגר",
+     "points": 2
+    },
+    {
+     "text": "סכום 46",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להוסיף מחזור על מיעון עקיף: T3 קיים בכל הוראת זיכרון."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורים אורכת `STA`, גם במיעון עקיף?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "T0 עד T4."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורים אורכת כל התוכנית?",
+     "answer": 46,
+     "tol": 0,
+     "explain": "$6+6+5+4+4+6+6+5+4$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג",
+   "points": 8,
+   "contextId": "c4"
+  }
+ ]
+}

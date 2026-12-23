@@ -1,0 +1,97 @@
+{
+ "examCode": "SAMP-4",
+ "answers": {
+  "1": {
+   "answer": "FD, -3 (BF, -65 if position 3 is MSB)",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "note: official read position 3 as MSB; prompts name the bit order",
+   "fixed": "note: official read position 3 as MSB; prompts name the bit order"
+  },
+  "2a": {
+   "answer": "BE6,7 then BE0,1; misaligned",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "2b": {
+   "answer": "tag 23; 3 LRU + valid",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3a": {
+   "answer": "D_i = Y_(i+k) mod 4",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "reason now covers both bit numberings",
+   "fixed": "reason now covers both bit numberings"
+  },
+  "3b": {
+   "answer": "one bit per clock vs N bits",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "4a": {
+   "answer": "LDA SNA HLT CMA INC STA HLT",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "4b": {
+   "answer": "14 / 27",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  }
+ }
+}

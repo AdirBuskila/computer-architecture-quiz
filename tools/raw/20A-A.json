@@ -1,0 +1,1011 @@
+{
+ "examCode": "20A-A",
+ "examLabel": "2020 סמסטר א' מועד א'",
+ "year": 2020,
+ "examDate": "13.2.2020",
+ "sourceFile": "20A-A exam",
+ "contexts": {
+  "c1": {
+   "kind": "text",
+   "title": "נתוני שאלה 1",
+   "text": "במערכת עם מיקרו-מעבד בעל 32 סיביות כתובת נתון תוכן הזיכרון (DATA MEMORY):\n```\nAddress (HEX)            Data (HEX)\n00002010 ... 0000201F    90,91,92,93,94,...9F\n00002020 ... 0000202F    80,81,82,83,84,...8F\n```\nבכתובת `00002012H` נמצא נתון `x` מסוג WORD (16 סיביות), ובכתובת `00002020H` נתון `y` מסוג FLOATING POINT SINGLE PRECISION. ייצוג הנתונים הוא בשיטת LITTLE ENDIAN."
+  },
+  "c3": {
+   "kind": "text",
+   "title": "קטע התוכנית של שאלה 3",
+   "text": "```asm\n.data\n   val1:  .word  10\n          ....\n   vec2:  .space 40\n.text\n_start:\nlw    $t4, val1\nla    $t1, vec2\nLoop1 :\n      lw      $t0, 4($sp)\n      addi    $sp, $sp, -4\n      sub     $a0, $a1\n      and     $t2, $t1\n      addi    $t4, $t4, -1\n      or      $s0, $t0\n      addi    $sp, $sp, -4\n      addi    $t1, $t1,  4\n      bne     $t4, $zero, Loop1\n_done\n```"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "floating_point",
+   "points": 6,
+   "question": "חשבו את הערך הדצימלי של הנתון `y`.",
+   "solution": "ב-LITTLE ENDIAN הבית שבכתובת הנמוכה הוא הפחות משמעותי, ולכן `y = 83828180H`:\n```\n1  00000111  00000101000000110000000\nS  exponent  fraction\n```\nהסימן שלילי, האקספוננט המוטה 7, ולכן $E = 7-127 = -120$.\n$$y = -2^{-120}\\,(1+2^{-6}+2^{-8}+2^{-15}+2^{-16})$$\nבקירוב $y \\approx -7.67\\cdot 10^{-37}$.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "בניית 83828180 לפי LITTLE ENDIAN",
+     "points": 2
+    },
+    {
+     "text": "סימן ואקספוננט",
+     "points": 2
+    },
+    {
+     "text": "המנטיסה והביטוי הסופי",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקרוא את הבתים בסדר `80818283`.",
+    "לשכוח את ה-1 המובלע."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "כתבו את 32 הסיביות של `y` כ-8 ספרות hex.",
+     "accept": [
+      "83828180",
+      "83828180h",
+      "0x83828180"
+     ],
+     "normalize": "lower",
+     "explain": "הבית `83` הוא העליון."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו האקספוננט האמיתי (אחרי הפחתת ה-bias)?",
+     "answer": -120,
+     "tol": 0,
+     "explain": "$7-127=-120$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מהי המנטיסה (כולל ה-1 המובלע)?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$1+2^{-6}+2^{-8}+2^{-15}+2^{-16}$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$1+2^{-5}+2^{-7}+2^{-14}+2^{-15}$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$2^{-6}+2^{-8}+2^{-15}+2^{-16}$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "הסיביות הדלוקות בשדה ה-fraction הן 6, 8, 15, 16."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 10,
+   "question": "הניחו שיש לשדר בתקשורת RS232 את הסיביות של הנתון `x`. כתבו את הביטים שיש לשלוח וחשבו את זמן השידור, כאשר פרמטרי התקשורת הם:\n`8 bits data, 1 bit stop, parity even, baud rate = 19200 bauds`",
+   "solution": "`x = 9392H`. שולחים שתי מסגרות, קודם את הבית `92` (הכתובת הנמוכה) ואחריו `93`. כל מסגרת: start = 0, נתון LSB ראשון, parity זוגית, stop = 1.\n```\nbyte   start  data (LSB first)  parity  stop\n92     0      01001001          1       1\n93     0      11001001          0       1\n\non the line, in time order:  00100100111 01100100101\n```\n$$T = \\frac{2\\cdot 11}{19200} \\approx 1.146\\ ms$$\n(בפתרון הרשמי אותה סדרה כתובה מימין לשמאל.)",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "פירוק x לשני בתים",
+     "points": 2
+    },
+    {
+     "text": "מבנה מסגרת עם parity זוגית",
+     "points": 5
+    },
+    {
+     "text": "זמן שידור",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשלוח MSB ראשון.",
+    "לספור רק 8 סיביות למסגרת בחישוב הזמן, במקום 11."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "כתבו את המסגרת של הבית `92` לפי סדר הזמן (11 סיביות).",
+     "accept": [
+      "00100100111"
+     ],
+     "normalize": "lower",
+     "explain": "start, שמונה סיביות LSB ראשון, parity 1, stop."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהי סיבית ה-parity של הבית `93`?",
+     "answer": 0,
+     "tol": 0,
+     "explain": "יש ב-`93` ארבע אחדות, מספר זוגי."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות משודרות בסך הכול?",
+     "answer": 22,
+     "tol": 0,
+     "explain": "שתי מסגרות של 11."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה זמן השידור באלפיות שנייה (שלוש ספרות אחרי הנקודה)?",
+     "answer": 1.146,
+     "tol": 0.002,
+     "explain": "$22/19200$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 7,
+   "question": "הניחו שיש לשדר בתקשורת I²C ל-SLAVE שבכתובת 333 (דצימלי) את הסיביות של הנתון `x`. כתבו את הביטים שיש לשלוח. הניחו שמקבלים ACK תקין.",
+   "solution": "$333 = 14DH = 01\\,0100\\,1101_2$, כתובת של 10 סיביות. הבית הראשון: `11110`, אחריו `a9 a8 = 01` ו-`W = 0`. שולחים MSB ראשון, `93` ואחריו `92`:\n```\nS 11110010 A 01001101 A 10010011 A 10010010 A P\n```",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי כתובת 10 סיביות",
+     "points": 2
+    },
+    {
+     "text": "שני בתי הכתובת",
+     "points": 3
+    },
+    {
+     "text": "בתי הנתון עם ACK ו-STOP",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להשתמש בכתובת של 7 סיביות, אף ש-333 גדולה מ-127."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "מהו הבית הראשון (8 סיביות)?",
+     "accept": [
+      "11110010"
+     ],
+     "normalize": "lower",
+     "explain": "`11110`, `01`, `0`."
+    },
+    {
+     "type": "text",
+     "prompt": "מהו הבית השני?",
+     "accept": [
+      "01001101"
+     ],
+     "normalize": "lower",
+     "explain": "שמונה הסיביות התחתונות של הכתובת, `4DH`."
+    },
+    {
+     "type": "choice",
+     "prompt": "באיזה סדר נשלחות הסיביות בכל בית ב-I²C?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "MSB ראשון"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "LSB ראשון"
+      }
+     ],
+     "correctId": "a",
+     "explain": "בניגוד ל-USB ול-RS232."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג",
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 7,
+   "question": "הניחו שהתקבלו בתקשורת USB הסיביות של הנתון `x`. הסבירו האם הבית הראשון שהתקבל הוא PID תקין.\nהערה: סדרת הסיביות התקבלה בקוד NRZI אחרי סדרת ה-'1' של SYNC.",
+   "solution": "הפתרון הרשמי עם תיקון: בפתרון הרשמי הנתון המפוענח הוא `00100101 11011011`, אבל הוא לא מתאים לאות שהתקבל. הבית הראשון שם מתקבל רק אם לוקחים את הסיבית הראשונה בקו כרמת ההתחלה, אף שלפי השאלה הרמה לפניה היא 1 (סוף ה-SYNC); הבית השני לא מתקבל באף רמת התחלה. המסקנה לגבי ה-PID לא משתנה.\nהאות שהתקבל הוא הסיביות של `x` (LSB ראשון). כל מעבר בקו הוא `0`, ורמה ללא שינוי היא `1`:\n```\nNRZI (received)      01001001 11001001\ndecoded (LSB first)  00010010 11010010\nbytes (MSB first)    48       4B\n```\nPID תקין מורכב מ-4 סיביות סוג ומ-4 סיביות שהן המשלים שלהן, ולכן סכום שתי הספרות ה-hex שלו הוא 15. כאן `48`: $4+8=12$, ולכן **הבית הראשון אינו PID תקין**.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "כלל הפענוח של NRZI",
+     "points": 2
+    },
+    {
+     "text": "הנתון המפוענח",
+     "points": 3
+    },
+    {
+     "text": "בדיקת המשלים ומסקנה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקרוא את סיביות האות כנתון בלי לפענח NRZI.",
+    "לשכוח להפוך את הסדר: הסיבית הראשונה שהתקבלה היא ה-LSB."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה מפענחים כשיש שינוי ברמת הקו?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`0`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`1`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ב-NRZI של USB, מעבר מסמן 0."
+    },
+    {
+     "type": "text",
+     "prompt": "פענחו את הבית הראשון לפי סדר הקבלה (8 סיביות).",
+     "accept": [
+      "00010010"
+     ],
+     "normalize": "lower",
+     "explain": "רמת ההתחלה 1, והאות הוא `01001001`."
+    },
+    {
+     "type": "text",
+     "prompt": "מהו ערך הבית הראשון ב-hex?",
+     "accept": [
+      "48",
+      "48h",
+      "0x48"
+     ],
+     "normalize": "lower",
+     "explain": "הופכים את הסדר: `01001000`."
+    },
+    {
+     "type": "choice",
+     "prompt": "האם זה PID תקין?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לא, כי שני חצאי הבית אינם משלימים"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כן, כי שני חצאי הבית משלימים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כן, כי כל בית ראשון הוא PID"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`4` ו-`8` אינם משלימים זה את זה."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ד",
+   "contextId": "c1"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "logic_circuits",
+   "points": 10,
+   "question": "בעזרת רכיבי MUX, בנו את המעגל המאפשר לבצע את הפעולה ROTATE LEFT לאוגר 8 סיביות. האוגר יבצע טעינה או הזזה של 1,2,3...7 סיביות ב-CLOCK אחד, בהתאם למצב סיביות הבקרה `s2,s1,s0`:\n```\ns2,s1,s0          OPERATION\n000               parallel load of the register (external data DIN)\n001, 010, ... 111 rotate by 1, 2, ... 7 bits\n```\nהערה: יש להסביר או לשרטט את החיבורים רק עבור 2 דלגלגים ורכיבי MUX.",
+   "solution": "לכל דלגלג D מחברים MUX של 8 ל-1. קווי הבחירה `s2 s1 s0` וה-CLK משותפים לכולם. בכניסה 0 של `MUX j` מחברים את $DIN_j$, ובכניסה `k` את $Q_{(j+k) \\bmod 8}$:\n```\ninput (s2 s1 s0)   000   001  010  011  100  101  110  111\nMUX0 -> D0         DIN0  Q1   Q2   Q3   Q4   Q5   Q6   Q7\nMUX1 -> D1         DIN1  Q2   Q3   Q4   Q5   Q6   Q7   Q0\n```\nזהו BARREL SHIFTER: כל סיבוב, בכל מספר מקומות, מתבצע בפולס שעון אחד.\nהערה: הפתרון הרשמי הוא סיבוב שמאלה כשהאוגר מצויר משמאל לימין `Q0 Q1 ... Q7`, כלומר `Q0` בקצה השמאלי. השאלה לא קובעת את המספור. אם `Q7` (ה-MSB) בקצה השמאלי, כמו בשקף SHIFT and ROTATE של הקורס, סיבוב שמאלה דורש $Q_{(j-k) \\bmod 8}$:\n```\nMUX0 -> D0         DIN0  Q7   Q6   Q5   Q4   Q3   Q2   Q1\nMUX1 -> D1         DIN1  Q0   Q7   Q6   Q5   Q4   Q3   Q2\n```\nלכן כדאי לציין בתשובה באיזה קצה נמצא `Q0`.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "MUX 8 ל-1 לכל דלגלג וקווי בחירה משותפים",
+     "points": 4
+    },
+    {
+     "text": "כניסה 000 לטעינה מקבילית",
+     "points": 2
+    },
+    {
+     "text": "חיווט הסיבוב שמאלה לשני דלגלגים, בהתאם למספור שנבחר",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לא לציין באיזה קצה נמצא `Q0`: כיוון הסיבוב תלוי בזה.",
+    "להשתמש באוגר הזזה רגיל, שדורש כמה פולסים."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזה MUX צריך לכל דלגלג?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "8 ל-1"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "4 ל-1"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "2 ל-1"
+      }
+     ],
+     "correctId": "a",
+     "explain": "שלושה קווי בחירה, שמונה מצבים."
+    },
+    {
+     "type": "choice",
+     "prompt": "האוגר מצויר `Q0 Q1 ... Q7` משמאל לימין (`Q0` בקצה השמאלי). בסיבוב שמאלה ב-1, מה נטען ל-`D0`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$Q_1$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$Q_7$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$Q_0$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "כל סיבית זזה מקום אחד שמאלה, ולכן `Q1` עוברת למקום של `Q0`."
+    },
+    {
+     "type": "choice",
+     "prompt": "עכשיו האוגר מצויר `Q7 Q6 ... Q0` משמאל לימין (`Q7` בקצה השמאלי). בסיבוב שמאלה ב-1, מה נטען ל-`D0`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$Q_7$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$Q_1$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$Q_0$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "הסיבית השמאלית ביותר חוזרת לקצה הימני."
+    },
+    {
+     "type": "choice",
+     "prompt": "כש-`Q0` בקצה השמאלי, בסיבוב שמאלה ב-3, מה נטען ל-`D1`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$Q_4$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$Q_6$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$Q_3$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "$(1+3) \\bmod 8 = 4$."
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 15,
+   "question": "נתונה מערכת מבוססת מעבד מסוג MIPS ARCHITECTURE – RISC עם 32 סיביות כתובת. למערכת יש CODE CACHE מסוג FOUR WAYS SET ASSOCIATIVE בגודל 512 בתים, עם בלוקים בגודל 16 בתים. בהתחלה כל הבלוקים ב-CACHE פנויים, והמעבד מבצע את קטע התוכנית, כאשר ההוראה הראשונה אחרי `_start:` נמצאת בכתובת `2028H`.\nחשבו:\n- את גודל ה-TAG.\n- באיזה BLOCK-ים של ה-CACHE יהיו כל ההוראות.\n- את ה-HIT RATE בביצוע התוכנית.",
+   "solution": "$512/16 = 32$ בלוקים, $32/4 = 8$ קבוצות. 4 סיביות היסט, 3 סיביות אינדקס, **TAG** = $32-3-4 = 25$ סיביות.\nיש 11 הוראות (2 לפני הלולאה ו-9 בלולאה) בכתובות `2028H` עד `2053H`:\n```\nmemory block   set  cache block  instructions\n2020-202F      2    8            2\n2030-203F      3    12           4\n2040-204F      4    16           4\n2050-205F      5    20           1\n```\n(כל `lw`/`la` נספרת כהוראה אחת.) הלולאה מתבצעת 10 פעמים, ובסך הכול $2+10\\cdot 9 = 92$ שליפות. 4 החטאות ו-88 פגיעות:\n$$HIT\\ RATE = \\frac{88}{92} = 95.65\\%$$",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "TAG = 25",
+     "points": 4
+    },
+    {
+     "text": "מיקום ההוראות בבלוקים 8, 12, 16, 20",
+     "points": 6
+    },
+    {
+     "text": "HIT RATE = 88/92",
+     "points": 5
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להניח ש-`2028H` הוא תחילת בלוק.",
+    "לשכוח שבלוק `k` בקבוצה `s` ממוספר $4s+k$."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות ב-TAG?",
+     "answer": 25,
+     "tol": 0,
+     "explain": "$32-3-4$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "באיזה בלוק של ה-CACHE נמצאת ההוראה הראשונה?",
+     "answer": 8,
+     "tol": 0,
+     "explain": "קבוצה 2, הבלוק הראשון שלה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה שליפות הוראה מתבצעות?",
+     "answer": 92,
+     "tol": 0,
+     "explain": "$2+90$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה החטאות?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "ארבעה בלוקי זיכרון."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ה-HIT RATE באחוזים (שתי ספרות אחרי הנקודה)?",
+     "answer": 95.65,
+     "tol": 0.01,
+     "explain": "$88/92$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c3"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 5,
+   "question": "בהמשך לאותו CODE CACHE: ציינו איזה מידע צריך להיות בכל BLOCK, בנוסף להוראות.",
+   "solution": "בכל בלוק צריך **TAG** (25 סיביות), סיבית **valid** ומידע **LRU** (מקום הבלוק בסדר השימוש בקבוצה). הפתרון הרשמי מציין LRU ו-valid; ה-TAG הוא חלק מכל בלוק ומשמש לזיהוי. ב-CODE CACHE אין צורך בסיבית dirty, כי לא כותבים להוראות.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "TAG",
+     "points": 2
+    },
+    {
+     "text": "valid",
+     "points": 1
+    },
+    {
+     "text": "LRU",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח את ה-TAG."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזו סיבית לא נדרשת ב-CODE CACHE?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "dirty"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "valid"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "סיביות LRU"
+      }
+     ],
+     "correctId": "a",
+     "explain": "לא כותבים לזיכרון ההוראות."
+    },
+    {
+     "type": "choice",
+     "prompt": "בעזרת מה יודעים איזו כתובת נמצאת בבלוק?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "TAG"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "LRU"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "valid"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ה-TAG מושווה לסיביות העליונות של הכתובת."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c3"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "pipeline",
+   "points": 10,
+   "question": "חשבו את זמן ביצוע התוכנית של שאלה 3. הניחו שזמן ביצוע של כל הוראה בנפרד הוא `t`. התייחסו ל-PIPELINE ול-STATIC BRANCH PREDICTION.",
+   "solution": "PIPELINE של 5 שלבים מאוזנים, ולכן כל שלב נמשך $t/5$. בחיזוי סטטי הסתעפות אחורה (`bne` ל-`Loop1`) נחזית כנלקחת, וכך אין הפסד בתוך הלולאה. אין תלויות שמעכבות (המרחק בין יצרן לצרכן לפחות 3 הוראות). החיזוי שגוי רק ביציאה מהלולאה, ואחריה אין עוד הוראות.\nמספר ההוראות הוא 92:\n$$T = (5+92-1)\\cdot\\frac{t}{5} = t + \\frac{91t}{5} = 19.2\\,t$$",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "92 הוראות",
+     "points": 3
+    },
+    {
+     "text": "התייחסות לחיזוי ההסתעפות",
+     "points": 3
+    },
+    {
+     "text": "T = 19.2t",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להכפיל 92 ב-`t` כאילו אין pipeline."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה הוראות מבוצעות?",
+     "answer": 92,
+     "tol": 0,
+     "explain": "$2+10\\cdot 9$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה נחזה עבור `bne` בחיזוי סטטי?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "נלקחת, כי היעד בכתובת נמוכה יותר"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "לא נלקחת, כי היעד בכתובת נמוכה יותר"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "אין חיזוי, ותמיד עוצרים"
+      }
+     ],
+     "correctId": "a",
+     "explain": "הסתעפות אחורה היא בדרך כלל לולאה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורי שעון (של $t/5$) נדרשים?",
+     "answer": 96,
+     "tol": 0,
+     "explain": "$5+91$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה זמן הביצוע ביחידות של `t`?",
+     "answer": 19.2,
+     "tol": 0.01,
+     "explain": "$96/5$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג",
+   "contextId": "c3"
+  },
+  {
+   "num": 4,
+   "kind": "code",
+   "topic": "basic_prog",
+   "points": 10,
+   "question": "עבור המחשב הבסיסי (HARDWIRED): כתבו קטע תוכנית להפוך את הסימן של הנתונים הנמצאים בזיכרון ב-10 כתובות רצופות (הכתובת ההתחלתית לבחירתכם).",
+   "solution": "הפתרון הרשמי עם תיקון: בתוכנית הרשמית חסרה `ISZ PTR`, ולכן אותו תא מתהפך 10 פעמים ולא משתנה בסוף. בנוסף, הקוד של `STA PTR I` הוא `B201` ולא `B202`.\nהנתונים נמצאים החל מכתובת `300H`:\n```asm\n        ORG 100\n100     LDA ADD300      / 2200\n101     STA PTR         / 3201\n102     LDA MINUS10     / 2202\n103     STA COUNT       / 3203\n104     LOOP, LDA PTR I / A201\n105     CMA             / 7200\n106     INC             / 7020\n107     STA PTR I       / B201\n108     ISZ PTR         / 6201\n109     ISZ COUNT       / 6203\n10A     BUN LOOP        / 4104\n10B     HLT             / 7001\n        ORG 200\n200     ADD300,  HEX 300    / address of the first operand\n201     PTR,     HEX 0      / pointer\n202     MINUS10, DEC -10\n203     COUNT,   HEX 0      / counter\n```",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "אתחול מצביע ומונה",
+     "points": 3
+    },
+    {
+     "text": "גישה עקיפה ומשלים ל-2",
+     "points": 3
+    },
+    {
+     "text": "קידום המצביע",
+     "points": 2
+    },
+    {
+     "text": "בקרת לולאה ו-HLT",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח `ISZ PTR`.",
+    "להשתמש רק ב-`CMA` בלי `INC`."
+   ],
+   "steps": [
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את ההוראה החסרה.",
+     "lines": [
+      "CMA",
+      "INC",
+      "STA PTR I",
+      "___",
+      "ISZ COUNT",
+      "BUN LOOP"
+     ],
+     "blankIndex": 3,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "ISZ PTR"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "INC"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "ISZ PTR I"
+      }
+     ],
+     "correctId": "a",
+     "explain": "המצביע חייב להתקדם לתא הבא.",
+     "code": true
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את גוף הלולאה.",
+     "lines": [
+      "LDA PTR I",
+      "CMA",
+      "INC",
+      "STA PTR I"
+     ],
+     "explain": "טוענים, הופכים סימן ושומרים.",
+     "code": true
+    },
+    {
+     "type": "text",
+     "prompt": "מהו קוד המכונה (hex) של `STA PTR I` כאשר `PTR` בכתובת `201`?",
+     "accept": [
+      "b201",
+      "b201h",
+      "0xb201"
+     ],
+     "normalize": "lower",
+     "explain": "`I = 1`, קוד STA הוא 011."
+    },
+    {
+     "type": "numeric",
+     "prompt": "אם משמיטים את `ISZ PTR` ו-`M[300H] = 7`, מה יהיה ב-`M[300H]` בסוף?",
+     "answer": 7,
+     "tol": 0,
+     "explain": "מספר זוגי של היפוכי סימן."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "basic_control",
+   "points": 5,
+   "question": "הסבירו מה סוגו של המחשב (המחשב הבסיסי):\n- בהתאם לאפיון של מחשבים מסוג RISC ו-CISC.\n- בהתאם לקלסיפיקציה של FLYNN (Flynn's Taxonomy).",
+   "solution": "**Flynn:** SISD, זרם הוראות אחד וזרם נתונים אחד.\n**RISC / CISC:** ב-RISC ההוראות בגודל אחיד, והפעולות האריתמטיות עובדות רק על אוגרים. ב-CISC הוראות אריתמטיות ולוגיות פונות לזיכרון, משתמשים באוגר צובר (`AC`) וזמן הביצוע משתנה מהוראה להוראה. למחשב הבסיסי יש תכונה אחת של **RISC** (כל ההוראות באורך שווה, 16 סיביות), אבל שאר תכונותיו הן של **CISC**, ולכן הוא קרוב יותר ל-CISC.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "SISD",
+     "points": 2
+    },
+    {
+     "text": "תכונות RISC ו-CISC של המחשב הבסיסי, עם נימוקים",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להסיק שזה RISC רק בגלל שיש מעט הוראות."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מהו הסיווג לפי Flynn?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "SISD"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "SIMD"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "MIMD"
+      }
+     ],
+     "correctId": "a",
+     "explain": "מעבד אחד ונתון אחד בכל פעם."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו תכונה של המחשב הבסיסי אופיינית ל-CISC?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "הוראות אריתמטיות שפונות ישירות לזיכרון"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כל ההוראות באורך 16 סיביות"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "מחזור שעון אחד לכל הוראה"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ב-RISC רק load ו-store פונות לזיכרון."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "io_interrupts",
+   "points": 5,
+   "question": "הסבירו בקצרה את התהליך הכללי לטיפול בפסיקה במחשב (סוג המחשב לבחירתכם). התייחסו ל:\n- כיצד מאפשרים את קבלת הפסיקה.\n- כיצד נקבע סדר העדיפויות בין הפסיקות.\n- תפקידה של המחסנית בטיפול בפסיקה.",
+   "solution": "- **אפשור:** דלגלג או סיבית `IEN` (Interrupt Enable); פרט ל-NMI, שאי אפשר לחסום.\n- **עדיפויות:** בחומרה (למשל DAISY CHAIN, או לפי קו הפסיקה של המעבד) או בתוכנה (polling בסדר קבוע).\n- **מחסנית:** שומרים בה את ה-PC ואת הדגלים, ובסיום משחזרים אותם וחוזרים. כך אפשר גם פסיקות מקוננות. (במחשב הבסיסי אין מחסנית, וכתובת החזרה נשמרת ב-`M[0]`.)",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "אפשור הפסיקה",
+     "points": 2
+    },
+    {
+     "text": "עדיפויות",
+     "points": 2
+    },
+    {
+     "text": "תפקיד המחסנית",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח שגם הדגלים צריכים להישמר."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזו פסיקה אי אפשר לחסום בעזרת `IEN`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "NMI"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "פסיקת מקלדת"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "פסיקת מדפסת"
+      }
+     ],
+     "correctId": "a",
+     "explain": "NMI = Non Maskable Interrupt."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו שיטה קובעת עדיפות בחומרה?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "DAISY CHAIN"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "polling בתוכנה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "Booth"
+      }
+     ],
+     "correctId": "a",
+     "explain": "המיקום בשרשרת קובע את העדיפות."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את שלבי הטיפול.",
+     "lines": [
+      "שמירת ה-PC והדגלים",
+      "ביצוע שגרת הטיפול",
+      "שחזור הדגלים וה-PC"
+     ],
+     "explain": "שומרים, מטפלים, משחזרים."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג"
+  },
+  {
+   "num": 5,
+   "kind": "computation",
+   "topic": "parallel",
+   "points": 10,
+   "question": "במערכת מבוססת PARALLEL COMPUTING הניחו ש-75% מהתוכנית ניתן לבצע במקביל בעזרת Functional decomposition. חשבו את מספר המעבדים הנדרשים כדי שזמן ביצוע התוכנית יהיה שליש מזמן העבודה עם מעבד יחיד. הסבירו האם החישוב הוא לפי החוק של Amdahl או לפי Gustafson.",
+   "solution": "לפי **Amdahl** (התוכנית נתונה וגודלה קבוע), עם חלק סדרתי 0.25:\n$$0.25 + \\frac{0.75}{N} = \\frac13 \\Rightarrow \\frac{0.75}{N} = \\frac1{12} \\Rightarrow N = 9$$\n(באחת מגרסאות הפתרון הרשמי כתוב $N=10$, וזו טעות חישוב; בגרסה האחרת כתוב 9.)",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חלק סדרתי 0.25",
+     "points": 2
+    },
+    {
+     "text": "נוסחת Amdahl ונימוק",
+     "points": 4
+    },
+    {
+     "text": "N = 9",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להציב 0.75 כחלק הסדרתי."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מהו החלק הסדרתי (כשבר עשרוני)?",
+     "answer": 0.25,
+     "tol": 0.001,
+     "explain": "$1-0.75$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מעבדים נדרשים?",
+     "answer": 9,
+     "tol": 0,
+     "explain": "$0.25+\\frac{0.75}{9}=\\frac13$."
+    },
+    {
+     "type": "choice",
+     "prompt": "לפי איזה חוק החישוב?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "Amdahl"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "Gustafson"
+      }
+     ],
+     "correctId": "a",
+     "explain": "גודל הבעיה קבוע."
+    }
+   ],
+   "stepsSource": "ai-verified"
+  }
+ ],
+ "solutionFile": "20A-A solution"
+}

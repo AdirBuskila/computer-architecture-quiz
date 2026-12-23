@@ -1,0 +1,689 @@
+{
+ "examCode": "SAMP-2",
+ "examLabel": "בוחן 24.12.2019",
+ "year": 2019,
+ "examDate": "24.12.2019",
+ "sourceFile": "SAMP-2 exam",
+ "solutionFile": "none",
+ "contexts": {
+  "c1": {
+   "kind": "text",
+   "title": "שאלה 1: נתונים",
+   "text": "הנח שלמעבד יש את האוגרים AX, BX (16 סיביות כל אחד)."
+  },
+  "c3": {
+   "kind": "text",
+   "title": "שאלה 3: נתונים",
+   "text": "במערכת עם מיקרו-מעבד בעל 32 סיביות כתובת, נתון תוכן הזיכרון (DATA MEMORY) מכתובת `00004da0` עד `00004e9F`:\n```\n4da0  4e 47 0d 0a 00 20 56 61 6c 75 65 20 3d 20 00 20\n4db0  57 72 6f 6e 67 21 21 21 43 68 6f 6f 73 65 20 66\n4dc0  72 6f 6d 20 74 68 65 20 4d 45 4e 55 0d 0a 00 20\n4dd0  47 53 4d 20 4d 4f 44 45 4d 3a 0d 0a 00 20 31 2e\n4de0  20 47 53 4d 20 4d 4f 44 45 4d 20 3a 20 41 44 44\n4df0  20 54 45 4c 45 50 48 4f 4e 45 20 4e 55 4d 42 45\n4e00  52 0d 0a 00 20 32 2e 20 47 53 4d 20 4d 4f 44 45\n4e10  4d 20 3a 20 44 45 4c 45 54 45 20 54 45 4c 45 50\n4e20  48 4f 4e 45 20 4e 55 4d 42 45 52 20 46 52 4f 4d\n4e30  20 4c 49 53 54 0d 0a 00 20 33 2e 20 47 53 4d 20\n4e40  4d 4f 44 45 4d 20 3a 20 47 45 54 20 50 48 4f 4e\n4e50  45 20 4c 49 53 54 0d 0a 00 20 34 2e 20 47 53 4d\n4e60  20 4d 4f 44 45 4d 20 3a 20 44 45 4c 45 54 45 20\n4e70  41 4c 4c 20 4c 49 53 54 0d 0a 00 54 79 70 65 20\n4e80  61 20 74 65 6c 65 70 68 6f 6e 65 20 6e 75 6d 62\n4e90  65 72 20 26 20 70 72 65 73 73 20 3c 45 4e 54 45\n```\nהנח שלמערכת יש DATA CACHE בגודל 512 בתים, עם בלוקים בגודל 16 בתים. ה-CACHE הוא מסוג FOUR WAYS SET ASSOCIATIVE MAPPED CACHE. בהתחלה כל הבלוקים ב-CACHE פנויים.\nהתוכנית קוראת:\n- נתון X מסוג SIGNED INTEGER WORD הנמצא בכתובת `4da8`.\n- נתון Y מסוג FLOATING POINT SINGLE PRECISION הנמצא בכתובת `4e5E`."
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "code",
+   "topic": "memory_org",
+   "question": "בעזרת הוראות PUSH, POP בלבד כתוב קטע תוכנית להחלפת הערך בין האוגרים.",
+   "solution": "```asm\nPUSH AX\nPUSH BX\nPOP  AX\nPOP  BX\n```\nהמחסנית עובדת בשיטת LIFO: הערך שנדחף אחרון (BX) נשלף ראשון לתוך AX, ואז הערך המקורי של AX נשלף לתוך BX.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "שתי הוראות PUSH",
+     "points": 3
+    },
+    {
+     "text": "POP בסדר שמחליף את הערכים",
+     "points": 5
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשלוף קודם ל-BX ורק אחר כך ל-AX (`POP BX` ואז `POP AX`): כל אוגר מקבל בחזרה את ערכו."
+   ],
+   "steps": [
+    {
+     "type": "order",
+     "prompt": "סדרו את ההוראות כך שקודם נדחף AX.",
+     "lines": [
+      "PUSH AX",
+      "PUSH BX",
+      "POP AX",
+      "POP BX"
+     ],
+     "explain": "LIFO: מה שנדחף אחרון נשלף ראשון.",
+     "code": true
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את ההוראה השלישית.",
+     "lines": [
+      "PUSH AX",
+      "PUSH BX",
+      "___",
+      "POP BX"
+     ],
+     "blankIndex": 2,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "POP AX"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "POP BX"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "PUSH AX"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "PUSH BX"
+      }
+     ],
+     "correctId": "a",
+     "explain": "BX המקורי נמצא בראש המחסנית וצריך להגיע ל-AX.",
+     "code": true
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "points": 8,
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "algorithm",
+   "topic": "memory_org",
+   "question": "הסבר את הבדל בין ההוראות PUSH, POP וההוראות READ, WRITE.",
+   "solution": "- **PUSH / POP** ניגשות למחסנית: הכתובת אינה כתובה בהוראה, היא נתונה על ידי Stack Pointer (SP) שמתעדכן אוטומטית. הסדר הוא LIFO.\n- **READ / WRITE** ניגשות לכל כתובת בזיכרון: צריך לציין את הכתובת במפורש, והגישה אקראית (Random Access) בלי לשנות את SP.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "PUSH/POP בלי כתובת מפורשת, דרך SP",
+     "points": 3
+    },
+    {
+     "text": "SP מתעדכן ו-LIFO",
+     "points": 1
+    },
+    {
+     "text": "READ/WRITE עם כתובת מפורשת",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לומר ש-PUSH/POP עובדות על זיכרון אחר לגמרי: המחסנית היא אזור בזיכרון, ההבדל הוא בדרך המיעון."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איך נקבעת הכתובת ב-PUSH?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לפי ה-Stack Pointer, שמתעדכן אוטומטית"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "לפי כתובת שכתובה בהוראה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "לפי ה-Program Counter"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "לפי ערך AC"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ההוראה לא כוללת כתובת זיכרון."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה נדרש בהוראת WRITE ולא נדרש ב-PUSH?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כתובת יעד מפורשת"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "נתון לכתיבה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "שעון"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "קו בקרה של כתיבה"
+      }
+     ],
+     "correctId": "a",
+     "explain": "בשתיהן יש נתון וכתיבה; רק ב-WRITE נותנים כתובת."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "points": 6,
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "algorithm",
+   "topic": "memory_org",
+   "question": "הסבר בקצרה את הצורך ב-STACK MEMORY.",
+   "solution": "המחסנית שומרת נתונים זמניים בסדר LIFO:\n- כתובות חזרה מקריאות לפונקציות (כולל קריאות מקוננות ורקורסיה).\n- שמירת PC ואוגרים בזמן טיפול בפסיקה.\n- העברת פרמטרים ומשתנים מקומיים.\n- שמירה זמנית של אוגרים.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "כתובות חזרה וקינון",
+     "points": 3
+    },
+    {
+     "text": "פסיקות ושמירת אוגרים",
+     "points": 2
+    },
+    {
+     "text": "LIFO, פרמטרים או משתנים מקומיים",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להציג את המחסנית כזיכרון מהיר כמו CACHE: תפקידה הוא ניהול סדר LIFO."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "למה מחסנית מתאימה לקריאות מקוננות?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "הקריאה האחרונה היא הראשונה שחוזרת (LIFO)"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "היא מהירה יותר מאוגרים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "היא נשמרת ב-ROM"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "היא מאפשרת גישה לפי תוכן"
+      }
+     ],
+     "correctId": "a",
+     "explain": "סדר החזרה הפוך לסדר הקריאה."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה נשמר במחסנית בעת טיפול בפסיקה?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כתובת החזרה ואוגרים שצריך לשחזר"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "קוד שגרת הפסיקה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "טבלת ה-TAG של ה-CACHE"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "התוכנית כולה"
+      }
+     ],
+     "correctId": "a",
+     "explain": "כדי להמשיך מאותה נקודה."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג",
+   "points": 6,
+   "contextId": "c1"
+  },
+  {
+   "num": 2,
+   "kind": "code",
+   "topic": "basic_prog",
+   "question": "עבור המחשב הבסיסי (HARDWIRED) כתוב תוכנית לביצוע:\n- בדיקת נתון מזיכרון (כתובת לבחירתך): האם הוא זוגי או אי זוגי.\n- הזזה **אריתמטית** ימינה 1 bit של **הנתון** במקרה שהוא **זוגי**.\n- הזזה **לוגית** ימינה 1 bit של **הנתון** במקרה שהוא **אי זוגי**.\nהתוצאה: בזיכרון במקום הנתון הנבדק.",
+   "solution": "הנתון בתא `NUM`.\n```asm\n        ORG 100\n        LDA NUM     / load the number\n        CLE         / E = 0\n        CIR         / E = bit 0, AC = logical shift right\n        SZE         / skip if E = 0 (even)\n        BUN SAVE    / odd: logical shift is the result\n        LDA NUM     / even: arithmetic shift\n        SPA         / skip CME if number is positive\n        CME         / negative: E = 1\n        CIR         / E (the sign) enters bit 15\nSAVE,   STA NUM\n        HLT\nNUM,    DEC 10\n        END\n```\n1. `CLE` ואז `CIR`: ה-LSB עובר ל-E, ול-AC נכנס 0 משמאל (הזזה לוגית).\n2. אם `E=1` (אי זוגי) קופצים ל-`SAVE` עם התוצאה הלוגית.\n3. אם `E=0` (זוגי) `SZE` מדלג על הקפיצה, טוענים שוב, ואם המספר שלילי `CME` הופך את E ל-1, כך ש-`CIR` משכפל את סיבית הסימן.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "בדיקת זוגיות לפי ה-LSB",
+     "points": 8
+    },
+    {
+     "text": "הזזה לוגית לאי זוגי",
+     "points": 8
+    },
+    {
+     "text": "הזזה אריתמטית עם שימור הסימן לזוגי",
+     "points": 10
+    },
+    {
+     "text": "שמירה במקום הנתון ו-HLT",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לבצע `CIR` בלי `CLE`: ערך E הקודם נכנס לסיבית 15.",
+    "לשכוח שבהזזה אריתמטית צריך להכניס את סיבית הסימן, גם כשהמספר שלילי."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איך בודקים אם המספר זוגי?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "מסובבים ימינה דרך E ובודקים את E"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "בודקים את `AC(15)` עם `SPA`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "בודקים אם AC שווה 0 עם `SZA`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "מקדמים ב-1 ובודקים את E"
+      }
+     ],
+     "correctId": "a",
+     "explain": "הזוגיות נקבעת לפי ה-LSB, והוא עובר ל-E."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את ההוראה שמדלגת כשהמספר זוגי.",
+     "lines": [
+      "LDA NUM",
+      "CLE",
+      "CIR",
+      "___",
+      "BUN SAVE"
+     ],
+     "blankIndex": 3,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "SZE"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "SZA"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "SPA"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "SNA"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`SZE` מדלג כאשר `E=0`.",
+     "code": true
+    },
+    {
+     "type": "findbug",
+     "prompt": "איזו שורה שגויה בענף הזוגי?",
+     "lines": [
+      "LDA NUM",
+      "SNA",
+      "CME",
+      "CIR",
+      "STA NUM"
+     ],
+     "bugIndex": 1,
+     "explain": "צריך `SPA`: מדלגים על `CME` רק כשהמספר חיובי.",
+     "code": true
+    },
+    {
+     "type": "text",
+     "prompt": "איזה ערך (4 ספרות הקסה) יישמר עבור הנתון `FFFC` (מספר זוגי)?",
+     "accept": [
+      "FFFE"
+     ],
+     "normalize": "lower",
+     "explain": "הזזה אריתמטית של $-4$ נותנת $-2$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 30
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "number_rep",
+   "question": "חשב את הערך הדצימלי של הנתונים X, Y.",
+   "solution": "ההנחה: Little Endian (כמו במעבדי Intel), ו-WORD הוא 16 סיביות.\n**X:** בכתובות `4da8`, `4da9` הבתים `6c 75`, לכן המילה `756C`. הסימן 0:\n$$X=30060$$\n**Y:** בכתובות `4e5E` עד `4e61` הבתים `53 4d 20 4d`, לכן המילה `4D204D53`.\n- Sign = 0.\n- Biased exponent $=154$, לכן $exp=27$.\n- Fraction: `01000000100110101010011`.\n\n$$Y=+2^{27}\\cdot 1.01000000100110101010011_2=168088880$$",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "הבתים והסדר של X",
+     "points": 3
+    },
+    {
+     "text": "ערך X",
+     "points": 3
+    },
+    {
+     "text": "הבתים והמילה של Y",
+     "points": 4
+    },
+    {
+     "text": "סימן ומעריך של Y",
+     "points": 3
+    },
+    {
+     "text": "ערך Y",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקרוא את Y רק מהשורה `4e50`: הוא ממשיך לשורה `4e60`.",
+    "לקרוא את המילה בסדר Big Endian."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "מהי המילה (4 ספרות הקסה) של X?",
+     "accept": [
+      "756C"
+     ],
+     "normalize": "lower",
+     "explain": "`4da9` הוא הבית העליון."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ערכו העשרוני של X?",
+     "answer": 30060,
+     "tol": 0,
+     "explain": "`756C` חיובי."
+    },
+    {
+     "type": "text",
+     "prompt": "מהי המילה (8 ספרות הקסה) של Y?",
+     "accept": [
+      "4D204D53"
+     ],
+     "normalize": "lower",
+     "explain": "הבית בכתובת `4e5E` הוא ה-LSB."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה המעריך האמיתי של Y?",
+     "answer": 27,
+     "tol": 0,
+     "explain": "$154-127=27$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ערכו של Y?",
+     "answer": 168088880,
+     "tol": 0,
+     "explain": "$(2^{23}+\\text{fraction})\\cdot 2^{4}$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "points": 16,
+   "contextId": "c3"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "cache",
+   "question": "חשב באיזה BLOCK ב-CACHE יהיו הנתונים מסעיף א'.",
+   "solution": "512/16 = 32 בלוקים, 8 sets של 4. חלוקת הכתובת: TAG 25, set 3, byte 4. ה-CACHE ריק ולכן תופסים בכל set את הבלוק הראשון.\n```\ndata  addresses    set  block  tag\nX     4da8-4da9     2     8    9B\nY     4e5E-4e5F     5    20    9C\nY     4e60-4e61     6    24    9C\n```\nY חוצה גבול בלוק, ולכן הוא נמצא בשני בלוקים: 20 ו-24.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "מבנה הכתובת 25/3/4",
+     "points": 3
+    },
+    {
+     "text": "X בבלוק 8",
+     "points": 4
+    },
+    {
+     "text": "Y בבלוקים 20 ו-24",
+     "points": 5
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להכניס את כל Y לבלוק 20: שני הבתים האחרונים שלו שייכים לבלוק הבא."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "באיזה בלוק ב-CACHE יהיה X?",
+     "answer": 8,
+     "tol": 0,
+     "explain": "set 2, הבלוק הראשון שלו הוא $2\\cdot 4=8$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "באיזה בלוק יהיה הבית הראשון של Y?",
+     "answer": 20,
+     "tol": 0,
+     "explain": "set 5."
+    },
+    {
+     "type": "numeric",
+     "prompt": "באיזה בלוק יהיה הבית האחרון של Y?",
+     "answer": 24,
+     "tol": 0,
+     "explain": "`4e61` שייך ל-set 6."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "points": 12,
+   "contextId": "c3"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "cache",
+   "question": "כתוב את הנתונים שיש ב-BLOCK-ים מסעיף ב'. ציין איזה מידע יש ב-CACHE בנוסף לנתונים.",
+   "solution": "```\nblock  8 (4da0): 4e 47 0d 0a 00 20 56 61 6c 75 65 20 3d 20 00 20\nblock 20 (4e50): 45 20 4c 49 53 54 0d 0a 00 20 34 2e 20 47 53 4d\nblock 24 (4e60): 20 4d 4f 44 45 4d 20 3a 20 44 45 4c 45 54 45 20\n```\nבנוסף לנתונים נשמרים לכל בלוק:\n- TAG בן 25 סיביות (`9B` לבלוק 8, `9C` לבלוקים 20 ו-24).\n- סיבית Valid = 1.\n- מונה LRU בן 2 סיביות (כאן 0, כל בלוק לבד ב-set שלו).\n- ב-Write Back גם סיבית Dirty (כאן 0, רק קראו).",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "תוכן שלושת הבלוקים",
+     "points": 7
+    },
+    {
+     "text": "TAG ו-Valid",
+     "points": 4
+    },
+    {
+     "text": "LRU ו-Dirty",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לכתוב רק את הבתים של X ו-Y: נטען תמיד בלוק שלם."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "מהו הבית הראשון (הקסה) בבלוק 24?",
+     "accept": [
+      "20"
+     ],
+     "normalize": "lower",
+     "explain": "הבלוק מתחיל בכתובת `4e60`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות צריך מונה ה-LRU לכל בלוק ב-4-way?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "4 דרגות: 0 עד 3."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה מידע נשמר לצד כל בלוק?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "TAG, Valid, LRU (ו-Dirty אם Write Back)"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "הכתובת המלאה של כל בית"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "מספר ה-set ומספר הבלוק"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "ה-PC שגרם לטעינה"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ה-set נקבע לפי מקום הבלוק ואין צורך לשמור אותו."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג",
+   "points": 14,
+   "contextId": "c3"
+  },
+  {
+   "num": 3,
+   "kind": "algorithm",
+   "topic": "memory_org",
+   "question": "הסבר בקצרה את הבעיה של ALIGNMENT.",
+   "solution": "הזיכרון מאורגן ביחידות (מילים, בלוקים) שגבולותיהן בכפולות של גודלן. נתון מיושר (aligned) מתחיל בכתובת שהיא כפולה של גודלו. כשנתון אינו מיושר הוא עלול לחצות גבול, ואז נדרשות שתי גישות לזיכרון (או שני בלוקים ב-CACHE) והרכבת החלקים, וזה איטי יותר. יש מעבדים שאוסרים גישה כזו ויוצרים חריגה.\nכאן: Y בן 4 בתים מתחיל בכתובת `4e5E` שאינה מתחלקת ב-4, וחוצה מבלוק `4e50` לבלוק `4e60`. לכן הוא תופס שני בלוקים.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "הגדרת יישור לפי גודל הנתון",
+     "points": 3
+    },
+    {
+     "text": "המחיר: שתי גישות",
+     "points": 3
+    },
+    {
+     "text": "הדוגמה של Y",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לטעון שנתון לא מיושר נקרא שגוי: הוא נקרא נכון, אבל בשתי גישות."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה השארית של `4e5E` בחלוקה ב-4?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "לכן Y אינו מיושר."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה המחיר של נתון לא מיושר שחוצה גבול?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "שתי גישות לזיכרון והרכבת החלקים"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "הנתון נחתך ל-2 בתים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "ה-TAG גדל"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "מונה ה-LRU מתאפס"
+      }
+     ],
+     "correctId": "a",
+     "explain": "כל חלק נמצא ביחידה אחרת."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ד",
+   "points": 8,
+   "contextId": "c3"
+  }
+ ]
+}

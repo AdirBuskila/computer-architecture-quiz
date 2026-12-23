@@ -1,0 +1,605 @@
+{
+ "examCode": "16B-B",
+ "examLabel": "2016 סמסטר ב' מועד ב'",
+ "year": 2016,
+ "examDate": "7.8.2016",
+ "sourceFile": "16B-B exam",
+ "solutionFile": "none",
+ "contexts": {
+  "c1": {
+   "kind": "code",
+   "title": "שאלה 1 - תוכן ה-Data Memory (מעבד עם 32 ביט כתובת), 4da0 עד 4e9F",
+   "code": "Address  Data (bytes +0 ... +F)\n4da0     4e 47 0d 0a 00 20 56 61 6c 75 65 20 3d 20 00 20\n4db0     57 72 6f 6e 67 21 21 21 43 68 6f 6f 73 65 20 66\n4dc0     72 6f 6d 20 74 68 65 20 4d 45 4e 55 0d 0a 00 20\n4dd0     47 53 4d 20 4d 4f 44 45 4d 3a 0d 0a 00 20 31 2e\n4de0     20 47 53 4d 20 4d 4f 44 45 4d 20 3a 20 41 44 44\n4df0     20 54 45 4c 45 50 48 4f 4e 45 20 4e 55 4d 42 45\n4e00     52 0d 0a 00 20 32 2e 20 47 53 4d 20 4d 4f 44 45\n4e10     4d 20 3a 20 44 45 4c 45 54 45 20 54 45 4c 45 50\n4e20     48 4f 4e 45 20 4e 55 4d 42 45 52 20 46 52 4f 4d\n4e30     20 4c 49 53 54 0d 0a 00 20 33 2e 20 47 53 4d 20\n4e40     4d 4f 44 45 4d 20 3a 20 47 45 54 20 50 48 4f 4e\n4e50     45 20 4c 49 53 54 0d 0a 00 20 34 2e 20 47 53 4d\n4e60     20 4d 4f 44 45 4d 20 3a 20 44 45 4c 45 54 45 20\n4e70     41 4c 4c 20 4c 49 53 54 0d 0a 00 54 79 70 65 20\n4e80     61 20 74 65 6c 65 70 68 6f 6e 65 20 6e 75 6d 62\n4e90     65 72 20 26 20 70 72 65 73 73 20 3c 45 4e 54 45"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "floating_point",
+   "points": 10,
+   "question": "חשבו את הערך העשרוני של הנתונים הבאים:\n- נתון מסוג Word Signed Integer הנמצא בכתובת `4da4`\n- נתון מסוג Floating Point Single Precision הנמצא בכתובת `4e50`",
+   "solution": "הזיכרון Little Endian: הבית בכתובת הנמוכה הוא הפחות משמעותי.\n**Word בכתובת `4da4`** (16 ביט): הבתים `00 20`, כלומר `2000h` = $+8192$.\n**Float בכתובת `4e50`**: הבתים `45 20 4c 49`, כלומר `494C2045h`:\n```\nS  E (8 bits)  F (23 bits)\n0  10010010    100 1100 0010 0000 0100 0101\n```\nשדה המעריך 146, המעריך האמיתי $146-127=19$.\n$$N=\\left(1+\\frac{4C2045_{16}}{2^{23}}\\right)\\cdot 2^{19}=836100.3125$$",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "ה-Word ב-Little Endian: 8192",
+     "points": 3
+    },
+    {
+     "text": "הרכבת `494C2045`",
+     "points": 3
+    },
+    {
+     "text": "פירוק לשדות",
+     "points": 2
+    },
+    {
+     "text": "הערך העשרוני",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקרוא את הבתים בסדר הפוך.",
+    "לשכוח את ה-1 המובלע."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה ערך ה-Word בכתובת `4da4`?",
+     "answer": 8192,
+     "tol": 0,
+     "explain": "`2000h`."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את ה-Float כ-8 ספרות הקס.",
+     "accept": [
+      "494C2045",
+      "0x494C2045",
+      "494C2045h"
+     ],
+     "normalize": "lower",
+     "explain": "`45 20 4c 49` מהסוף להתחלה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו המעריך האמיתי?",
+     "answer": 19,
+     "tol": 0,
+     "explain": "$146-127$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו הערך העשרוני של ה-Float?",
+     "answer": 836100.3125,
+     "tol": 0.001,
+     "explain": "$2^{19}$ כפול $1.f$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 10,
+   "question": "הניחו שלמערכת יש Data Cache בגודל 512 בתים, עם בלוקים בגודל 16 בתים. חשבו באיזה Block ב-Cache יהיו הנתונים מסעיף א':\n- כאשר ה-Cache מסוג Four Ways Set Associative\n- כאשר ה-Cache מסוג Direct Mapped\nהניחו שבהתחלה כל הבלוקים ב-Cache פנויים.",
+   "solution": "32 בלוקים, היסט 4 ביט. מספר הבלוק בזיכרון: `4da4` הוא בבלוק `4DAh` = 1242, ו-`4e50` בבלוק `4E5h` = 1253.\n```\nmapping               4da4              4e50\n4-way (8 sets)        set 2, block 8    set 5, block 20\ndirect (32 blocks)    block 26          block 5\n```\n- 4-way: $1242 \\bmod 8=2$, הבלוק הפנוי הראשון בסט הוא $2\\cdot 4=8$; $1253 \\bmod 8=5$, ולכן $5\\cdot 4=20$.\n- Direct: $1242 \\bmod 32=26$, $1253 \\bmod 32=5$.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "32 בלוקים, 8 סטים, היסט 4 ביט",
+     "points": 2
+    },
+    {
+     "text": "4-way: בלוקים 8 ו-20",
+     "points": 4
+    },
+    {
+     "text": "Direct: בלוקים 26 ו-5",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לענות את מספר הסט כשנשאל מספר הבלוק."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "4-way: מה מספר הסט של `4da4`?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "$1242 \\bmod 8$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "4-way: באיזה בלוק יהיה `4e50`?",
+     "answer": 20,
+     "tol": 0,
+     "explain": "$5\\cdot 4$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "Direct: באיזה בלוק יהיה `4da4`?",
+     "answer": 26,
+     "tol": 0,
+     "explain": "$1242 \\bmod 32$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 20,
+   "question": "הניחו שיש לשדר את הקוד הבינארי של ה-Word מכתובת `4da4`.\n- כתבו את סדרת הסיביות (Code Word) לשידור בקוד Hamming.\n- כתבו את סדרת הסיביות שיש לשלוח בתקשורת RS232 עם פרמטרי התקשורת: Parity זוגי, 2 סיביות Stop, 8 סיביות Data.\n- כתבו את סדרת הסיביות שיש לשלוח ב-USB. הערה: המצב ההתחלתי של המוצא הוא '1'.",
+   "solution": "הנתון `2000h`: רק `D13` שווה 1.\n**Hamming:** 16 סיביות נתונים ו-5 סיביות Parity זוגי, `D0` במקום 3. `D13` נמצא במקום 19 = 16+2+1, ולכן `P1`, `P2`, `P16` שווים 1. המילה כתובה ממקום 1:\n```\nposition: 1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21\nbit:      1  1  0  0  0  0  0  0  0  0  0  0  0  0  0  1  0  0  1  0  0\n```\n**RS232:** קודם הבית הנמוך `00h`, בכל בית ה-LSB ראשון:\n```\n       start  data      parity  stop\n00h:   0      00000000  0       11\n20h:   0      00000100  1       11\n```\n**USB** (NRZI ממצב 1, אין שישה '1' רצופים ולכן אין stuffing):\n```\ndata: 0000 0000 0000 0100\nNRZI: 0101 0101 0101 0010\n```",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "Hamming: מיקום הנתון וה-Parity",
+     "points": 8
+    },
+    {
+     "text": "שתי מסגרות RS232",
+     "points": 6
+    },
+    {
+     "text": "NRZI של 16 סיביות",
+     "points": 6
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשלוח את הבית הגבוה או את ה-MSB ראשון.",
+    "ב-NRZI להפוך על 1 במקום על 0."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "באיזה מקום במילת ה-Hamming נמצא `D13`?",
+     "answer": 19,
+     "tol": 0,
+     "explain": "המקומות 1, 2, 4, 8, 16 תפוסים על ידי Parity."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את 8 סיביות ה-Data של הבית `20h` בסדר השידור.",
+     "accept": [
+      "00000100"
+     ],
+     "normalize": "lower",
+     "explain": "`00100000` מה-LSB."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהי סיבית ה-Parity (זוגי) של הבית `20h`?",
+     "answer": 1,
+     "tol": 0,
+     "explain": "יש ספרה 1 אחת."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את 8 המצבים הראשונים של קו ה-USB.",
+     "accept": [
+      "01010101"
+     ],
+     "normalize": "lower",
+     "explain": "כל 0 הופך את הקו, ממצב 1."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג",
+   "contextId": "c1"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "logic_circuits",
+   "points": 15,
+   "question": "בעזרת רכיבי MUX, NOT ו-Full Adder 1 bit בנו את המעגל **הפשוט ביותר** המבצע את הפעולות הבאות:\n```\nOutput       Micro operation\nY = A - 1    Decrement A\nY = A + 1    Increment A\nY = A + B    Add\nY = A - B    Subtract\nY = A        Transfer\nY = 0        Reset\nY = A        Transfer\nY = A        Transfer\n```\n- כניסות: A, B (4 סיביות: B3...B0, A3...A0)\n- אותות בקרה: S2, S1, S0\n- התוצאה: Y (4 סיביות: Y3...Y0)\nרמז: עבור כל סיבית יש צורך ב-Full Adder 1 bit ו-MUX יחיד עם 8 כניסות. הערה: יש 3 מצבים עם תוצאה זהה (Y = A).",
+   "solution": "הנחה: `S2 S1 S0` הוא מספר השורה בטבלה (000 עד 111).\nלכל סיבית: כניסה אחת של ה-FA היא תמיד `Ai`, והשנייה `Mi` נבחרת ב-MUX. ה-carry הראשון הוא `C0 = S0`.\n```\nS2S1S0  MUX input  C0  result\n000     I0 = 1     0   A + 1111 = A - 1\n001     I1 = 0     1   A + 1\n010     I2 = Bi    0   A + B\n011     I3 = ~Bi   1   A + ~B + 1 = A - B\n100     I4 = 0     0   A\n101     I5 = ~Ai   1   A + ~A + 1 = 0\n110     I6 = 0     0   A\n111     I7 = 1     1   A + 1111 + 1 = A\n```\nשלב אחד (חוזרים עליו 4 פעמים):\n```\n  1  --> I0 |\n  0  --> I1 |\n  Bi --> I2 | MUX 8:1 --> Mi --> | Full  | --> Yi\n ~Bi --> I3 | (S2 S1 S0)   Ai --> | Adder |\n  0  --> I4 |               Ci --> |       | --> C(i+1)\n ~Ai --> I5 |\n  0  --> I6 |\n  1  --> I7 |\n```\nה-`C(i+1)` של כל שלב נכנס כ-`Ci` לשלב הבא. נדרשים 4 FA, 4 MUX ו-8 שערי NOT, ללא לוגיקה נוספת ל-`C0`.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "FA לכל סיבית ושרשור ה-carry",
+     "points": 4
+    },
+    {
+     "text": "כניסות ה-MUX לחיבור, חיסור, הגדלה והקטנה",
+     "points": 6
+    },
+    {
+     "text": "איפוס בעזרת `~A` ו-carry",
+     "points": 3
+    },
+    {
+     "text": "בחירת `C0`",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח `C0 = 1` בחיסור (משלים ל-2).",
+    "לחפש דרך לאפס את הכניסה `A`: מספיק לחבר לה את המשלים שלה ועוד 1."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה מזינים ל-MUX ול-`C0` כדי לבצע `A - 1`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "1 בכל הסיביות ו-`C0 = 0`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "0 בכל הסיביות ו-`C0 = 1`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`~Bi` ו-`C0 = 1`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`1111` הוא $-1$ במשלים ל-2."
+    },
+    {
+     "type": "choice",
+     "prompt": "איך מקבלים `Y = 0` כאשר `A` מחובר תמיד ל-FA?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`Mi = ~Ai` ו-`C0 = 1`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`Mi = ~Ai` ו-`C0 = 0`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`Mi = Ai` ו-`C0 = 0`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`A + ~A + 1` נותן 0."
+    },
+    {
+     "type": "text",
+     "prompt": "איזה אות בקרה אפשר לחבר ישירות ל-`C0` עם הבחירות שבפתרון?",
+     "accept": [
+      "S0"
+     ],
+     "normalize": "lower",
+     "explain": "עמודת `C0` שווה לביט `S0`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה Full Adders נדרשים?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "אחד לכל סיבית."
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 3,
+   "kind": "code",
+   "topic": "basic_prog",
+   "points": 15,
+   "question": "עבור המחשב הבסיסי **HARDWIRED** יש לכתוב תוכנית אסמבלי לביצוע ההפרש בין 2 מספרים מסוג Signed Integer (בגודל 16 סיביות כל אחד) הנמצאים בזיכרון בכתובות לבחירתכם. הסבר את התכנית.",
+   "solution": "נבחר: `A` בכתובת `200`, `B` בכתובת `201`, והתוצאה $D=A-B$ בכתובת `202`. אין פקודת חיסור, ולכן מחברים את המשלים ל-2 של `B`.\n```asm\n      ORG 100\n      LDA 201      / 100  2201  AC = B\n      CMA          / 101  7200  one's complement\n      INC          / 102  7020  AC = -B\n      ADD 200      / 103  1200  AC = A - B\n      STA 202      / 104  3202  D = AC\n      HLT          / 105  7001\n```\nהתוצאה נכונה כל עוד ההפרש נכנס בתחום $-32768$ עד $32767$ (אחרת יש Overflow).",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "בחירת כתובות וטעינת `B`",
+     "points": 3
+    },
+    {
+     "text": "משלים ל-2: `CMA` ו-`INC`",
+     "points": 6
+    },
+    {
+     "text": "`ADD`, `STA`, `HLT`",
+     "points": 4
+    },
+    {
+     "text": "הסבר",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח `INC` אחרי `CMA`.",
+    "לטעון את `A` ולהפוך אותו, ולקבל $B-A$."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איך מחשבים $A-B$ בלי פקודת חיסור?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "מוסיפים ל-`A` את המשלים ל-2 של `B`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "מוסיפים ל-`A` את המשלים ל-1 של `B`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "משתמשים ב-`AND` עם המשלים של `B`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "$-B=\\bar{B}+1$."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את התוכנית.",
+     "lines": [
+      "LDA 201",
+      "CMA",
+      "INC\nADD 200",
+      "STA 202",
+      "HLT"
+     ],
+     "explain": "טוענים את `B`, הופכים את הביטים, מוסיפים 1 ואת `A`, ושומרים. `INC` ו-`ADD` הם בלוק אחד, כי הסדר ביניהם לא משנה את התוצאה.",
+     "code": true
+    },
+    {
+     "type": "numeric",
+     "prompt": "אם `A = 5` ו-`B = 9`, מהי התוצאה (עשרוני, עם סימן)?",
+     "answer": -4,
+     "tol": 0,
+     "explain": "$5-9$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "io_interrupts",
+   "points": 10,
+   "question": "הניחו שבזמן ביצוע של התכנית המעבד מקבל פסיקה. הסבר איך המעבד מטפל בבקשה לפסיקה.",
+   "solution": "במחשב הבסיסי:\n- ההוראה הנוכחית מסתיימת. אם `IEN = 1` ואחד הדגלים `FGI` או `FGO` דולק, נדלק הדגל `R`.\n- במחזור הפסיקה: `M[0] <- PC`, `PC <- 1`, `IEN <- 0`, `R <- 0`.\n- בכתובת 1 נמצאת `BUN` לשגרת הטיפול.\n- השגרה שומרת את `AC` ו-`E`, בודקת איזה התקן ביקש (`SKI`, `SKO`), מטפלת, משחזרת, מפעילה `ION` וחוזרת עם `BUN 0 I`.\nהתוכנית ממשיכה מהמקום שבו הופסקה.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "בדיקה בסוף ההוראה לפי `IEN` והדגלים",
+     "points": 3
+    },
+    {
+     "text": "מחזור הפסיקה: שמירה ב-`M[0]` וקפיצה ל-1",
+     "points": 4
+    },
+    {
+     "text": "שגרת הטיפול והחזרה",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לומר שהמחשב הבסיסי שומר את כתובת החזרה במחסנית.",
+    "לשכוח לשמור את `AC` ו-`E`."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "היכן נשמרת כתובת החזרה במחשב הבסיסי?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "בכתובת 0 בזיכרון"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "במחסנית"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "באוגר `AC`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`M[0] <- PC`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "לאיזו כתובת קופץ המעבד במחזור הפסיקה?",
+     "answer": 1,
+     "tol": 0,
+     "explain": "`PC <- 1`."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את שלבי הטיפול.",
+     "lines": [
+      "סיום ההוראה הנוכחית וזיהוי הבקשה",
+      "`M[0] <- PC`, `PC <- 1` וחסימת פסיקות",
+      "ביצוע שגרת הטיפול",
+      "`ION` וחזרה עם `BUN 0 I`"
+     ],
+     "explain": "זה סדר מחזור הפסיקה."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "parallel",
+   "points": 10,
+   "question": "הניחו ש-75% מהתוכנית ניתן לבצע במקביל. חשבו את מספר המעבדים הנדרשים כדי שזמן ביצוע התוכנית יהיה:\n- חצי מזמן העבודה עם מעבד יחיד\n- רבע מזמן העבודה עם מעבד יחיד\nהסבירו את התוצאות לפי החוק של Amdahl.",
+   "solution": "$$S(N)=\\frac{1}{0.25+0.75/N}$$\n- חצי הזמן: $0.25+0.75/N=0.5$, ולכן $N=3$.\n- רבע הזמן: $0.25+0.75/N=0.25$, ולכן $N=\\infty$ - לא ניתן להשגה.\nהחלק הסדרתי (25%) מגביל את ההאצה ל-$S<4$.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "נוסחת Amdahl",
+     "points": 3
+    },
+    {
+     "text": "$N=3$",
+     "points": 4
+    },
+    {
+     "text": "רבע הזמן לא אפשרי, עם הסבר",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להציב 0.75 כחלק הסדרתי."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה מעבדים נדרשים לחצי הזמן?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "$0.75/N=0.25$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהי ההאצה המקסימלית (הגבול כשמספר המעבדים שואף לאינסוף)?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "$1/0.25$."
+    },
+    {
+     "type": "choice",
+     "prompt": "האם אפשר להגיע לרבע הזמן?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לא, עם מספר סופי של מעבדים"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כן, עם 4 מעבדים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כן, עם 12 מעבדים"
+      }
+     ],
+     "correctId": "a",
+     "explain": "25% מהזמן נשארים תמיד."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "pipeline",
+   "points": 10,
+   "question": "הניחו שהמעבד מבצע תוכנית הכוללת 20 הוראות לא תלויות אחת בשנייה.\n- חשבו האם בעזרת Instruction Pipeline עם 5 שלבים (כאשר מדובר ב-pipeline מסוג \"Perfect Balanced\") ניתן לבצע את התוכנית ברבע מזמן העבודה של מעבד בלי Pipeline.\n- הסבירו האם יש הבדל בחישוב עבור pipeline מסוג \"Perfect Balanced\" לעומת \"Not Balanced\".",
+   "solution": "נסמן ב-$x$ זמן הוראה בלי pipeline. בלי pipeline: $20x$, ורבע ממנו $5x$.\n**Perfect Balanced:** כל שלב $x/5$, מספר מחזורי השלב $5+19=24$, ולכן $T=4.8x<5x$: **כן, אפשר**.\n**Not Balanced:** מחזור השעון נקבע לפי השלב האיטי ביותר $t_{max}>x/5$, ו-$T=24\\cdot t_{max}$. אפשר להגיע לרבע הזמן רק אם $t_{max}\\le 5x/24\\approx 0.208x$.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זמן היעד $5x$",
+     "points": 2
+    },
+    {
+     "text": "$T=4.8x$ ומסקנה",
+     "points": 5
+    },
+    {
+     "text": "Not Balanced: לפי השלב האיטי",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח את מילוי ה-pipeline ולחשב $20x/5$."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורי שלב נדרשים?",
+     "answer": 24,
+     "tol": 0,
+     "explain": "$5+19$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "זמן ה-pipeline המאוזן הוא כמה כפול `x`?",
+     "answer": 4.8,
+     "tol": 0.001,
+     "explain": "$24/5$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה קובע את מחזור השעון ב-pipeline לא מאוזן?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "השלב האיטי ביותר"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "ממוצע זמני השלבים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "השלב המהיר ביותר"
+      }
+     ],
+     "correctId": "a",
+     "explain": "כל השלבים מתקדמים יחד."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "examCode": "20B-A",
+ "checkedBy": "tools/verify/20B-A/refute.py",
+ "items": {
+  "1א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "initial": "disagree",
+   "first_divergence": "official-error claim withdrawn: the 0x100 address step is printed in the question form; official restored with a note",
+   "fixed": true,
+   "steps_fixed": []
+  },
+  "1ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree"
+   ]
+  },
+  "2ג": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree"
+   ]
+  },
+  "3א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "3ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  }
+ }
+}

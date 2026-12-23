@@ -1,0 +1,1014 @@
+{
+ "examCode": "24A-A",
+ "examLabel": "2024 סמסטר א' מועד א'",
+ "year": 2024,
+ "examDate": "19.03.2024",
+ "sourceFile": "24A-A exam",
+ "solutionFile": "24A-A exam",
+ "contexts": {
+  "mips": {
+   "kind": "text",
+   "title": "שאלה 4: תוכנית MIPS",
+   "text": "במחשב MIPS נתון קטע תוכנית המאפשרת עדכון האלמנטים של וקטור `vec` (נתונים מסוג SIGNED INTEGER, 32 סיביות).\n```\n.data\n    val1: .word 8\n    ....\n    vec:  .space 32\n.text\n_start:\nla   $t1, vec               #(1)\nlw   $t4, val1              #(2)\nLoop1: lw   $t0, ($t1)      #(3)\n       srav $t0, $t0, $t4   #(4)\n       sw   $t0, ($t1)      #(5)\n       addi $t1, $t1, 4     #(6)\n       addi $t4, $t4, -1    #(7)\n       bne  $t4, $zero, Loop1 #(8)\n_done\n```\nנניח שהווקטור נמצא בזיכרון מכתובת `25802580H`. נתון תוכן הזיכרון:\n```\nAddress(hex) | 25802580 | 25802581 | 25802582 | 25802583 | ....\nData(hex)    |       80 |       81 |       82 |       83 | ....\n```"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "part": "א",
+   "kind": "algorithm",
+   "topic": "serial_comm",
+   "points": 8,
+   "question": "הסבר האם / איך מבצעים בקרת תקינות התקשורת בתקשורת טורית מסוג: SPI, USB, I²C, RS232.",
+   "solution": "- **RS232:** סיבית זוגיות (parity) וסיבית עצירה (stop) שנבדקת בצד המקלט.\n- **USB:** קוד CRC בחבילה, ואישור (handshake: ACK).\n- **I²C:** סיבית אישור ACK אחרי כל בית.\n- **SPI:** אין מנגנון בקרת תקינות בפרוטוקול.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "RS232: זוגיות וסיבית עצירה",
+     "points": 2
+    },
+    {
+     "text": "USB: CRC ו-ACK",
+     "points": 2
+    },
+    {
+     "text": "I²C: ACK",
+     "points": 2
+    },
+    {
+     "text": "SPI: אין בקרה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לייחס CRC גם ל-RS232 או ל-I²C. במסגרת הבסיסית שלהם אין CRC.",
+    "לשכוח ש-SPI לא מגדיר אף בדיקה."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "באיזו תקשורת אין בפרוטוקול מנגנון לבדיקת תקינות?",
+     "explain": "ב-SPI אין לא זוגיות, לא CRC ולא ACK.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "SPI"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "USB"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "I²C"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "RS232"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "איך USB בודק תקינות של חבילת נתונים?",
+     "explain": "חבילת DATA נושאת CRC16 והמקלט עונה בחבילת handshake.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "CRC בחבילה ואישור ACK"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "סיבית זוגיות לכל בית"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "סיבית עצירה אחרי כל בית"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "מה מאשר ב-I²C שבית התקבל?",
+     "explain": "אחרי 8 סיביות המקלט מושך את הקו ל-0 (ACK).",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "סיבית ACK שהמקלט שולח אחרי הבית"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "סיבית parity שהשולח מוסיף"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "קוד CRC בסוף ההודעה"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 1,
+   "part": "ב",
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 12,
+   "question": "הנח שיש לשדר את הנתון x, כאשר x=2024 (decimal), נתון בן 16 סיביות (2 בתים).\n**בתקשורת USB:**\n- כתבו את סדרת הסיביות שה-HOST שולח (DATA בלבד) בפורמט NRZI.\n- כתבו את ה-PID של כל אחד מה-PACKETS ב-TRANSACTION עבור שידור הנתון.\n**בתקשורת I²C:**\n- כתבו את רצף הסיביות בקו SDATA כאשר ה-MASTER שולח את הנתון x לאוגר `00000010` של ה-SLAVE הנמצא בכתובת 124 (decimal).\n- הסבירו האם יש שינוי במקרה שהכתובת היא 421 (decimal).",
+   "solution": "הפתרון הרשמי עם תיקון: בפתרון הרשמי נכתב $2024=7EB_{16}$, אבל $2024=7E8_{16}$ (ו-`7EB` הוא 2027). הסיביות חושבו מחדש לפי `07E8`.\n$x=2024=07E8_{16}$ = `0000 0111 1110 1000`.\n**USB:** שולחים קודם את הבית הנמוך `E8` ואז את `07`, כל בית מה-LSB ל-MSB:\n```\nE8 : 00010111\n07 : 11100000\nrow     : 0001011111100000\nstuffed : 00010111111000000   (0 after six 1s)\nNRZI    : (sync level 1) 01001111111010101\n```\n**PID של החבילות:** token packet: `OUT`; data packet: `DATA0`; handshake packet: `ACK` (או `NACK`).\n**I²C** (MSB ראשון, כתובת 7 סיביות $124=1111100_2$, ואחריה סיבית W שהיא 0):\n```\nS 11111000 A 00000010 A 00000111 A 11101000 A P\n```\n**כתובת 421:** זו כתובת בת 10 סיביות ($421=0110100101_2$), ולכן שולחים את הכתובת בשני בתים: `11110`, שתי הסיביות העליונות וסיבית W, ואז 8 הסיביות התחתונות:\n```\nS 11110010 A 10100101 A 00000010 A 00000111 A 11101000 A P\n```",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "המרה נכונה של x ל-16 סיביות",
+     "points": 2
+    },
+    {
+     "text": "USB: LSB ראשון, סיבית מוכנסת ו-NRZI",
+     "points": 4
+    },
+    {
+     "text": "PID של שלוש החבילות",
+     "points": 2
+    },
+    {
+     "text": "רצף I²C עם ACK אחרי כל בית",
+     "points": 3
+    },
+    {
+     "text": "כתובת 10 סיביות בשני בתים",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשלוח ב-USB את ה-MSB ראשון. ב-USB זה LSB ראשון וב-I²C זה MSB ראשון.",
+    "לשכוח להוסיף 0 אחרי שש אחדות רצופות לפני קידוד ה-NRZI.",
+    "ב-NRZI של USB: 0 הופך את הקו, 1 משאיר אותו."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "כתבו את 2024 בהקסה, ב-4 ספרות.",
+     "accept": [
+      "07E8",
+      "7E8",
+      "0x07E8",
+      "0x7E8"
+     ],
+     "normalize": "lower",
+     "explain": "$2024=7\\cdot256+14\\cdot16+8$."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את 17 סיביות ה-DATA אחרי bit stuffing (לפני NRZI), בלי רווחים.",
+     "accept": [
+      "00010111111000000"
+     ],
+     "normalize": "lower",
+     "explain": "`E8` ואז `07`, LSB ראשון, ו-0 נוסף אחרי שש אחדות."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את רצף ה-NRZI של הסיביות האלה, ברמה התחלתית 1, בלי רווחים.",
+     "accept": [
+      "01001111111010101"
+     ],
+     "normalize": "lower",
+     "explain": "0 הופך את הרמה ו-1 משאיר אותה."
+    },
+    {
+     "type": "text",
+     "prompt": "מהו הבית הראשון (8 סיביות) שה-MASTER שולח ב-I²C לכתובת 124?",
+     "accept": [
+      "11111000"
+     ],
+     "normalize": "lower",
+     "explain": "7 סיביות כתובת `1111100` ואחריהן W=0."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה משתנה כשכתובת ה-SLAVE היא 421?",
+     "explain": "421 לא נכנס ב-7 סיביות ולכן זו כתובת בת 10 סיביות.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "הכתובת נשלחת בשני בתים, והראשון מתחיל ב-11110"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "הכתובת נשלחת בבית אחד ובלי סיבית W"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "הנתון נשלח LSB ראשון"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 2,
+   "part": "א",
+   "kind": "code",
+   "topic": "basic_prog",
+   "points": 10,
+   "question": "עבור **המחשב הבסיסי HARDWIRED**: כתבו תוכנית המחשבת את הערך המוחלט של ההפרש בין שני נתונים מהזיכרון וכותבת את התוצאה בזיכרון (כל הכתובות לבחירתכם). התוכנית יכולה לקבל פסיקות, אבל לא בזמן כתיבה לזיכרון.",
+   "solution": "הנתונים בכתובות `300` ו-`400`, התוצאה ב-`500`. מחשבים $M[300]-M[400]$ במשלים ל-2, ואם התוצאה שלילית הופכים את הסימן. סביב הכתיבה חוסמים פסיקות.\n```\n      ION            / enable interrupts\n      LDA 400\n      CMA\n      INC            / AC = -M[400]\n      ADD 300        / AC = M[300] - M[400]\n      SNA            / negative: skip the jump\n      BUN WR\n      CMA\n      INC            / negate\nWR,   IOF            / no interrupts while writing\n      STA 500\n      ION\n```\nהערה: מניחים שההפרש נכנס בטווח של 16 סיביות (אין גלישה).",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חישוב ההפרש בעזרת CMA, INC, ADD",
+     "points": 4
+    },
+    {
+     "text": "טיפול נכון בהפרש שלילי (SNA)",
+     "points": 3
+    },
+    {
+     "text": "כתיבה עם IOF לפניה ו-ION אחריה",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להשתמש ב-SNA כאילו הוא קופץ כשהמספר שלילי. הוא רק מדלג על ההוראה הבאה.",
+    "להשאיר פסיקות פתוחות בזמן ה-STA."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה מכיל AC אחרי `LDA 400`, `CMA`, `INC`, `ADD 300`?",
+     "explain": "CMA ו-INC הופכים את M[400] לנגדי שלו.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "M[300]-M[400]"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "M[400]-M[300]"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "M[300]+M[400]"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "מה עושה `SNA` כאשר AC שלילי?",
+     "explain": "SNA היא הוראת דילוג ולא הוראת קפיצה.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "מדלגת על ההוראה `BUN WR` ולכן מגיעים להפיכת הסימן"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "קופצת ישירות ל-`WR`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "מאפסת את AC"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "findbug",
+     "code": true,
+     "prompt": "איזו שורה שגויה?",
+     "lines": [
+      "LDA 400",
+      "CMA",
+      "INC",
+      "ADD 300",
+      "SPA",
+      "BUN WR",
+      "CMA",
+      "INC",
+      "WR, IOF",
+      "STA 500",
+      "ION"
+     ],
+     "bugIndex": 4,
+     "explain": "SPA מדלגת כשהתוצאה חיובית, ואז דווקא תוצאה חיובית הייתה מתהפכת. צריך `SNA`."
+    },
+    {
+     "type": "fillblank",
+     "code": true,
+     "prompt": "מה חסר לפני הכתיבה?",
+     "lines": [
+      "WR, ___",
+      "    STA 500",
+      "    ION"
+     ],
+     "blankIndex": 0,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "IOF"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "CLE"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "HLT"
+      }
+     ],
+     "correctId": "a",
+     "explain": "IOF מכבה את IEN ולכן לא תתקבל פסיקה בזמן הכתיבה."
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 2,
+   "part": "ב",
+   "kind": "algorithm",
+   "topic": "io_interrupts",
+   "points": 7,
+   "question": "התייחסו לתהליך קבלה וטיפול בפסיקות במחשב זה: יש לציין אילו פעולות מבוצעות **בחומרה** ואילו פעולות יש לבצע **בתוכנה**.",
+   "solution": "**בחומרה:** זיהוי הפסיקה בעזרת הדגלגל R, שמירת ה-PC בכתובת 0 בזיכרון, ביטול קבלת פסיקות (IOF, כלומר IEN=0), ופנייה לשגרה לטיפול בפסיקה (PC=1).\n**בתוכנה:** זיהוי מי ביקש את הפסיקה וטיפול בהתאם, הפעלת הפסיקות מחדש (`ION`), וחזרה ל-PC השמור (`BUN 0 I`).",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חומרה: זיהוי ושמירת PC בכתובת 0",
+     "points": 3
+    },
+    {
+     "text": "חומרה: ביטול פסיקות וקפיצה לשגרה",
+     "points": 1
+    },
+    {
+     "text": "תוכנה: זיהוי המקור וטיפול",
+     "points": 2
+    },
+    {
+     "text": "תוכנה: ION וחזרה",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחשוב שהחומרה שומרת גם את AC ו-E. את זה עושה התוכנה אם צריך.",
+    "לשכוח שהחזרה היא קפיצה עקיפה דרך כתובת 0."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "באיזו כתובת זיכרון שומרת החומרה את ה-PC בזמן פסיקה?",
+     "answer": 0,
+     "tol": 0,
+     "explain": "M[0] ← PC."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו פעולה מתבצעת בתוכנה?",
+     "explain": "החומרה לא יודעת מי ביקש, השגרה בודקת את הדגלים (SKI, SKO).",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "זיהוי ההתקן שביקש את הפסיקה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "שמירת ה-PC בכתובת 0"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "איפוס IEN עם קבלת הפסיקה"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "איך חוזרים בסוף שגרת הפסיקה לתוכנית?",
+     "explain": "קפיצה עקיפה דרך כתובת 0, שבה שמור ה-PC.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`ION` ואז `BUN 0 I`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`BSA 0`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`HLT`"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 2,
+   "part": "ג",
+   "kind": "algorithm",
+   "topic": "basic_control",
+   "points": 3,
+   "question": "הסבירו האם במקום כתיבת התוכנית היה אפשר להגדיר הוראה `ABS` במקום הוראה קיימת. במקרה שכן, יש לציין:\n- איזה סוג של הוראה ניתן להחליף.\n- יתרונות וחסרונות.",
+   "solution": "כן. אפשר להחליף הוראה מסוג **memory reference** בהוראה חדשה.\n**יתרון:** זמן ביצוע קצר יותר, כי לא צריך fetch ו-decode לכל אחת מהוראות התוכנית.\n**חסרון:** צריך לשנות את החומרה (ומוותרים על ההוראה שהוחלפה).\nהערה: ההנחה היא שההוראה כוללת גם גישה לאופרנד בזיכרון. הוראה שפועלת רק על AC הייתה אוגרית (register reference), וגם אז היה צריך לוותר על הוראה קיימת.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "תשובה: כן, על חשבון הוראה קיימת מסוג memory reference",
+     "points": 1
+    },
+    {
+     "text": "יתרון: ביצוע מהיר יותר",
+     "points": 1
+    },
+    {
+     "text": "חסרון: שינוי חומרה",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחשוב שיש קוד פעולה פנוי. כל קודי הפעולה בשימוש."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "למה הוראת ABS אחת מהירה מתוכנית שעושה את אותו הדבר?",
+     "explain": "כל הוראה בתוכנית משלמת fetch ו-decode.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "נחסכים מחזורי fetch ו-decode של הוראות רבות"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "השעון של המחשב מתקצר"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "לא צריך יותר זיכרון נתונים"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "מהו החסרון של הוספת ההוראה?",
+     "explain": "במחשב hardwired הבקרה ממומשת במעגלים.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "צריך לשנות את חומרת הבקרה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "התוכנית נעשית ארוכה יותר"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "אי אפשר לקבל פסיקות"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 3,
+   "part": "א",
+   "kind": "computation",
+   "topic": "parallel",
+   "points": 6,
+   "question": "נתון שמחשב עם ארבעה מעבדים שעובדים במקביל (בחלק מהזמן) מבצע תוכנית מסוימת ב-50% מהזמן הנדרש לביצוע בעזרת מעבד יחיד. חשבו כמה מעבדים יש להוסיף כדי להוריד את זמן הביצוע ל-45% מזמן הביצוע עם מעבד יחיד (Amdahl).",
+   "solution": "נסמן ב-a את החלק הטורי, ו-$1-a$ החלק המקבילי.\n$$a+\\frac{1-a}{4}=0.5 \\Rightarrow 3a=1 \\Rightarrow a=\\frac13$$\nעם $4+x$ מעבדים: $$\\frac13+\\frac{2/3}{4+x}\\le 0.45 \\Rightarrow 4+x\\ge 5.71$$\nצריך 6 מעבדים, כלומר **להוסיף 2** (עם 6 מעבדים הזמן הוא כ-44.4%).",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "משוואת Amdahl עם 4 מעבדים",
+     "points": 2
+    },
+    {
+     "text": "חישוב החלק הטורי 1/3",
+     "points": 2
+    },
+    {
+     "text": "מציאת מספר המעבדים והוספה של 2",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לענות 6 כשנשאלים כמה להוסיף.",
+    "לעגל את מספר המעבדים כלפי מטה."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מהו החלק הטורי a? (עשרוני)",
+     "answer": 0.333,
+     "tol": 0.005,
+     "explain": "$a+(1-a)/4=0.5$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה מספר המעבדים הכולל המינימלי לזמן של 45% לכל היותר?",
+     "answer": 6,
+     "tol": 0,
+     "explain": "$N\\ge 5.71$ ולכן 6."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מעבדים יש להוסיף?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "6 פחות 4."
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 3,
+   "part": "ב",
+   "kind": "algorithm",
+   "topic": "parallel",
+   "points": 4,
+   "question": "ציינו באיזה סוג של מחשבים (בהתאם ל-FLYNN TAXONOMY) ניתן לבצע FUNCTIONAL DECOMPOSITION ו/או DOMAIN DECOMPOSITION.",
+   "solution": "- **Domain decomposition** (אותה פעולה על חלקים שונים של הנתונים): SIMD, MIMD.\n- **Functional decomposition** (פעולות שונות במקביל): MISD, MIMD.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "Domain: SIMD ו-MIMD",
+     "points": 2
+    },
+    {
+     "text": "Functional: MISD ו-MIMD",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשייך functional decomposition ל-SIMD. ב-SIMD יש זרם הוראות אחד."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזה סוג מחשב מתאים לשתי שיטות הפירוק?",
+     "explain": "ב-MIMD לכל מעבד הוראות ונתונים משלו.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "MIMD"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "SIMD"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "MISD"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "SISD"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "למה SIMD מתאים ל-domain decomposition?",
+     "explain": "Single Instruction, Multiple Data.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "אותה הוראה רצה במקביל על נתונים שונים"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "הוראות שונות רצות על אותו נתון"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "יש לו מעבד יחיד"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 4,
+   "part": "א",
+   "kind": "computation",
+   "topic": "mips_prog",
+   "points": 6,
+   "question": "כתבו את תוכן הזיכרון בכתובות `25802580` עד `25802583` בלבד בסוף ביצוע התוכנית, וחשבו את הערך הדצימלי של ה-INTEGER מכתובת `25802580`.",
+   "solution": "הפתרון הרשמי עם תיקון: בפירוט ההמרה הרשמי הספרה של $16^2$ נכתבה 14 (E), אך בערך `7C7D7F` היא D=13. הערך ההקסדצימלי הרשמי נכון.\nהנתון המקורי (little endian): `83828180H`. רק האיטרציה הראשונה פועלת על האיבר הזה, והיא מזיזה אריתמטית ימינה ב-8 סיביות (ערכו של t4): `FF838281H`.\n```\nAddress(hex) | 25802580 | 25802581 | 25802582 | 25802583\nData(hex)    |       81 |       82 |       83 |       FF\n```\nהערך שלילי. המשלים ל-2 של `FF838281` הוא `007C7D7F`:\n$$-(7\\cdot16^5+12\\cdot16^4+7\\cdot16^3+13\\cdot16^2+7\\cdot16+15)=-8158591$$",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי המילה 83828180 (little endian)",
+     "points": 1
+    },
+    {
+     "text": "הזזה אריתמטית ב-8 סיביות",
+     "points": 2
+    },
+    {
+     "text": "כתיבת 4 הבתים",
+     "points": 1
+    },
+    {
+     "text": "ערך עשרוני שלילי",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להזיז לוגית ולקבל `00838281`. `srav` שומרת את סיבית הסימן.",
+    "לקרוא את הבתים בסדר big endian."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "מהי המילה (hex) בכתובת `25802580` לפני ביצוע התוכנית?",
+     "accept": [
+      "83828180",
+      "0x83828180",
+      "83828180H"
+     ],
+     "normalize": "lower",
+     "explain": "little endian: הבית בכתובת הנמוכה הוא ה-LSB."
+    },
+    {
+     "type": "text",
+     "prompt": "מהי המילה (hex) אחרי ההזזה האריתמטית ב-8?",
+     "accept": [
+      "FF838281",
+      "0xFF838281",
+      "FF838281H"
+     ],
+     "normalize": "lower",
+     "explain": "מוזז בית שלם ונכנסות אחדות משמאל."
+    },
+    {
+     "type": "text",
+     "prompt": "איזה בית (hex) נמצא בסוף בכתובת `25802583`?",
+     "accept": [
+      "FF"
+     ],
+     "normalize": "lower",
+     "explain": "זה ה-MSB של המילה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו הערך הדצימלי של ה-INTEGER בסוף?",
+     "answer": -8158591,
+     "tol": 0,
+     "explain": "המשלים ל-2 הוא `007C7D7F`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "mips"
+  },
+  {
+   "num": 4,
+   "part": "ב",
+   "kind": "computation",
+   "topic": "cache",
+   "points": 12,
+   "question": "ההוראה הראשונה (1) של התוכנית נמצאת בכתובת `08080808H`, ולמחשב יש CODE CACHE מסוג 4 ways set associative עם LRU replacement, בגודל 1KB, עם בלוקים בגודל 32 בתים.\nכתבו את תוכן ה-CACHE בסוף ביצוע התוכנית (ציינו לכל BLOCK את המספר הסידורי של ההוראות וגם את ערך מונה ה-LRU) וחשבו את ה-HIT RATE.",
+   "solution": "$1KB/32=32$ בלוקים, $32/4=8$ sets. חלוקת הכתובת: tag 24 סיביות, set 3 סיביות, byte בתוך הבלוק 5 סיביות.\nההוראות 1-6 בכתובות `08080808`-`0808081C` שייכות ל-set 0. ההוראות 7-8 בכתובות `08080820`-`08080824` שייכות ל-set 1.\n```\nset | block | tag (hex) | instructions | LRU\n  0 |     0 |    080808 | 1-6          |   0\n  1 |     4 |    080808 | 7-8          |   0\n```\nמספר ההוראות שמתבצעות: $2+6\\cdot 8=50$. יש 2 החטאות ו-48 פגיעות, ולכן HIT RATE = 96%.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חלוקת הכתובת ל-tag/set/offset",
+     "points": 3
+    },
+    {
+     "text": "מיקום ההוראות בבלוקים ו-LRU",
+     "points": 4
+    },
+    {
+     "text": "ספירת 50 הוראות",
+     "points": 2
+    },
+    {
+     "text": "HIT RATE 96%",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח שהבלוק מתחיל בכפולה של 32, ולכן ההוראה הראשונה לא בתחילתו.",
+    "לספור 8 הוראות במקום את כל 50 הביצועים."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה sets יש ב-cache?",
+     "answer": 8,
+     "tol": 0,
+     "explain": "32 בלוקים חלקי 4."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה הוראות מתבצעות בסך הכל?",
+     "answer": 50,
+     "tol": 0,
+     "explain": "$2+6\\cdot 8$."
+    },
+    {
+     "type": "choice",
+     "prompt": "באילו sets ובלוקים נמצאות ההוראות בסוף?",
+     "explain": "כתובת `08080820` כבר שייכת לבלוק הבא, ולכן ל-set 1.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "1-6 ב-set 0 (block 0), ו-7-8 ב-set 1 (block 4)"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כל 8 ההוראות ב-set 0 (block 0)"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "1-6 ב-set 0 (block 0), ו-7-8 ב-set 0 (block 1)"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה החטאות (miss) יש?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "אחת לכל בלוק בפעם הראשונה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו ה-HIT RATE באחוזים?",
+     "answer": 96,
+     "tol": 0,
+     "explain": "48 מתוך 50."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "mips"
+  },
+  {
+   "num": 4,
+   "part": "ג",
+   "kind": "algorithm",
+   "topic": "cache",
+   "points": 4,
+   "question": "הנח שה-CACHE מלא והמעבד צריך לבצע הוראה מכתובת `0A0A0A0AH`. תארו את תהליך החיפוש והעדכון במקרה של MISS.",
+   "solution": "הפתרון הרשמי עם תיקון: בפתרון הרשמי נכתב שמחליפים את הבלוק עם LRU=7, אך ב-set של 4 ways המונה הוא 0 עד 3, ולכן מחליפים את הבלוק עם LRU=3.\nהכתובת: tag = `0A0A0A`, set = 0, byte = 10. פונים ל-set 0 ובודקים בכל 4 הבלוקים האם ה-tag הוא `0A0A0A`.\nאם אין (MISS), פונים לזיכרון הראשי ומחליפים את הבלוק עם LRU=3 (זה שלא השתמשו בו הכי הרבה זמן) בנתונים מכתובות `0A0A0A00` עד `0A0A0A1F`, ומעדכנים את מוני ה-LRU ב-set (החדש מקבל 0, השאר עולים ב-1).\nאין צורך לעדכן את הזיכרון הראשי לפני ההחלפה, כי זה CODE CACHE (ההוראות לא משתנות).\nהערה: כתובת הוראה ב-MIPS היא כפולה של 4, ו-`0A0A0A0A` איננה כזו. זה לא משנה את ה-set וה-tag.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "פירוק הכתובת ל-tag ו-set 0",
+     "points": 1
+    },
+    {
+     "text": "השוואת ה-tag בכל בלוקי ה-set",
+     "points": 1
+    },
+    {
+     "text": "החלפת הבלוק עם LRU=3 וטעינת 32 בתים",
+     "points": 1
+    },
+    {
+     "text": "עדכון LRU ואין כתיבה חזרה",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחפש את ה-tag בכל ה-cache ולא רק ב-set אחד.",
+    "לחשוב שמונה LRU ב-4 ways מגיע ל-7."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "לאיזה set פונים?",
+     "answer": 0,
+     "tol": 0,
+     "explain": "סיביות 7-5 של `0A` הן `000`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו ערך ה-LRU של הבלוק שמוחלף (set מלא, 4 ways)?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "המונה הוא 0 עד 3, ו-3 הוא הבלוק שלא השתמשו בו הכי הרבה זמן."
+    },
+    {
+     "type": "text",
+     "prompt": "מהי הכתובת הראשונה (hex) של הבלוק שנטען?",
+     "accept": [
+      "0A0A0A00",
+      "0x0A0A0A00",
+      "0A0A0A00H"
+     ],
+     "normalize": "lower",
+     "explain": "מאפסים את 5 הסיביות התחתונות."
+    },
+    {
+     "type": "choice",
+     "prompt": "למה אין צורך לכתוב את הבלוק המוחלף לזיכרון הראשי?",
+     "explain": "בלוק שלא שונה זהה לעותק שבזיכרון.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "זה cache להוראות, והתוכן שלו לא שונה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "ה-LRU שלו הוא הגבוה ביותר"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "ה-tag שלו שונה מהחדש"
+      }
+     ],
+     "correctId": "a"
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "mips"
+  },
+  {
+   "num": 4,
+   "part": "ד",
+   "kind": "algorithm",
+   "topic": "pipeline",
+   "points": 8,
+   "question": "בעזרת התוכנית הנתונה הדגימו את הבעיות בעבודה עם PIPELINE והסבירו את הצורך ב-BRANCH PREDICTION.",
+   "solution": "- **structural / fetch:** בהוראות 1 ו-7 יש החטאה ב-code cache ולכן ה-fetch מתעכב.\n- **data dependency:** הוראות 2, 3, 4: ההוראה 4 צריכה את `$t4` (מהוראה 2) ואת `$t0` (מהוראה 3), והוראה 3 צריכה את `$t1` מהוראה 1. תלויות נוספות: הוראה 5 צריכה את `$t0` מהוראה 4, והוראה 8 צריכה את `$t4` מהוראה 7.\n- **control:** הוראה 8 היא קפיצה, ועד שלא ידועה התוצאה לא ידוע איזו הוראה להביא.\n**Branch prediction:** בחיזוי סטטי מניחים שהקפיצה נלקחת וההוראה הבאה ב-pipeline היא הוראה 3, כך שלא צריך להמתין לתוצאה של הוראה 7 עבור תנאי הקפיצה.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "עיכוב fetch בגלל cache miss",
+     "points": 2
+    },
+    {
+     "text": "תלויות נתונים עם דוגמאות",
+     "points": 3
+    },
+    {
+     "text": "בעיית הקפיצה",
+     "points": 1
+    },
+    {
+     "text": "חיזוי: להביא את הוראה 3",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לבלבל בין תלות נתונים (אוגר שעוד לא נכתב) לבין תלות בקרה (לא ידוע מה להביא)."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזה זוג הוראות יוצר תלות נתונים?",
+     "explain": "הוראה 4 קוראת את `$t0` שהוראה 3 טוענת.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "3 ואז 4, דרך `$t0`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "5 ואז 6, דרך `$t0`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "6 ואז 7, דרך `$t4`"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו בעיה יוצרת הוראה 8?",
+     "explain": "זו תלות בקרה.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לא ידוע איזו הוראה להביא עד שמחושב תנאי הקפיצה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "היא כותבת לזיכרון באותו מחזור של fetch"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "היא דורשת barrel shifter"
+      }
+     ],
+     "correctId": "a"
+    },
+    {
+     "type": "numeric",
+     "prompt": "איזו הוראה (מספר) מביא חיזוי שמניח שהקפיצה נלקחת?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "היעד הוא `Loop1`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "mips"
+  }
+ ]
+}

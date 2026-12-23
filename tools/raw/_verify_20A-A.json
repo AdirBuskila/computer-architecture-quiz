@@ -1,0 +1,123 @@
+{
+ "examCode": "20A-A",
+ "checkedBy": "tools/verify/20A-A/refute.py",
+ "items": {
+  "1א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "1ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "1ג": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "1ד": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "initial": "disagree",
+   "first_divergence": "explanation of the official error corrected: first byte = first line bit taken as level, second byte fits nothing",
+   "fixed": true,
+   "steps_fixed": []
+  },
+  "2": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "initial": "disagree",
+   "first_divergence": "official-error claim withdrawn: Q(j+k) rotates left when Q0 is leftmost; official restored with a note, steps state the numbering",
+   "fixed": true,
+   "steps_fixed": [
+    2,
+    3,
+    4
+   ]
+  },
+  "3א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "3ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree"
+   ]
+  },
+  "3ג": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "initial": "disagree",
+   "first_divergence": "official answer names traits of both RISC and CISC; wording and rubric fixed",
+   "fixed": true,
+   "steps_fixed": []
+  },
+  "4ג": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "5": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  }
+ }
+}

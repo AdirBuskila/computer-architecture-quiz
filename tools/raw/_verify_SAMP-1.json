@@ -1,0 +1,97 @@
+{
+ "examCode": "SAMP-1",
+ "answers": {
+  "1a": {
+   "answer": "25",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "1b": {
+   "answer": "blocks 0 and 12, tag 9C, LRU 0",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "1c": {
+   "answer": "80%",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "2": {
+   "answer": "84838281 = -(1+..)*2^-118 = -3.09e-36",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3a": {
+   "answer": "LDA INC STA HLT",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3b": {
+   "answer": "D6T4-D6T6, drop PC increment",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "4": {
+   "answer": "65-bit P, Md, adder; 5-bit counter; 2-bit compare",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "note rewritten to cite the course slides (x+y+1=65)",
+   "fixed": "note rewritten to cite the course slides (x+y+1=65)"
+  }
+ }
+}

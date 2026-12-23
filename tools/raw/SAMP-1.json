@@ -1,0 +1,538 @@
+{
+ "examCode": "SAMP-1",
+ "examLabel": "בוחן 18.4.2021",
+ "year": 2021,
+ "examDate": "18.4.2021",
+ "sourceFile": "SAMP-1 exam",
+ "solutionFile": "SAMP-1 solution",
+ "contexts": {
+  "c1": {
+   "kind": "text",
+   "title": "שאלה 1: נתונים",
+   "text": "הנח שלמחשב עם מעבד בעל 32 סיביות כתובת וזיכרון BYTE ADDRESSABLE יש DATA CACHE בגודל 512 BYTES הכולל 32 בלוקים. ה-CACHE הוא מסוג FOUR WAYS SET ASSOCIATIVE עם LRU REPLACEMENT.\nבזמן ביצוע התוכנית המעבד צריך לקרוא נתונים (בגודל 16 סיביות כל אחד) מסדרת הכתובות בזיכרון (משמאל לימין):\n```\n4e0C, 4e0A, 4e3C, 4e38, 4e04, 4e02, 4e08, 4e3A, 4e04, 4e00\n```\n(הערה: כל הכתובות 32 סיביות: 00004e0C, ...)\nנתון תוכן הזיכרון:\n```\n4da0  4e 47 0d 0a 00 20 56 61 6c 75 65 20 3d 20 00 20\n4db0  57 72 6f 6e 67 21 21 21 43 68 6f 6f 73 65 20 66\n4dc0  72 6f 6d 20 74 68 65 20 4d 45 4e 55 0d 0a 00 20\n4dd0  47 53 4d 20 4d 4f 44 45 4d 3a 0d 0a 00 20 31 2e\n4de0  20 47 53 4d 20 4d 4f 44 45 4d 20 3a 20 41 44 44\n4df0  20 54 45 4c 45 50 48 4f 4e 45 20 4e 55 4d 42 45\n4e00  52 0d 0a 00 20 32 2e 20 47 53 4d 20 4d 4f 44 45\n4e10  4d 20 3a 20 44 45 4c 45 54 45 20 54 45 4c 45 50\n4e20  48 4f 4e 45 20 4e 55 4d 42 45 52 20 46 52 4f 4d\n4e30  20 4c 49 53 54 0d 0a 00 20 33 2e 20 47 53 4d 20\n4e40  4d 4f 44 45 4d 20 3a 20 47 45 54 20 50 48 4f 4e\n4e50  45 20 4c 49 53 54 0d 0a 00 20 34 2e 20 47 53 4d\n4e60  20 4d 4f 44 45 4d 20 3a 20 44 45 4c 45 54 45 20\n4e70  41 4c 4c 20 4c 49 53 54 0d 0a 00 54 79 70 65 20\n4e80  61 20 74 65 6c 65 70 68 6f 6e 65 20 6e 75 6d 62\n4e90  65 72 20 26 20 70 72 65 73 73 20 3c 45 4e 54 45\n```\nהערה: בהתחלת ריצת התוכנית ה-CACHE ריק."
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "cache",
+   "question": "חשב את גודל ה-TAG.",
+   "solution": "גודל בלוק: $512/32=16$ בתים, לכן 4 סיביות למספר הבית בבלוק.\nמספר ה-sets: $32/4=8$, לכן 3 סיביות למספר ה-set.\n**TAG** $=32-3-4=25$ סיביות.\n```\n| tag 25 | set 3 | byte 4 |\n```",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "גודל בלוק ו-4 סיביות offset",
+     "points": 3
+    },
+    {
+     "text": "8 sets ו-3 סיביות index",
+     "points": 3
+    },
+    {
+     "text": "TAG של 25 סיביות",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחלק את הזיכרון ל-32 sets ולא ל-8: ב-4-way כל set מכיל 4 בלוקים."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה גודל בלוק בבתים?",
+     "answer": 16,
+     "tol": 0,
+     "explain": "$512/32=16$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה sets יש?",
+     "answer": 8,
+     "tol": 0,
+     "explain": "$32/4=8$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות ב-TAG?",
+     "answer": 25,
+     "tol": 0,
+     "explain": "$32-3-4=25$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "points": 10,
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "cache",
+   "question": "תאר את תוכן ה-CACHE בסוף ביצוע התוכנית.",
+   "solution": "כל הכתובות מתחלקות לשתי קבוצות: `4e0x` ו-`4e3x`.\n- `00004e0C`: סיביות ה-set הן 000, כלומר set 0. הבלוק הראשון של set 0 הוא בלוק 0.\n- `00004e3C`: סיביות ה-set הן 011, כלומר set 3. הבלוק הראשון של set 3 הוא בלוק 12.\nלשניהם אותו TAG: `0000...010011100` (ערכו `9C` בהקסה).\n```\nblock  set  valid  tag  LRU  data (16 bytes)\n  0     0     1    9C    0   52 0d 0a 00 20 32 2e 20 47 53 4d 20 4d 4f 44 45\n 12     3     1    9C    0   20 4c 49 53 54 0d 0a 00 20 33 2e 20 47 53 4d 20\n```\nשאר הבלוקים ריקים (valid=0). זהו DATA CACHE שרק נקרא, ולכן אם יש סיבית Dirty היא 0.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי set 0 ו-set 3",
+     "points": 3
+    },
+    {
+     "text": "מספרי הבלוקים 0 ו-12",
+     "points": 4
+    },
+    {
+     "text": "16 הבתים של כל בלוק",
+     "points": 8
+    },
+    {
+     "text": "TAG, Valid ו-LRU",
+     "points": 5
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לכתוב בבלוק רק את המילה שנקראה: בהחטאה נטען בלוק שלם של 16 בתים.",
+    "לבלבל בין מספר ה-set למספר הבלוק."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "לאיזה set ממופה הכתובת `4e3C`?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "סיביות 4-6 של הכתובת הן 011."
+    },
+    {
+     "type": "numeric",
+     "prompt": "באיזה מספר בלוק ב-CACHE יישמר הבלוק של `4e3C`?",
+     "answer": 12,
+     "tol": 0,
+     "explain": "ב-set 3 הבלוקים הם 12 עד 15, והראשון פנוי."
+    },
+    {
+     "type": "text",
+     "prompt": "מהו הבית הראשון (בהקסה) בבלוק שנטען ל-set 3?",
+     "accept": [
+      "20"
+     ],
+     "normalize": "lower",
+     "explain": "הבלוק מתחיל בכתובת `4e30`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ערך מונה ה-LRU של הבלוק ב-set 0 בסוף?",
+     "answer": 0,
+     "tol": 0,
+     "explain": "הוא הבלוק היחיד ב-set שלו, ולכן האחרון שנעשה בו שימוש."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "points": 20,
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "cache",
+   "question": "חשב את ה-HIT RATE בסוף ביצוע התוכנית.",
+   "solution": "```\n4e0C 4e0A 4e3C 4e38 4e04 4e02 4e08 4e3A 4e04 4e00\nmiss hit  miss hit  hit  hit  hit  hit  hit  hit\n```\n**HIT RATE** $=\\frac{8}{10}\\cdot 100\\%=80\\%$",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי שתי ההחטאות",
+     "points": 4
+    },
+    {
+     "text": "8 פגיעות",
+     "points": 3
+    },
+    {
+     "text": "80 אחוז",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לספור החטאה על כל כתובת חדשה: כתובות באותו בלוק כבר נמצאות ב-CACHE."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה החטאות (miss) יש?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "אחת לכל בלוק: `4e0C` ו-`4e3C`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ה-HIT RATE באחוזים?",
+     "answer": 80,
+     "tol": 0,
+     "explain": "8 פגיעות מתוך 10 גישות."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג",
+   "points": 10,
+   "contextId": "c1"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "floating_point",
+   "question": "במערכת מחשב עם זיכרון BYTE ADDRESSABLE נתון תוכן הזיכרון (DATA MEMORY):\n```\nAddress (HEX)            Data (HEX)\n00002010 ... 0000201F    90,91,92,93,94,...9F\n00002020 ... 0000202F    80,81,82,83,84,...8F\n```\nחשב את הערך הדצימלי של הנתון מסוג FLOATING POINT SINGLE PRECISION הנמצא בכתובת `00002021H`.\nהערה: ייצוג המספרים: LITTLE ENDIAN.",
+   "solution": "הנתון תופס 4 בתים, מכתובת 2021 (LSB) עד 2024 (MSB): `81 82 83 84`. ב-Little Endian המילה היא `84838281`.\n```\n1 00001001 00000111000001010000001\n```\n- Sign = 1 (שלילי).\n- Biased exponent: `00001001` $=9$, לכן $exp=9-127=-118$.\n- Mantissa: `1.00000111000001010000001`.\n\n$$N=-2^{-118}(1+2^{-6}+2^{-7}+2^{-8}+2^{-14}+2^{-16}+2^{-23})$$\nבקירוב $N\\approx -3.09\\times10^{-36}$.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "בחירת 4 הבתים וסדר Little Endian",
+     "points": 4
+    },
+    {
+     "text": "סימן ומעריך $-118$",
+     "points": 5
+    },
+    {
+     "text": "המנטיסה",
+     "points": 4
+    },
+    {
+     "text": "הערך הסופי",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקרוא את הבתים בסדר `81828384`: ב-Little Endian הבית בכתובת הנמוכה הוא ה-LSB.",
+    "לשכוח את ה-1 המובלע לפני הנקודה."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "מהי המילה בת 32 הסיביות (8 ספרות הקסה)?",
+     "accept": [
+      "84838281"
+     ],
+     "normalize": "lower",
+     "explain": "הבית בכתובת 2021 הוא ה-LSB."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו ה-biased exponent בעשרוני?",
+     "answer": 9,
+     "tol": 0,
+     "explain": "8 הסיביות שאחרי סיבית הסימן הן `00001001`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו המעריך האמיתי?",
+     "answer": -118,
+     "tol": 0,
+     "explain": "$9-127=-118$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מהו סימן המספר?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "שלילי"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "חיובי"
+      }
+     ],
+     "correctId": "a",
+     "explain": "סיבית 31 היא 1."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 15
+  },
+  {
+   "num": 3,
+   "kind": "code",
+   "topic": "basic_prog",
+   "question": "עבור מחשב הבסיסי HARDWIRED: בעזרת **ההוראות הקיימות** כתוב תוכנית המאפשרת להגדיל ב-1 את תוכן הזיכרון בכתובת 400.",
+   "solution": "```asm\nLDA 400\nINC\nSTA 400\nHLT\n```\nטוענים את התא ל-AC, מקדמים ב-1 ושומרים חזרה באותה כתובת.\nהערה: אפשר גם להשתמש בהוראה `ISZ 400`, אבל היא מדלגת על ההוראה הבאה אם התוצאה 0, ולכן צריך להתחשב בכך.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "טעינת התא ל-AC",
+     "points": 3
+    },
+    {
+     "text": "הגדלה ב-1",
+     "points": 3
+    },
+    {
+     "text": "שמירה חזרה לכתובת 400",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לבצע `INC` בלי לטעון קודם את התא: `INC` פועל על AC ולא על הזיכרון.",
+    "לשכוח את `STA`, ואז הזיכרון לא משתנה."
+   ],
+   "steps": [
+    {
+     "type": "order",
+     "prompt": "סדרו את התוכנית.",
+     "lines": [
+      "LDA 400",
+      "INC",
+      "STA 400",
+      "HLT"
+     ],
+     "explain": "טעינה, הגדלה, שמירה ועצירה.",
+     "code": true
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את ההוראה החסרה.",
+     "lines": [
+      "LDA 400",
+      "___",
+      "STA 400"
+     ],
+     "blankIndex": 1,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "INC"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "CMA"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "CME"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "CLA"
+      }
+     ],
+     "correctId": "a",
+     "explain": "רק `INC` מוסיף 1 ל-AC.",
+     "code": true
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "points": 10
+  },
+  {
+   "num": 3,
+   "kind": "algorithm",
+   "topic": "basic_control",
+   "question": "הנח ש**במקום** ההוראה הקיימת ISZ יש צורך **להגדיר הוראה חדשה** INCM המאפשרת להגדיל ב-1 את תוכן הזיכרון בכתובת לבחירה.\n- כתוב את רצף ה-control functions בכל מחזור שעון.\n- ציין אילו שינויים יהיו בחומרת המחשב.",
+   "solution": "ההוראה החדשה היא הוראת Memory Reference, ואין קו D פנוי, לכן היא מקבלת את $D_6$ של ISZ.\n```\nT0:       AR <- PC\nT1:       IR <- M[AR], PC <- PC+1\nT2:       D0..D7 <- decode IR(12-14), AR <- IR(0-11), I <- IR(15)\nD7'IT3:   AR <- M[AR]\nD6T4:     DR <- M[AR]\nD6T5:     DR <- DR+1\nD6T6:     M[AR] <- DR, SC <- 0\n```\n**שינוי בחומרה:** מבטלים את הקידום (INR) של PC במקרה ש-`DR=0`, כלומר מסירים את האיבר $D_6T_6(DR=0)$ מהבקרה של PC. שאר המסלולים נשארים כמו ב-ISZ.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "מחזורי fetch, decode ו-indirect",
+     "points": 4
+    },
+    {
+     "text": "$D_6T_4$ עד $D_6T_6$",
+     "points": 10
+    },
+    {
+     "text": "איפוס SC",
+     "points": 2
+    },
+    {
+     "text": "ביטול קידום PC",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להשאיר את הדילוג של ISZ: אז ההוראה אינה רק מגדילה את התא.",
+    "להגדיל ישירות ב-AC: זה הורס את תוכן AC."
+   ],
+   "steps": [
+    {
+     "type": "order",
+     "prompt": "סדרו את מחזורי הביצוע של INCM.",
+     "lines": [
+      "$D_6T_4$: `DR <- M[AR]`",
+      "$D_6T_5$: `DR <- DR+1`",
+      "$D_6T_6$: `M[AR] <- DR, SC <- 0`"
+     ],
+     "explain": "קוראים, מגדילים ב-DR וכותבים חזרה."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה שינוי בחומרה נדרש לעומת ISZ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "מבטלים את קידום PC כאשר `DR=0`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "מוסיפים מחבר נפרד לזיכרון"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "מוסיפים קו $D_8$ למפענח"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "מבטלים את ה-increment של DR"
+      }
+     ],
+     "correctId": "a",
+     "explain": "המסלולים של ISZ מספיקים; רק הדילוג מיותר."
+    },
+    {
+     "type": "numeric",
+     "prompt": "באיזה קו $D$ משתמשת ההוראה החדשה (המספר)?",
+     "answer": 6,
+     "tol": 0,
+     "explain": "היא מחליפה את ISZ, שהיא $D_6$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "points": 20
+  },
+  {
+   "num": 4,
+   "kind": "algorithm",
+   "topic": "alu_arith",
+   "question": "הנח שהמחשב מבצע את הכפל של מספרים שלמים 32 סיביות, עם סימן, בעזרת BOOTH ALGORITHM.\n- ציין מה החומרה הנדרשת ב-ALU.",
+   "solution": "- Arithmetic shift register בן $64+1$ סיביות (המכפלה P).\n- אוגר בן $64+1$ סיביות (הנכפל Md).\n- Full adder בן 65 סיביות (משלים ומחבר מקבילי: `a+b`, `a-b`).\n- מונה 5 סיביות (sequence counter ל-32 צעדים).\n- משווה 2 סיביות (פלט: `<`, `>`, `=`).\n\nהערה: זה המימוש שבשקפי הקורס: שם אוגרי הנכפל והמכפלה הם באורך $x+y+1$, כלומר $32+32+1=65$, כשהנכפל מיושר לחצי העליון. יש מימוש חסכוני יותר, שבו הנכפל והמחבר הם ברוחב 32 בלבד.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "אוגר הזזה אריתמטית למכפלה ואוגר לנכפל",
+     "points": 5
+    },
+    {
+     "text": "מחבר ומשלים (חיבור וחיסור)",
+     "points": 5
+    },
+    {
+     "text": "מונה ל-32 צעדים",
+     "points": 3
+    },
+    {
+     "text": "השוואת זוג הסיביות",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להשתמש בהזזה לוגית: ב-Booth ההזזה אריתמטית כדי לשמור את הסימן.",
+    "לשכוח את הסיבית הנוספת $Q_{n+1}$."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "אילו שתי סיביות נבדקות בכל צעד?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$Q_n$ ו-$Q_{n+1}$ (הסיבית האחרונה שהוזזה)"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "שתי הסיביות העליונות של AC"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "סיביות הסימן של שני האופרנדים"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "שתי הסיביות העליונות של הנכפל"
+      }
+     ],
+     "correctId": "a",
+     "explain": "זוג הסיביות הנמוך של הכופל קובע אם לחבר, לחסר או לא לעשות דבר."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה עושים כאשר הזוג הוא `10`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "מחסרים את הנכפל ואז מזיזים אריתמטית ימינה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "מחברים את הנכפל ואז מזיזים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "רק מזיזים"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "מזיזים שמאלה"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`10` הוא תחילת רצף אחדות, ולכן מחסרים."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה צעדי הזזה מתבצעים?",
+     "answer": 32,
+     "tol": 0,
+     "explain": "צעד לכל סיבית של הכופל."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות צריך מונה הצעדים?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "$2^5=32$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 15
+  }
+ ]
+}

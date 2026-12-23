@@ -1,0 +1,491 @@
+{
+ "examCode": "SAMP-6",
+ "examLabel": "בוחן 14.12.2014",
+ "year": 2014,
+ "examDate": "14.12.2014",
+ "sourceFile": "SAMP-6 exam",
+ "solutionFile": "SAMP-6 solution",
+ "contexts": {
+  "c4": {
+   "kind": "text",
+   "title": "שאלה 4: נתונים",
+   "text": "במחשב הבסיסי (HARDWIRED) תוכן האוגר PC הוא `22F`, תוכן האוגר AC הוא `4000` ותוכן הזיכרון הוא:\n```\nכתובת  22A   22B   22C   22F   230   231   232   233   240   241\nתוכן   722B  7000  722F  922A  7008  4240  7200  7020  322C  F400\n```\n(כל הנתונים בקוד HEX)"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "error_codes",
+   "question": "הנח שהתקבל קוד Hamming (CODEWORD): `10011111001`. מה היה הנתון שנשלח?",
+   "solution": "הפתרון הרשמי עם תיקון: הפתרון המקורי פותר מילה אחרת (`11001110011`) ולא את המילה שבשאלה.\nהעמדות שערכן 1: 1,4,5,6,7,8,11. ה-XOR שלהן (ה-syndrome) הוא 2, לכן השגיאה בעמדה 2 ($P_2$). המילה שנשלחה:\n```\n11011111001\n```\nעמדות הנתונים 3,5,6,7,9,10,11 הן $D_0..D_6$: `0,1,1,1,0,0,1`. כלומר הנתון (מ-$D_6$ ל-$D_0$) הוא `1001110` $=$ `4E` (7 סיביות).\nהערה: כמו בקורס, זוגיות זוגית ו-$D_0$ בעמדה 3.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חישוב ה-syndrome",
+     "points": 8
+    },
+    {
+     "text": "תיקון עמדה 2",
+     "points": 4
+    },
+    {
+     "text": "חילוץ 7 סיביות הנתונים",
+     "points": 8
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להחזיר את כל 11 הסיביות כנתון: 4 מהן הן parity.",
+    "לערבב כיווני ספירה: את התיקון ואת חילוץ הנתונים עושים באותו כיוון."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה ערך ה-syndrome (בעשרוני)?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "XOR של מספרי העמדות שבהן יש 1."
+    },
+    {
+     "type": "text",
+     "prompt": "מהי המילה המתוקנת (11 סיביות, עמדה 1 משמאל)?",
+     "accept": [
+      "11011111001"
+     ],
+     "normalize": "lower",
+     "explain": "הופכים את הסיבית בעמדה 2."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את הנתון מ-$D_6$ ל-$D_0$.",
+     "accept": [
+      "1001110"
+     ],
+     "normalize": "lower",
+     "explain": "מעמדות 3,5,6,7,9,10,11."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 20
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "cache",
+   "question": "למעבד בעל 32 קווי כתובת יש CACHE MEMORY בגודל 4 KBYTES. בכל BLOCK של ה-CACHE יש 16 בתים. שיטת המיפוי: 8 WAYs SET ASSOCIATIVE.\n- חשב את גודל ה-TAG.\n- ציין האם יש צורך ב-STATUS BIT בשם MODIFY (DIRTY).\nרמז: התייחס ל-DATA CACHE ול-CODE CACHE ולמוד עבודה WRITE BACK ו-WRITE THROUGH.",
+   "solution": "$4096/16=256$ בלוקים, $256/8=32$ sets.\n```\n| tag 23 | set 5 | byte 4 |\n```\n**TAG** $=23$ סיביות.\nסיבית Dirty נדרשת רק ב-**data cache** שעובד ב-**write back**: שם הנתון משתנה רק ב-CACHE, וצריך לכתוב את הבלוק לזיכרון כשמפנים אותו. ב-write through כל כתיבה מגיעה מיד גם לזיכרון, וב-code cache אין כתיבות, ולכן אין צורך.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "256 בלוקים ו-32 sets",
+     "points": 5
+    },
+    {
+     "text": "TAG 23",
+     "points": 5
+    },
+    {
+     "text": "Dirty ב-data cache עם write back",
+     "points": 6
+    },
+    {
+     "text": "לא ב-write through ולא ב-code cache",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לענות \"כן\" או \"לא\" בלי להבחין בין סוג ה-cache לשיטת הכתיבה."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה sets יש?",
+     "answer": 32,
+     "tol": 0,
+     "explain": "$256/8$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות TAG?",
+     "answer": 23,
+     "tol": 0,
+     "explain": "$32-5-4$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מתי נדרשת סיבית Dirty?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "ב-data cache עם write back"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "ב-data cache עם write through"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "ב-code cache"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "בכל cache עם LRU"
+      }
+     ],
+     "correctId": "a",
+     "explain": "רק שם הזיכרון אינו מעודכן."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 20
+  },
+  {
+   "num": 3,
+   "kind": "algorithm",
+   "topic": "logic_circuits",
+   "question": "בעזרת רכיבים מסוג MUX ו-1 bit Full Adder, בנה המעגל הפשוט ביותר המבצע את הפעולות הבאות:\n```\nOutput       Microoperation\nY = A - 1    Decrement A\nY = A + 1    Increment A\nY = ASHR A   Shift arithmetic right A\nY = A        Transfer A\n```",
+   "solution": "שני קווי בחירה S1 S0, FA ושני MUX 4 ל-1 לכל סיבית, $C_{in}=S_0$:\n```\nS1 S0   input1            input2   Cin   Y\n0  0    Ai                1        0     A - 1\n0  1    Ai                0        1     A + 1\n1  0    A(i+1), A3->A3    0        0     ASHR A\n1  1    Ai                1        1     A\n```\nבהזזה כניסה 1 לסיביות 3..0 היא `A3, A3, A2, A1`.\nדוגמה לסיבית 0: MUX1 מקבל `A0, A0, A1, A0`; MUX2 מקבל `1, 0, 0, 1`; יציאות שניהם ל-FA.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "4 FA בשרשרת, $C_{in}=S_0$",
+     "points": 5
+    },
+    {
+     "text": "Decrement ו-Increment",
+     "points": 8
+    },
+    {
+     "text": "כניסות ההזזה",
+     "points": 8
+    },
+    {
+     "text": "Transfer",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להוסיף שער NOT או מחבר נפרד לחיסור: $A-1$ הוא $A+1111$."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איך מבצעים `A - 1` בעזרת FA?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "מחברים `1111` עם $C_{in}=0$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "מחברים `0001` עם $C_{in}=0$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "מחברים `1111` עם $C_{in}=1$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "מחברים `0000` עם $C_{in}=1$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`1111` הוא $-1$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה מוזן ל-MUX2 (input2) כשהבחירות 00, 01, 10, 11 הן לפי סדר הפעולות בטבלה ו-$C_{in}=S_0$?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`1, 0, 0, 1`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`0, 1, 1, 0`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`1, 1, 0, 0`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`0, 0, 1, 1`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "מהטבלה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "אם $A=1001$ ובוחרים ASHR, מה Y כמספר ללא סימן?",
+     "answer": 12,
+     "tol": 0,
+     "explain": "`1100`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 25
+  },
+  {
+   "num": 4,
+   "kind": "code",
+   "topic": "basic_prog",
+   "question": "תאר את ההוראות שהמחשב יבצע. הסבר מה מבצעת את התוכנית הנ\"ל.",
+   "solution": "```\naddr  code  instruction   effect                     clocks\n22F   922A  ADD 22A I     AC = 4000 + 7000 = B000     6\n230   7008  SNA           AC < 0, skip next           4\n231   4240  BUN 240       (skipped)                   -\n232   7200  CMA           AC = 4FFF                   4\n233   7020  INC           AC = 5000                   4\n240   322C  STA 22C       M[22C] = 5000               5\n241   F400  OUT           OUTR = 00                   4\n```\nהתוכנית מחברת את תוכן AC לנתון שבזיכרון (מיעון עקיף דרך 22A). אם הסכום שלילי היא מחשבת את המשלים ל-2 שלו (ערך מוחלט). כאן `B000` יצא שלילי בגלל overflow (שני המחוברים חיוביים), ולכן `5000` אינו הסכום האמיתי. את התוצאה היא כותבת לכתובת 22C ואת הבית הנמוך שולחת לפלט.\nהערה: לאחר `INC` שבכתובת 233 לא נתון תוכן לתאים 234 עד 23F. מניחים שהביצוע ממשיך ישירות להוראה שבכתובת 240 (כאילו התאים הללו אינם חלק מהתוכנית).",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "פענוח הכתובת העקיפה",
+     "points": 4
+    },
+    {
+     "text": "מהלך עם דילוג על `BUN`",
+     "points": 5
+    },
+    {
+     "text": "משלים ל-2",
+     "points": 3
+    },
+    {
+     "text": "שמירה ופלט",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקרוא את `922A` כ-ADD ישיר ולחבר את התוכן `722B`.",
+    "לבצע את `BUN 240` למרות ש-`SNA` מדלגת עליו."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "מהי הכתובת האפקטיבית (הקסה) של ההוראה `922A`?",
+     "accept": [
+      "22B"
+     ],
+     "normalize": "lower",
+     "explain": "`M[22A]=722B`, ו-12 הסיביות הנמוכות הן `22B`."
+    },
+    {
+     "type": "choice",
+     "prompt": "האם `BUN 240` מתבצעת?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לא, `SNA` מדלגת עליה כי AC שלילי"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כן, תמיד"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כן, כי AC חיובי"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "לא, כי זו הוראת I/O"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`B000` שלילי."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את ההוראות שמתבצעות בפועל.",
+     "lines": [
+      "ADD 22A I",
+      "SNA",
+      "CMA",
+      "INC",
+      "STA 22C",
+      "OUT"
+     ],
+     "explain": "לפי הטבלה.",
+     "code": true
+    },
+    {
+     "type": "choice",
+     "prompt": "מה מחשבים `CMA` ואז `INC`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "את המשלים ל-2 של AC"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "את המשלים ל-1 של AC"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "את AC כפול 2"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "את AC ועוד 2"
+      }
+     ],
+     "correctId": "a",
+     "explain": "היפוך ועוד 1."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "points": 15,
+   "contextId": "c4"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "basic_prog",
+   "question": "תאר את תוכן האוגרים בסיום קטע תכנית הנ\"ל (ב-HEX, עבור AC גם בדצימלי).",
+   "solution": "**AC = `5000H` = 20480**, **IR = `F400`**, **OUTR = `00`** (8 סיביות), **PC = `242`**, **AR = `400`**, **DR = `7000`**, E = 0.\nהערה: לאחר `INC` שבכתובת 233 לא נתון תוכן לתאים 234 עד 23F. מניחים שהביצוע ממשיך ישירות להוראה שבכתובת 240 (כאילו התאים הללו אינם חלק מהתוכנית).\nבתא `22C` נשמר `5000`.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "AC בהקסה ובעשרוני",
+     "points": 4
+    },
+    {
+     "text": "PC ו-IR",
+     "points": 3
+    },
+    {
+     "text": "AR ו-DR",
+     "points": 3
+    },
+    {
+     "text": "OUTR",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח ש-AR מקבל את `IR(0-11)` גם בהוראת I/O.",
+    "לרשום ב-OUTR את הבית העליון: OUT שולחת את 8 הסיביות הנמוכות."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "מה AC בסיום (הקסה)?",
+     "accept": [
+      "5000"
+     ],
+     "normalize": "lower",
+     "explain": "המשלים ל-2 של `B000`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה AC בעשרוני?",
+     "answer": 20480,
+     "tol": 0,
+     "explain": "$5\\cdot 16^3$."
+    },
+    {
+     "type": "text",
+     "prompt": "מה PC בסיום?",
+     "accept": [
+      "242"
+     ],
+     "normalize": "lower",
+     "explain": "`241` ועוד 1."
+    },
+    {
+     "type": "text",
+     "prompt": "מה DR בסיום?",
+     "accept": [
+      "7000"
+     ],
+     "normalize": "lower",
+     "explain": "DR נטען לאחרונה ב-`ADD`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "points": 12,
+   "contextId": "c4"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "basic_control",
+   "question": "חשב את זמן הביצוע של התוכנית (מספר מחזורי שעון).",
+   "solution": "`ADD` = 6, `STA` = 5, הוראות אוגר ו-I/O = 4. ההוראה `BUN` מדולגת ולכן לא נספרת.\n$$6+4+4+4+5+4=27$$\nהערה: לאחר `INC` שבכתובת 233 לא נתון תוכן לתאים 234 עד 23F. מניחים שהביצוע ממשיך ישירות להוראה שבכתובת 240 (כאילו התאים הללו אינם חלק מהתוכנית).",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זמן כל הוראה",
+     "points": 4
+    },
+    {
+     "text": "אי ספירת `BUN`",
+     "points": 2
+    },
+    {
+     "text": "סכום 27",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לספור 5 מחזורים על `BUN` שלא התבצעה."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורים אורכת `ADD`?",
+     "answer": 6,
+     "tol": 0,
+     "explain": "T0 עד T5."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורים אורכת כל התוכנית?",
+     "answer": 27,
+     "tol": 0,
+     "explain": "$6+4+4+4+5+4$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג",
+   "points": 8,
+   "contextId": "c4"
+  }
+ ]
+}

@@ -1,0 +1,727 @@
+{
+ "examCode": "25A-A",
+ "examLabel": "2025 סמסטר א' מועד א'",
+ "year": 2025,
+ "examDate": "16.2.2025",
+ "sourceFile": "25A-A exam",
+ "solutionFile": "25A-A exam",
+ "contexts": {
+  "c1": {
+   "kind": "text",
+   "title": "נתוני שאלה 1",
+   "text": "יש לכתוב תוכנית קצרה המחשבת את הערך המוחלט של ההפרש בין שני נתונים מסוג SIGNED INTEGER WORD, הנמצאים בזיכרון בכתובות סמוכות, וכותבת את התוצאה בכתובת הבאה."
+  },
+  "c2": {
+   "kind": "text",
+   "title": "שאלה 2: קטע תוכנית למחשב בארכיטקטורת MIPS",
+   "text": "נתון קטע התוכנית:\n```asm\n.data\n    cnt2: .word 6\n    vec2: .space 24\n.text\n_start:\n        la   $t3, vec2            #1\n        lw   $t4, cnt2            #2\n        add  $t0, $zero, $zero    #3\n        sw   $t0, 0($t3)          #4\n        addi $t1, $t0, 1          #5\n        addi $t3, $t3, 4          #6\n        addi $t4, $t4, -1         #7\n        sw   $t1, 0($t3)          #8\nLoop1:  add  $t2, $t1, $t0        #9\n        addi $t3, $t3, 4          #10\n        sw   $t2, 0($t3)          #11\n        add  $t0, $t1, $zero      #12\n        add  $t1, $t2, $zero      #13\n        addi $t4, $t4, -1         #14\n        bne  $t4, $zero, Loop1    #15\n_done\n```"
+  },
+  "c3": {
+   "kind": "text",
+   "title": "שאלה 3: תוכן הזיכרון",
+   "text": "נתון תוכן הזיכרון (BYTE addressable), ייצוג המספרים ב-LITTLE ENDIAN:\n```\nAdd   20202020 20202021 20202022 20202023 20202024 ... 2020202F\ndata        E0       E1       E2       E3       E4 ...       EF\n\nAdd   20204020 20204021 20204022 20204023 20204024 ... 2020402F\ndata        C0       C1       C2       C3       C4 ...       CF\n```"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "part": "א",
+   "kind": "code",
+   "topic": "basic_prog",
+   "points": 20,
+   "question": "עבור המחשב הבסיסי מסוג HARDWIRED, במיון ישיר: כתבו תוכנית קצרה המחשבת את הערך המוחלט של ההפרש בין שני הנתונים וכותבת את התוצאה בכתובת הבאה.\n- התוכנית מאפשרת קבלת פסיקות, חוץ מזמן כתיבה לזיכרון.\n- חשבו את זמן ביצוע התוכנית (מספר מחזורי שעון).\n- תכננו את קווי הבקרה READ ו-WRITE להפעלת הרכיב MEMORY (כתבו את הנוסחאות או ציירו את המעגל).\n- האם האוגר PC קשור לפנייה לזיכרון? ציינו האם מדובר בקריאה או בכתיבה, ומה סוג הזיכרון (CODE, STACK, DATA).",
+   "solution": "הפתרון הרשמי עם תיקון: בנוסחת RD נכתב $D_7' T_3$; קריאה לצורך מיון עקיף מתבצעת רק כאשר $I=1$, ולכן האיבר הוא $D_7' I T_3$.\n```\nORG 100\n        ION          / 100   4\n        LDA 301      / 101   6\n        CMA          / 102   4\n        INC          / 103   4\n        ADD 300      / 104   6\n        SNA          / 105   4\n        BUN 109      / 106   5\n        CMA          / 107   4\n        INC          / 108   4\n        IOF          / 109   4\n        STA 302      / 10A   5\n        ION          / 10B   4\n```\n**זמן ביצוע**: הפרש שלילי: 49 מחזורי שעון (כולל `CMA` ו-`INC`, בלי `BUN`). הפרש חיובי או אפס: 46.\n**קווי הבקרה**:\n$$RD = R'T_1 + D_7' I T_3 + (D_0+D_1+D_2+D_6)T_4$$\n$$WR = R T_1 + (D_3+D_5)T_4 + D_6 T_6$$\n**PC**: כן, קריאה מזיכרון ה-CODE (Fetch).\nהערה: מניחים שההפרש נכנס ב-16 סיביות (אין overflow). כאשר מתקבלת פסיקה, ה-PC גם נכתב לזיכרון (כתובת 0).",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "תוכנית נכונה במיון ישיר עם ערך מוחלט",
+     "points": 7
+    },
+    {
+     "text": "IOF לפני הכתיבה ו-ION אחריה",
+     "points": 3
+    },
+    {
+     "text": "זמני ביצוע 46 ו-49",
+     "points": 4
+    },
+    {
+     "text": "נוסחאות RD ו-WR",
+     "points": 4
+    },
+    {
+     "text": "PC: קריאה מזיכרון הקוד",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לספור גם את `BUN` וגם את `CMA`, `INC` באותו מסלול.",
+    "לשכוח את $T_6$ של `ISZ` בקו הכתיבה."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורי שעון מבצעת `ADD 300`?",
+     "answer": 6,
+     "tol": 0,
+     "explain": "Fetch, decode, indirect ושני שלבי ביצוע."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו זמן הביצוע כאשר ההפרש שלילי (מחזורי שעון)?",
+     "answer": 49,
+     "tol": 0,
+     "explain": "מסלול עם `CMA` ו-`INC`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו זמן הביצוע כאשר ההפרש חיובי או אפס?",
+     "answer": 46,
+     "tol": 0,
+     "explain": "מסלול עם `BUN`."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה איבר בקו RD שייך לקריאת הכתובת במיון עקיף?",
+     "correctId": "a",
+     "explain": "קוראים רק כאשר ההוראה אינה מסוג 7 וגם $I=1$.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$D_7' I T_3$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$D_7' T_3$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$D_7 I' T_3$"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו הוראה כותבת לזיכרון בשלב $T_6$?",
+     "correctId": "a",
+     "explain": "`ISZ` כותבת את הערך המוגדל.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`ISZ`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`STA`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`BSA`"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c1"
+  },
+  {
+   "num": 1,
+   "part": "ב",
+   "kind": "code",
+   "topic": "pipeline",
+   "points": 15,
+   "question": "עבור מחשב מסוג MIPS, במיון עקיף: כתבו תוכנית קצרה המחשבת את הערך המוחלט של ההפרש בין שני הנתונים וכותבת את התוצאה בכתובת הבאה.\n- הדגימו את ביצוע ההוראות בתוכנית שלכם ב-PIPELINE וחשבו את זמן ביצוע התוכנית (מספר מחזורי שעון). שימו לב לבעיות שגורמות לעיכובים.\n- הסבירו מתי ה-BARREL SHIFTER משפיע על זמן ביצוע התוכניות.\n- ציינו איזה סוג של אוגר הזזה יש צורך בביצוע BOOTH ALGORITHM.\nהערה: יש לעשות את ההדגמה כך:\n```\nclock#    1   2   3   4   5   6  ...\ninstr1    F1  D1  E1  M1  WB1\ninstr2        F2  ...\n```",
+   "solution": "התוכנית:\n```asm\n.data\n    vec: .space 12\n.text\n_start:\n        la   $t3, vec           #1\n        lw   $t0, 0($t3)        #2\n        lw   $t1, 4($t3)        #3\n        sub  $t2, $t1, $t0      #4\n        bgez $t2, xx            #5\n        sub  $t2, $t0, $t1      #6\n    xx: sw   $t2, 8($t3)        #7\n_done\n```\nהתרשים הרשמי (ללא forwarding), כאשר ההפרש שלילי וגם הוראה 6 מתבצעת (ה-Fetch שלה אחרי E של `bgez`): **23** מחזורי שעון. המספרים הם מחזור השעון של כל שלב:\n```\ninstr   F   D   E   M   W\n  1     1   2   3   4   5\n  2     2   3   6   7   8\n  3     3   6   9  10  11\n  4     4   7  12  13  14\n  5     5   8  15  16  17\n  6    16  17  18  19  20\n  7    17  18  21  22  23\n```\nכאשר ההפרש חיובי או אפס הוראה 6 אינה מתבצעת, ובהנחת חיזוי הסתעפות נכון ה-`sw` נמצאת ב-E מיד אחרי `bgez` (מחזור 16) ומסיימת במחזור 18: **18** מחזורי שעון.\nהעיכובים נובעים מתלות בנתונים (`$t3`, `$t1`, `$t2`) ומההסתעפות.\n**BARREL SHIFTER**: משפיע רק כאשר יש הוראות הזזה (SHIFT, ROTATE) של כמה סיביות.\n**BOOTH**: צריך אוגר עם הזזה אריתמטית ימינה (arithmetic right shift).\nהערה: הפתרון הרשמי מניח שגם ה-`lw` השנייה מחכה ל-W של הראשונה, אף שאינה תלויה בה. לפי תלות נתונים בלבד מתקבלים 16 (חיובי) ו-21 (שלילי) מחזורים.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "תוכנית נכונה במיון עקיף",
+     "points": 4
+    },
+    {
+     "text": "תרשים pipeline עם שלבי F D E M W",
+     "points": 3
+    },
+    {
+     "text": "זיהוי התלויות וההשעיות",
+     "points": 2
+    },
+    {
+     "text": "זמן ביצוע כולל",
+     "points": 2
+    },
+    {
+     "text": "Barrel shifter: הזזה של כמה סיביות",
+     "points": 2
+    },
+    {
+     "text": "Booth: הזזה אריתמטית ימינה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להריץ הוראה תלויה לפני ה-W של ההוראה שמייצרת את הנתון (אין forwarding).",
+    "לבלבל בין הזזה לוגית להזזה אריתמטית ב-Booth."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "זו התוכנית שבפתרון (השלבים הבאים מתייחסים אליה):\n```asm\n.data\n    vec: .space 12\n.text\n_start:\n        la   $t3, vec           #1\n        lw   $t0, 0($t3)        #2\n        lw   $t1, 4($t3)        #3\n        sub  $t2, $t1, $t0      #4\n        bgez $t2, xx            #5\n        sub  $t2, $t0, $t1      #6\n    xx: sw   $t2, 8($t3)        #7\n_done\n```\nבאיזה מחזור ה-`lw` הראשונה (הוראה 2) נמצאת בשלב E?",
+     "answer": 6,
+     "tol": 0,
+     "explain": "היא מחכה ל-W של `la` במחזור 5."
+    },
+    {
+     "type": "numeric",
+     "prompt": "לפי הפתרון הרשמי, כמה מחזורים נמשכת התוכנית כשההפרש חיובי?",
+     "answer": 18,
+     "tol": 0,
+     "explain": "הוראה 6 אינה מתבצעת."
+    },
+    {
+     "type": "numeric",
+     "prompt": "וכמה מחזורים כשההפרש שלילי?",
+     "answer": 23,
+     "tol": 0,
+     "explain": "הוראה 6 מתבצעת, וה-Fetch שלה אחרי E של ההסתעפות."
+    },
+    {
+     "type": "choice",
+     "prompt": "מתי Barrel shifter מקצר את זמן הביצוע?",
+     "correctId": "a",
+     "explain": "הזזה של $k$ סיביות נעשית בשלב אחד.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כאשר מזיזים כמה סיביות בהוראה אחת"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "בכל הוראת `lw`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "בכל הוראת הסתעפות"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו הזזה נדרשת באלגוריתם Booth?",
+     "correctId": "a",
+     "explain": "שומרים על סיבית הסימן של המכפלה החלקית.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "אריתמטית ימינה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "לוגית ימינה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "מעגלית שמאלה"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c1"
+  },
+  {
+   "num": 2,
+   "part": "א",
+   "kind": "computation",
+   "topic": "mips_prog",
+   "points": 12,
+   "question": "כתבו (ב-HEX) את תוכן הזיכרון (`vec2`) בסוף ביצוע התוכנית.",
+   "solution": "התוכנית כותבת את סדרת פיבונאצ'י, כל נתון 32 סיביות (4 בתים):\n```\nvec2: 00000000 00000001 00000001 00000002 00000003 00000005\n```\nהערה: הלולאה רצה 5 פעמים, ולכן נכתבת גם מילה שביעית (`00000008`) בכתובת `vec2+24`, מחוץ לתחום שהוקצה ל-`vec2`.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי שני האיברים הראשונים 0 ו-1",
+     "points": 3
+    },
+    {
+     "text": "כל איבר הוא סכום שני הקודמים",
+     "points": 5
+    },
+    {
+     "text": "כתיבה ב-HEX במילים של 32 סיביות",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להתבלבל בעדכון `$t0` ו-`$t1`: קודם `$t0` מקבל את הישן של `$t1`."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "איזה ערך נכתב ל-`vec2[0]`?",
+     "answer": 0,
+     "tol": 0,
+     "explain": "`$t0 = 0`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "איזה ערך נכתב ל-`vec2[5]`?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "$2+3$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה פעמים מתבצע גוף הלולאה?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "`$t4` יורד מ-6 ל-5 לפני הלולאה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "איזה ערך נכתב אחרון (מחוץ ל-`vec2`)?",
+     "answer": 8,
+     "tol": 0,
+     "explain": "$3+5$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c2"
+  },
+  {
+   "num": 2,
+   "part": "ב",
+   "kind": "computation",
+   "topic": "cache",
+   "points": 15,
+   "question": "הניחו שלמעבד יש זיכרון מטמון CODE CACHE מסוג FOUR WAYS SET ASSOCIATIVE בגודל 2 Kbytes, מחולק לבלוקים בגודל 16 bytes. התוכנית נמצאת בזיכרון החל מכתובת `06202024` (ההוראה #1).\n- תארו את תוכן הבלוקים של ה-CACHE בסוף ביצוע התוכנית: בכל BLOCK תפוס ציינו את מספר ההוראות הסידורי, את ה-TAG ואת ערך ה-LRU.\n- חשבו את ה-HIT RATE בסוף ביצוע התוכנית.",
+   "solution": "הפתרון הרשמי עם תיקון: נספרו 6 איטרציות (50 הוראות, 46/50), אבל `addi` שבהוראה 7 מקטינה את המונה ל-5 לפני הלולאה, ולכן יש 5 איטרציות.\n$2048/16=128$ בלוקים, 32 sets; TAG = 23, set = 5, byte = 4.\n```\nset block  addresses            instr   TAG     LRU\n 2    8    06202024-0620202F    1-3     031010   0\n 3   12    06202030-0620203F    4-7     031010   0\n 4   16    06202040-0620204F    8-11    031010   0\n 5   20    06202050-0620205F    12-15   031010   0\n```\n**HIT RATE**: $8 + 7\\cdot 5 = 43$ הוראות, 4 החטאות: $39/43 = 90.70\\%$.\nהערה: מניחים שכל הוראה בתוכנית היא הוראת מכונה אחת בת 4 בתים.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חלוקת הכתובת ל-TAG, set ו-byte",
+     "points": 3
+    },
+    {
+     "text": "שיוך ההוראות לבלוקים 8, 12, 16, 20",
+     "points": 5
+    },
+    {
+     "text": "TAG ו-LRU",
+     "points": 3
+    },
+    {
+     "text": "מספר ההוראות והחטאות ו-HIT RATE",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לספור איטרציה אחת יותר מדי.",
+    "לשכוח שהתוכנית מתחילה באמצע בלוק."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות יש בשדה ה-set?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "32 sets."
+    },
+    {
+     "type": "text",
+     "prompt": "מהו ה-TAG של כל הבלוקים (HEX)?",
+     "accept": [
+      "31010",
+      "031010",
+      "0x31010",
+      "0x031010"
+     ],
+     "normalize": "lower",
+     "explain": "הכתובת מוזזת 9 סיביות ימינה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה פעמים מתבצע גוף הלולאה?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "המונה שווה 5 בכניסה ללולאה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה הוראות מתבצעות בסך הכול?",
+     "answer": 43,
+     "tol": 0,
+     "explain": "$8+7\\cdot 5$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה החטאות יש?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "ארבעה בלוקי קוד."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c2"
+  },
+  {
+   "num": 2,
+   "part": "ג",
+   "kind": "computation",
+   "topic": "cache",
+   "points": 8,
+   "question": "במקרה שה-CACHE הוא מסוג ASSOCIATIVE עם בלוקים בגודל 16 בתים:\n- ציינו באיזה בלוקים נמצאת התוכנית ומה ערך ה-LRU של כל בלוק.\n- האם או איך ה-HIT RATE של התוכנית שלכם משתנה?",
+   "solution": "בהנחה שכל הבלוקים היו פנויים:\n```\nblock  instr   LRU\n  0    1-3      3\n  1    4-7      2\n  2    8-11     1\n  3    12-15    0\n```\nה-**HIT RATE** לא משתנה (גם כאן 4 החטאות בלבד, אחת לכל בלוק).",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "התוכנית בבלוקים 0 עד 3",
+     "points": 2
+    },
+    {
+     "text": "ערכי LRU: 3, 2, 1, 0",
+     "points": 4
+    },
+    {
+     "text": "HIT RATE לא משתנה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לתת LRU 0 לבלוק שנטען ראשון."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה ערך ה-LRU של הבלוק שמכיל את הוראה #1?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "ניגשו אליו הכי מזמן."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ערך ה-LRU של הבלוק שמכיל את `bne`?",
+     "answer": 0,
+     "tol": 0,
+     "explain": "ניגשו אליו אחרון."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה החטאות יש במטמון ה-associative?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "כמו במטמון ה-set associative."
+    },
+    {
+     "type": "choice",
+     "prompt": "למה ה-HIT RATE לא משתנה?",
+     "correctId": "a",
+     "explain": "אין התנגשויות בין הבלוקים באף אחד מהמבנים.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "בשני המבנים יש רק החטאה ראשונה לכל בלוק"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כי מדיניות LRU מונעת כל החטאה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כי התוכנית אינה כוללת לולאה"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c2"
+  },
+  {
+   "num": 3,
+   "part": "א",
+   "kind": "computation",
+   "topic": "floating_point",
+   "points": 8,
+   "question": "חשבו את הערך הדצימלי של הנתון מסוג FLOATING POINT SINGLE PRECISION שנמצא בכתובת `20202020 H`.",
+   "solution": "ב-Little Endian המילה היא `E3E2E1E0`:\n```\n1 11000111 11000101110000111100000\n```\nסימן שלילי, מעריך מוטה `C7` $= 199$, מעריך $199-127=72$, ולכן\n$-1.11000101110000111100000_2 \\times 2^{72} \\approx -8.370 \\times 10^{21}$",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "הרכבת המילה לפי Little Endian",
+     "points": 2
+    },
+    {
+     "text": "סימן ומעריך",
+     "points": 3
+    },
+    {
+     "text": "מנטיסה וערך סופי",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקרוא את המילה בסדר `E0E1E2E3`.",
+    "לשכוח להחסיר את ה-bias."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "כתבו את המילה ב-HEX.",
+     "accept": [
+      "E3E2E1E0",
+      "0xE3E2E1E0"
+     ],
+     "normalize": "lower",
+     "explain": "הבית בכתובת הגבוהה הוא ה-MSB."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו המעריך המוטה?",
+     "answer": 199,
+     "tol": 0,
+     "explain": "`11000111`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו המעריך האמיתי?",
+     "answer": 72,
+     "tol": 0,
+     "explain": "$199-127$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה סימן המספר?",
+     "correctId": "a",
+     "explain": "סיבית 31 היא 1.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "שלילי"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "חיובי"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c3"
+  },
+  {
+   "num": 3,
+   "part": "ב",
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 12,
+   "question": "הניחו שיש לשדר נתון בגודל 16 סיביות הנמצא בכתובות `20204022 H`:\n- כתבו את סדרת הסיביות שיש לשלוח בתקשורת USB (פורמט NRZI). הסבירו מתי ולמה יש צורך בהוספת סיבית (STUFFED BIT). הסבירו את התוכן של DATA PACKET.\n- כתבו את סדרת הסיביות שיש לשלוח בתקשורת I²C על ידי ה-MASTER לאוגר 2 של ה-SLAVE הנמצא בכתובת דצימלית 222.",
+   "solution": "הפתרון הרשמי עם תיקון: קידוד ה-NRZI שבו שגוי, סוג ה-CRC של חבילת נתונים הוא CRC16 (נכתב CRC15), ובית הכתובת הראשון ב-I²C הוא `11110000` (נכתב `11111000`).\nהנתון: `C3C2`.\n**USB** (הבית `C2` קודם, כל בית מה-LSB):\n```\ndata : 01000011 11000011\nNRZI : 00101000 00101000   (level before the data: 1)\n```\n**STUFFED BIT**: מוסיפים 0 אחרי רצף של 6 אחדות, כדי שיהיה מעבר רמה והמקלט לא יצא מסנכרון. כאן אין רצף כזה.\n**DATA PACKET**: PID, נתונים, CRC16.\n**I²C**: $222 = 11011110_2$, כתובת בת 10 סיביות:\n```\nS 11110000 ACK 11011110 ACK 00000010 ACK 11000011 ACK 11000010 ACK P\n```",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "נתון C3C2 וסדר שידור LSB ראשון",
+     "points": 2
+    },
+    {
+     "text": "קידוד NRZI",
+     "points": 3
+    },
+    {
+     "text": "הסבר bit stuffing",
+     "points": 2
+    },
+    {
+     "text": "תוכן DATA PACKET",
+     "points": 2
+    },
+    {
+     "text": "מסגרת I²C עם כתובת בת 10 סיביות",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להפוך את הרמה ב-1 במקום ב-0.",
+    "לשלוח ב-I²C את הסיביות מה-LSB.",
+    "לכתוב בית ראשון שאינו מתחיל ב-`11110` ואחריו שתי הסיביות העליונות של הכתובת."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "מהו הנתון בן 16 הסיביות (HEX)?",
+     "accept": [
+      "C3C2",
+      "0xC3C2"
+     ],
+     "normalize": "lower",
+     "explain": "Little Endian."
+    },
+    {
+     "type": "text",
+     "prompt": "כתבו את 8 רמות ה-NRZI של הבית הראשון ששולחים (רמה לפני הנתון: 1).",
+     "accept": [
+      "00101000"
+     ],
+     "normalize": "lower",
+     "explain": "הבית `C2`: `01000011` בסדר השליחה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "אחרי כמה אחדות רצופות מוסיפים 0?",
+     "answer": 6,
+     "tol": 0,
+     "explain": "bit stuffing."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה CRC מצורף לחבילת נתונים?",
+     "correctId": "a",
+     "explain": "USB מגן על נתונים ב-CRC16.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "CRC16"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "CRC5"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "CRC15"
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "מהו בית הכתובת הראשון ב-I²C לכתובת 222?",
+     "correctId": "a",
+     "explain": "`11110`, אחריו `00` וביט כתיבה 0.",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "11110000"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "11111000"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "11011110"
+      }
+     ]
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "contextId": "c3"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "parallel",
+   "points": 10,
+   "question": "הניחו שבאמצעות DOMAIN DECOMPOSITION המחשב מבצע במקביל 80% מתוכנית נתונה בעזרת מספר מעבדים, וכך זמן הביצוע של התוכנית הוא 40% מזמן הביצוע עם מעבד יחיד.\n- ציינו מה סוגו של המחשב, בהתאם ל-FLYNN TAXONOMY.\n- חשבו את מספר המעבדים שיש להוסיף כדי להוריד את זמן הביצוע ל-30% מזמן הביצוע עם מעבד יחיד (לפי חוק AMDAHL).",
+   "solution": "**FLYNN**: MIMD או SIMD.\n**AMDAHL**, $\\alpha = 0.2$:\n$(1-\\alpha)/p + \\alpha = 0.4 \\Rightarrow p = 4$\n$(1-\\alpha)/p_{new} + \\alpha = 0.3 \\Rightarrow p_{new} = 8$\nיש להוסיף **4** מעבדים.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "סוג המחשב: SIMD או MIMD",
+     "points": 2
+    },
+    {
+     "text": "מספר המעבדים ההתחלתי 4",
+     "points": 3
+    },
+    {
+     "text": "מספר המעבדים החדש 8",
+     "points": 3
+    },
+    {
+     "text": "להוסיף 4",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לענות 8 כששואלים כמה מעבדים להוסיף."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מהו החלק הסדרתי של התוכנית?",
+     "answer": 0.2,
+     "tol": 0,
+     "explain": "$1-0.8$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מעבדים יש במצב ההתחלתי?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "$0.8/p = 0.2$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מעבדים נדרשים ל-30%?",
+     "answer": 8,
+     "tol": 0,
+     "explain": "$0.8/p = 0.1$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מעבדים יש להוסיף?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "$8-4$."
+    }
+   ],
+   "stepsSource": "ai-verified"
+  }
+ ]
+}

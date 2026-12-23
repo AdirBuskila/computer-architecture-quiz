@@ -78,6 +78,7 @@ def split_code_fences(text):
 
 
 DISPLAY_RE = re.compile(r"\$\$(.+?)\$\$", re.S)
+CODE_RE = re.compile(r"`[^`\n]+`")
 INLINE_RE = re.compile(r"(?<![\$\\])\$([^$\n]+?)\$(?!\$)")
 
 
@@ -95,8 +96,11 @@ def extract_math(text, where):
     out = []
     for is_code, chunk in split_code_fences(text):
         if not is_code:
+            codes = []                                   # `lw $t0` is code: its $ never opens math
+            chunk = CODE_RE.sub(lambda m: codes.append(m.group(0)) or f"@@CODE{len(codes) - 1}@@", chunk)
             chunk = DISPLAY_RE.sub(lambda m: take(m.group(1), True), chunk)
             chunk = INLINE_RE.sub(lambda m: take(m.group(1), False), chunk)
+            chunk = re.sub(r"@@CODE(\d+)@@", lambda m: codes[int(m.group(1))], chunk)
         out.append(chunk)
     return "\n".join(out)
 

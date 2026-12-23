@@ -1,0 +1,568 @@
+{
+ "examCode": "SAMP-4",
+ "examLabel": "בוחן 10.4.2016",
+ "year": 2016,
+ "examDate": "10.4.2016",
+ "sourceFile": "SAMP-4 exam",
+ "solutionFile": "SAMP-4 solution",
+ "contexts": {},
+ "questions": [
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "error_codes",
+   "question": "הנח שנשלח נתון (בגודל BYTE) מסוג SIGNED INTEGER בעזרת קוד HAMMING, והתקבל ה-CODEWORD: `111101101111`.\n- מה הוא הנתון שנשלח (ב-HEXA)?\n- חשב את הערך הדצימלי שלו.",
+   "solution": "הפתרון הרשמי עם תיקון: הפתרון המקורי פותר מילה אחרת (`011111111110`) ולא את המילה שבשאלה.\nהעמדות שערכן 1: 1,2,3,4,6,7,9,10,11,12. ה-XOR שלהן (ה-syndrome) הוא 1, לכן השגיאה בעמדה 1 ($P_1$). המילה המתוקנת:\n```\n011101101111\n```\nעמדות הנתונים 3,5,6,7,9,10,11,12 הן $D_0..D_7$: `1,0,1,1,1,1,1,1`, כלומר בייט `11111101` $=$ `FD`. כמספר עם סימן (משלים ל-2): $-3$.\nהערה: לפי שקפי הקורס, עמדה 3 היא סיבית הנתונים הנמוכה (LSB). הפתרון המקורי קרא במילה שלו את עמדה 3 דווקא כ-MSB. בקריאה כזו הנתון כאן הוא `10111111` $=$ `BF`, כלומר $-65$.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "חישוב ה-syndrome",
+     "points": 6
+    },
+    {
+     "text": "תיקון עמדה 1",
+     "points": 4
+    },
+    {
+     "text": "חילוץ סיביות הנתונים",
+     "points": 5
+    },
+    {
+     "text": "`FD` ו-$-3$",
+     "points": 5
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לתקן את הסיביות ולשכוח להסיר את עמדות ה-parity 1, 2, 4, 8.",
+    "להתייחס ל-`FD` כמספר ללא סימן (253)."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה ערך ה-syndrome (בעשרוני)?",
+     "answer": 1,
+     "tol": 0,
+     "explain": "XOR של מספרי העמדות שבהן יש 1."
+    },
+    {
+     "type": "text",
+     "prompt": "מהי המילה המתוקנת (12 סיביות, עמדה 1 משמאל)?",
+     "accept": [
+      "011101101111"
+     ],
+     "normalize": "lower",
+     "explain": "הופכים את הסיבית בעמדה 1."
+    },
+    {
+     "type": "text",
+     "prompt": "מהו הנתון בהקסה (2 ספרות), כשה-LSB נמצא בעמדה 3?",
+     "accept": [
+      "FD"
+     ],
+     "normalize": "lower",
+     "explain": "`11111101`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ערכו העשרוני כמספר עם סימן (LSB בעמדה 3)?",
+     "answer": -3,
+     "tol": 0,
+     "explain": "$253-256=-3$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 20
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "memory_org",
+   "question": "במערכת מיקרו-מחשב עם מעבד PENTIUM (32 קווי כתובת, 64 קווי DATA) מחוברים שמונה רכיבי RAM, כל אחד 16 KBYTES, החל מכתובת `00000000H`.\nהנח שהמעבד מבצע הוראה שדורשת כתיבת נתון מסוג FLOATING POINT SINGLE PRECISION בכתובת `2016H`.\n- ציין איזה קווים BE (BANK ENABLE) יהיו פעילים.\n- הסבר האם יש בעיית alignment.",
+   "solution": "Single precision הוא 4 בתים: כתובות `2016, 2017, 2018, 2019`. הזיכרון ברוחב 8 בתים, ו-`2016` mod 8 = 6.\n- `2016, 2017`: קווים BE6 ו-BE7 (מילת 64 סיביות שמתחילה ב-`2010`).\n- `2018, 2019`: קווים BE0 ו-BE1 (מילה שמתחילה ב-`2018`).\n**יש בעיית alignment:** הנתון חוצה גבול של 8 בתים, ולכן נדרשות שתי גישות (שני bus cycles).",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "4 הבתים והכתובות",
+     "points": 2
+    },
+    {
+     "text": "BE6, BE7",
+     "points": 4
+    },
+    {
+     "text": "BE0, BE1",
+     "points": 4
+    },
+    {
+     "text": "בעיית יישור ושתי גישות",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להפעיל BE6 עד BE9: יש רק 8 קווי BE, והכתובות `2018` ו-`2019` שייכות למילה הבאה."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה השארית של `2016H` בחלוקה ב-8?",
+     "answer": 6,
+     "tol": 0,
+     "explain": "3 הסיביות הנמוכות: `110`."
+    },
+    {
+     "type": "choice",
+     "prompt": "אילו קווי BE פעילים (בשני המחזורים יחד)?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "BE6, BE7, BE0, BE1"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "BE0, BE1, BE2, BE3"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "BE4, BE5, BE6, BE7"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "BE6 בלבד"
+      }
+     ],
+     "correctId": "a",
+     "explain": "4 בתים מעמדה 6 וגולשים למילה הבאה."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה גישות לזיכרון נדרשות?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "הנתון חוצה גבול של 8 בתים."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "points": 12
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "cache",
+   "question": "הנח שלמערכת (32 קווי כתובת) יש CODE CACHE MEMORY בגודל 4 KB ובכל BLOCK של ה-CACHE יש 32 BYTES. שיטת המיפוי היא: 8 WAYs SET ASSOCIATIVE.\n- חשב את גודל ה-TAG.\n- ציין אילו ביטים נוספים יש צורך עבור ה-STATUS בכל BLOCK (הנח שימוש ב-LRU REPLACEMENT).",
+   "solution": "$4K/32=128$ בלוקים, $128/8=16$ sets.\n```\n| tag 23 | set 4 | byte 5 |\n```\n**TAG** $=32-4-5=23$ סיביות.\nביטים נוספים בכל בלוק: 3 סיביות LRU (8 דרגות) וסיבית Valid אחת. זהו cache של קוד, שרק נקרא, ולכן אין צורך ב-Dirty.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "128 בלוקים ו-16 sets",
+     "points": 4
+    },
+    {
+     "text": "TAG 23",
+     "points": 4
+    },
+    {
+     "text": "3 סיביות LRU",
+     "points": 3
+    },
+    {
+     "text": "Valid, בלי Dirty",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להוסיף סיבית Dirty ל-code cache."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה sets יש?",
+     "answer": 16,
+     "tol": 0,
+     "explain": "128 בלוקים חלקי 8."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות ב-TAG?",
+     "answer": 23,
+     "tol": 0,
+     "explain": "$32-4-5$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות LRU לכל בלוק?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "$\\log_2 8=3$."
+    },
+    {
+     "type": "choice",
+     "prompt": "האם נדרשת סיבית Dirty?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לא, כי ה-code cache רק נקרא"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כן, בכל cache"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כן, כי יש LRU"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "כן, כי המיפוי הוא 8-way"
+      }
+     ],
+     "correctId": "a",
+     "explain": "Dirty מסמנת בלוק שנכתב אליו."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "points": 13
+  },
+  {
+   "num": 3,
+   "kind": "algorithm",
+   "topic": "logic_circuits",
+   "question": "בעזרת רכיבים מסוג D FLIP FLOP ו-MUX בנה המעגל המבצע את הפעולות הבאות (כל פעולה ב-CLOCK אחד):\n```\nMicro operation        Output Y      S0  S1\nLoad A                 A             0   0\nROTATE right 1 bit     ROR Y 1bit    1   0\nROTATE right 2 bits    ROR Y 2bits   0   1\nROTATE right 3 bits    ROR Y 3bits   1   1\n```\n- כניסות: A (4 סיביות: `A3...A0`).\n- אותות בקרה: S1, S0.\n- התוצאה: Y (4 סיביות: `Y3...Y0`).\nדוגמה: עבור `A=1011`, אחרי LOAD: `Y=1011`. ב-CLOCK הבא, המצב של היציאות לפי מצב אותות בקרה:\n```\nMicro operation        Output Y   S0  S1\nLoad A                 1011       0   0\nROTATE right 1 bit     1101       1   0\nROTATE right 2 bits    1110       0   1\nROTATE right 3 bits    0111       1   1\n```",
+   "solution": "הפתרון הרשמי עם תיקון: בטבלת כניסות ה-MUX המקורית הכניסות לסיבוב אינן נכונות: בכניסה של `ROR 2` מופיע $Y_i$ עצמו, כלומר אין סיבוב, וזה שגוי בכל מספור של הסיביות. כניסות `ROR 1` ו-`ROR 3` שם מתאימות רק אם סיבית 0 היא השמאלית, ואילו כאן הסדר הוא `Y3...Y0`. הטבלה הנכונה:\n4 דלגלגי D (כניסה $D_i$, שעון משותף, יציאה $Y_i$) ו-4 MUX של 4 ל-1 עם קווי בחירה S1 S0. יציאת MUX $i$ מחוברת ל-$D_i$:\n```\nMUX    00 (load)  01 (ror1)  10 (ror2)  11 (ror3)\nmux0   A0         Y1         Y2         Y3\nmux1   A1         Y2         Y3         Y0\nmux2   A2         Y3         Y0         Y1\nmux3   A3         Y0         Y1         Y2\n```\nכלומר בסיבוב ימינה ב-$k$ מקומות: $D_i=Y_{(i+k)\\bmod 4}$. ערך הבחירה הוא $2S_1+S_0$.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "4 דלגלגי D עם שעון משותף",
+     "points": 4
+    },
+    {
+     "text": "4 MUX 4:1 עם S1 S0",
+     "points": 4
+    },
+    {
+     "text": "כניסות ה-load",
+     "points": 2
+    },
+    {
+     "text": "כניסות שלושת הסיבובים",
+     "points": 8
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לבלבל בין סיבוב ימינה לשמאלה: בימינה $D_i$ מקבל את $Y_{i+1}$.",
+    "להשתמש בהזזה במקום בסיבוב, ואז הסיבית היוצאת הולכת לאיבוד."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "למה מחוברת יציאת כל MUX?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לכניסת D של הדלגלג של אותה סיבית"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "לקו השעון"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "לקווי הבחירה"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "ישירות ל-$A_i$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "הערך נטען בדלגלג בפולס השעון."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה מחברים לכניסה `10` (ror2) של mux0?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$Y_2$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$Y_0$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$Y_1$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$Y_3$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "$D_0=Y_{0+2}$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה מחברים לכניסה `01` (ror1) של mux3?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$Y_0$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$Y_1$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$Y_2$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$A_3$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "$(3+1)\\bmod 4=0$."
+    },
+    {
+     "type": "text",
+     "prompt": "עבור `Y=1011` ובחירת ror1, מהו Y אחרי פולס שעון?",
+     "accept": [
+      "1101"
+     ],
+     "normalize": "lower",
+     "explain": "הסיבית הימנית עוברת לשמאל."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "points": 18
+  },
+  {
+   "num": 3,
+   "kind": "algorithm",
+   "topic": "logic_circuits",
+   "question": "מהו ההבדל בין אוגר הזזה רגיל למעגל שלך (העובד בשיטת BARREL SHIFTER)?",
+   "solution": "אוגר הזזה רגיל מזיז בסיבית אחת בכל פולס שעון, ולכן הזזה ב-$N$ סיביות דורשת $N$ פולסים. ב-Barrel Shifter כל כניסה מחוברת ב-MUX לכל מיקום אפשרי, ולכן הזזה (או סיבוב) ב-$N$ סיביות מתבצעת בפולס שעון אחד, לפי קווי הבחירה. המחיר: יותר חומרה.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "רגיל: סיבית אחת לשעון",
+     "points": 3
+    },
+    {
+     "text": "Barrel: N סיביות בשעון אחד",
+     "points": 3
+    },
+    {
+     "text": "בחירה דרך MUX",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לומר ש-barrel shifter מהיר בגלל שעון מהיר יותר: הוא פשוט עושה הכול בפולס אחד."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה פולסי שעון צריך אוגר הזזה רגיל לסיבוב ב-3 מקומות?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "מקום אחד בכל פולס."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה פולסים צריך ה-barrel shifter לאותה פעולה?",
+     "answer": 1,
+     "tol": 0,
+     "explain": "הבחירה ב-MUX נעשית ישירות."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "points": 7
+  },
+  {
+   "num": 4,
+   "kind": "code",
+   "topic": "basic_prog",
+   "question": "עבור המחשב הבסיסי (HARDWIRED) כתוב תוכנית בשפת מכונה או אסמבלי (לבחירתך) כדי להחליף את התוכן של תא בזיכרון (כתובת לבחירתך) בערך המוחלט שלו.\nהסבר את התוכנית שלך.",
+   "solution": "```asm\n        ORG 100\n        LDA NUM     / AC = the cell\n        SNA         / skip next if negative\n        HLT         / positive: nothing to change\n        CMA\n        INC         / two's complement\n        STA NUM\n        HLT\nNUM,    DEC -5\n        END\n```\n`LDA` טוענת את התא. `SNA` מדלגת על `HLT` רק אם המספר שלילי. אם הוא חיובי או 0 עוצרים, כי הערך כבר נכון. אם הוא שלילי, `CMA` ו-`INC` נותנים את המשלים ל-2 (הנגדי), ו-`STA` שומרת אותו באותו תא.\nהערה: עבור $-32768$ (`8000H`) אין ערך מוחלט ב-16 סיביות והתא נשאר ללא שינוי.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "טעינה ובדיקת סימן",
+     "points": 6
+    },
+    {
+     "text": "משלים ל-2",
+     "points": 6
+    },
+    {
+     "text": "שמירה ועצירה",
+     "points": 4
+    },
+    {
+     "text": "הסבר",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להשתמש ב-`CMA` בלי `INC`: זה משלים ל-1, והתוצאה קטנה באחד.",
+    "להפוך את כיוון הדילוג ואז להפוך מספרים חיוביים."
+   ],
+   "steps": [
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את ההוראה שבודקת את הסימן.",
+     "lines": [
+      "LDA NUM",
+      "___",
+      "HLT",
+      "CMA",
+      "INC",
+      "STA NUM",
+      "HLT"
+     ],
+     "blankIndex": 1,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "SNA"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "SPA"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "SZA"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "SZE"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`SNA` מדלגת כאשר $AC<0$.",
+     "code": true
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את ענף המספר השלילי.",
+     "lines": [
+      "LDA NUM",
+      "CMA",
+      "INC",
+      "STA NUM"
+     ],
+     "explain": "טוענים, הופכים, מקדמים ושומרים.",
+     "code": true
+    },
+    {
+     "type": "text",
+     "prompt": "מה יהיה בתא (4 ספרות הקסה) אם היה בו `FFFB`?",
+     "accept": [
+      "0005"
+     ],
+     "normalize": "lower",
+     "explain": "`FFFB` הוא $-5$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "points": 20
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "basic_control",
+   "question": "חשב את זמן הביצוע של התוכנית (מספר מחזורי שעון).",
+   "solution": "`LDA` = 6, `STA` = 5, הוראות אוגר = 4.\n- מספר חיובי או 0: `LDA, SNA, HLT` $=6+4+4=14$ מחזורים.\n- מספר שלילי: `LDA, SNA, CMA, INC, STA, HLT` $=6+4+4+4+5+4=27$ מחזורים.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זמני ההוראות",
+     "points": 3
+    },
+    {
+     "text": "מסלול חיובי 14",
+     "points": 3
+    },
+    {
+     "text": "מסלול שלילי 27",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לספור את ה-`HLT` שעליו מדלגים."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורים כאשר המספר חיובי?",
+     "answer": 14,
+     "tol": 0,
+     "explain": "$6+4+4$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורים כאשר המספר שלילי?",
+     "answer": 27,
+     "tol": 0,
+     "explain": "$6+4+4+4+5+4$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "points": 10
+  }
+ ]
+}

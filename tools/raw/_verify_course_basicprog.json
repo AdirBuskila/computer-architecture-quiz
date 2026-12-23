@@ -1,0 +1,145 @@
+{
+ "answers": {
+  "C01-Q1": {
+   "answer": 12
+  },
+  "C01-Q2": {
+   "answer": "b"
+  },
+  "C01-Q3": {
+   "answer": "922A"
+  },
+  "C01-Q4": {
+   "answer": "c"
+  },
+  "C01-Q5": {
+   "answer": "b"
+  },
+  "C02-Q1": {
+   "answer": "0003"
+  },
+  "C02-Q2": {
+   "answer": 1
+  },
+  "C02-Q3": {
+   "answer": "FFFB"
+  },
+  "C02-Q4": {
+   "answer": [
+    "LDA 201",
+    "CMA",
+    "INC",
+    "ADD 200",
+    "STA 202",
+    "HLT"
+   ]
+  },
+  "C02-Q5": {
+   "answer": "c"
+  },
+  "C02-Q6": {
+   "answer": -7
+  },
+  "C03-Q1": {
+   "answer": "b"
+  },
+  "C03-Q2": {
+   "answer": "107"
+  },
+  "C03-Q3": {
+   "answer": "b"
+  },
+  "C03-Q4": {
+   "answer": [
+    "LDA 300",
+    "SNA",
+    "HLT",
+    "CMA",
+    "INC",
+    "STA 300",
+    "HLT"
+   ]
+  },
+  "C03-Q5": {
+   "answer": "c"
+  },
+  "C04-Q1": {
+   "answer": "8003"
+  },
+  "C04-Q2": {
+   "answer": "0002"
+  },
+  "C04-Q3": {
+   "answer": "c"
+  },
+  "C04-Q4": {
+   "answer": "a"
+  },
+  "C04-Q5": {
+   "answer": "b"
+  },
+  "C04-Q6": {
+   "answer": "8000"
+  },
+  "C05-Q1": {
+   "answer": 10
+  },
+  "C05-Q2": {
+   "answer": "FFF6"
+  },
+  "C05-Q3": {
+   "answer": "c"
+  },
+  "C05-Q4": {
+   "answer": "b"
+  },
+  "C05-Q5": {
+   "answer": [
+    "LOOP, LDA PTR I",
+    "CMA",
+    "INC",
+    "STA PTR I",
+    "ISZ PTR",
+    "ISZ CNT",
+    "BUN LOOP",
+    "HLT"
+   ]
+  },
+  "C06-Q1": {
+   "answer": 21
+  },
+  "C06-Q2": {
+   "answer": "d"
+  },
+  "C06-Q3": {
+   "answer": 39
+  },
+  "C06-Q4": {
+   "answer": 36
+  },
+  "C06-Q5": {
+   "answer": 375
+  },
+  "C06-Q6": {
+   "answer": "c"
+  },
+  "C07-Q1": {
+   "answer": "b"
+  },
+  "C07-Q2": {
+   "answer": "c"
+  },
+  "C07-Q3": {
+   "answer": "c"
+  },
+  "C07-Q4": {
+   "answer": 4
+  },
+  "C07-Q5": {
+   "answer": 2
+  },
+  "C07-Q6": {
+   "answer": "b"
+  }
+ }
+}

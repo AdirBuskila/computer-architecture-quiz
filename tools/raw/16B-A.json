@@ -1,0 +1,732 @@
+{
+ "examCode": "16B-A",
+ "examLabel": "2016 סמסטר ב' מועד א'",
+ "year": 2016,
+ "examDate": "1.7.2016",
+ "sourceFile": "16B-A exam",
+ "solutionFile": "none",
+ "contexts": {
+  "c1": {
+   "kind": "text",
+   "title": "שאלה 4 - נתוני ה-Cache",
+   "text": "למיקרו-מעבד בעל 32 סיביות כתובת יש Data Cache בגודל 0.5KB, עם בלוקים בגודל 16 בתים. ה-Cache מסוג Four Ways Set Associative עם LRU Replacement, ושיטת הכתיבה: Write Back."
+  },
+  "c3": {
+   "kind": "code",
+   "title": "הלולאה משאלה 4",
+   "code": "void main()\n{\nint a[25];   // start address in memory: 00004dd0\nint b[25];   // start address in memory: 00004e50\nint i, j, suma, sumb, sumab[25], difab[25];\n...\nfor (i=0; i<25; i=i+2)\n{\n    suma += a[i];\n    sumb += b[i];\n    sumab[i] = suma + sumb;\n    difab[i] = sumb - suma;\n}\n}"
+  },
+  "c2": {
+   "kind": "code",
+   "title": "שאלה 4 - Cache 0.5KB, בלוק 16, 4-way, LRU, Write Back. תוכן הזיכרון",
+   "code": "Address  Data (bytes +0 ... +F)\n4da0     4e 47 0d 0a 00 20 56 61 6c 75 65 20 3d 20 00 20\n4db0     57 72 6f 6e 67 21 21 21 43 68 6f 6f 73 65 20 66\n4dc0     72 6f 6d 20 74 68 65 20 4d 45 4e 55 0d 0a 00 20\n4dd0     47 53 4d 20 4d 4f 44 45 4d 3a 0d 0a 00 20 31 2e\n4de0     20 47 53 4d 20 4d 4f 44 45 4d 20 3a 20 41 44 44\n4df0     20 54 45 4c 45 50 48 4f 4e 45 20 4e 55 4d 42 45\n4e00     52 0d 0a 00 20 32 2e 20 47 53 4d 20 4d 4f 44 45\n4e10     4d 20 3a 20 44 45 4c 45 54 45 20 54 45 4c 45 50\n4e20     48 4f 4e 45 20 4e 55 4d 42 45 52 20 46 52 4f 4d\n4e30     20 4c 49 53 54 0d 0a 00 20 33 2e 20 47 53 4d 20\n4e40     4d 4f 44 45 4d 20 3a 20 47 45 54 20 50 48 4f 4e\n4e50     45 20 4c 49 53 54 0d 0a 00 20 34 2e 20 47 53 4d\n4e60     20 4d 4f 44 45 4d 20 3a 20 44 45 4c 45 54 45 20\n4e70     41 4c 4c 20 4c 49 53 54 0d 0a 00 54 79 70 65 20\n4e80     61 20 74 65 6c 65 70 68 6f 6e 65 20 6e 75 6d 62\n4e90     65 72 20 26 20 70 72 65 73 73 20 3c 45 4e 54 45"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "number_rep",
+   "points": 5,
+   "question": "מה יהיה הייצוג בזיכרון (בבינארי) עבור המשתנה `x` שהוגדר: `int x = -5; // signed word` ?",
+   "solution": "Word הוא 16 ביט, וערכים שליליים מיוצגים במשלים ל-2:\n```\n 5 = 0000 0000 0000 0101\n~5 = 1111 1111 1111 1010\n-5 = 1111 1111 1111 1011  = FFFBh\n```\nבזיכרון Little Endian הבית הנמוך `FBh` (`11111011`) נמצא בכתובת הנמוכה, ו-`FFh` בכתובת שאחריה.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "היפוך והוספת 1",
+     "points": 3
+    },
+    {
+     "text": "16 ביט מלאים `FFFB`",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לכתוב ייצוג של סימן וגודל (ביט סימן ואז 5).",
+    "לענות ב-8 ביטים בלבד."
+   ],
+   "steps": [
+    {
+     "type": "text",
+     "prompt": "כתבו את `-5` כ-Word ב-4 ספרות הקס.",
+     "accept": [
+      "FFFB",
+      "0xFFFB",
+      "FFFBh"
+     ],
+     "normalize": "lower",
+     "explain": "היפוך `0005` ועוד 1."
+    },
+    {
+     "type": "text",
+     "prompt": "איזה בית (2 ספרות הקס) נשמר בכתובת הנמוכה (Little Endian)?",
+     "accept": [
+      "FB",
+      "0xFB",
+      "FBh"
+     ],
+     "normalize": "lower",
+     "explain": "הבית הפחות משמעותי."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 20,
+   "question": "הניחו שיש לשדר את הקוד הבינארי עבור המשתנה `x` (16 סיביות) מסעיף א'.\n- כתבו את סדרת הסיביות (Code Word) לשידור בקוד Hamming.\n- כתבו את סדרת הסיביות שיש לשלוח בתקשורת RS232 עם פרמטרי התקשורת: Parity זוגי, 2 סיביות Stop, 8 סיביות Data. חשבו את זמן השידור כאשר קצב השידור הוא 38.4 KBaud.\n- כתבו את סדרת הסיביות שיש לשלוח ב-USB. הערה: המצב ההתחלתי של המוצא הוא '1'.",
+   "solution": "`x = FFFBh`.\n**Hamming:** 16 סיביות נתונים דורשות 5 סיביות Parity (זוגי), בסך הכל 21. `D0` (ה-LSB) במקום 3, וסיביות ה-Parity במקומות 1, 2, 4, 8, 16. המילה כתובה ממקום 1:\n```\nposition: 1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21\nbit:      0  0  1  0  1  0  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1\n```\n**RS232:** שתי מסגרות, קודם הבית הנמוך `FBh`, בכל בית ה-LSB ראשון:\n```\n       start  data      parity  stop\nFBh:   0      11011111  1       11\nFFh:   0      11111111  0       11\n```\nבסך הכל $2\\cdot 12=24$ סיביות. הזמן: $24/38400=625$ מיקרו-שניות.\n**USB:** אחרי שישה '1' רצופים מוסיפים 0 (stuffing), כאן פעמיים, ואז NRZI ממצב 1:\n```\ndata:    11011111 11111111\nstuffed: 110111111011111101\nNRZI:    110000000111111100\n```",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "Hamming: 5 סיביות Parity במקומות הנכונים",
+     "points": 7
+    },
+    {
+     "text": "שתי מסגרות RS232",
+     "points": 5
+    },
+    {
+     "text": "זמן שידור 625 מיקרו-שניות",
+     "points": 3
+    },
+    {
+     "text": "stuffing ו-NRZI",
+     "points": 5
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשלוח MSB ראשון.",
+    "לשכוח את ה-stuffed bits לפני ה-NRZI.",
+    "לחשב את הזמן לפי 16 סיביות הנתונים בלבד."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות Parity נדרשות ב-Hamming ל-16 סיביות נתונים?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "$2^5\\ge 16+5+1$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיביות משודרות בסך הכל ב-RS232?",
+     "answer": 24,
+     "tol": 0,
+     "explain": "$2\\cdot(1+8+1+2)$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו זמן השידור במיקרו-שניות?",
+     "answer": 625,
+     "tol": 0,
+     "explain": "$24/38400$ שניות."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה stuffed bits מתווספים בשידור ה-USB?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "יש שני רצפים מלאים של שישה 1."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "io_interrupts",
+   "points": 10,
+   "question": "הסבירו בקצרה את תהליך הטיפול בפסיקה במחשב. התייחסו ל:\n- כיצד מאפשרים קבלת הפסיקה\n- כיצד נקבעת סדר העדיפויות בין הפסיקות\n- תפקידו של המחסנית בטיפול בפסיקה\nהערה: ניתן להתייחס למחשב כלשהו לבחירתך.",
+   "solution": "**התהליך:** ההתקן מדליק דגל בקשה; בסוף ההוראה הנוכחית המעבד בודק אותו, שומר את כתובת החזרה, חוסם פסיקות, קופץ לשגרת הטיפול, ובסופה חוזר לתוכנית.\n- **אפשור:** דגל אפשור כללי (`IEN`, במחשב הבסיסי הפקודות `ION`/`IOF`), ולעיתים גם מסכה לכל התקן. פסיקה מסוג Non-Maskable אי אפשר לחסום.\n- **עדיפויות:** בתוכנה - סדר הבדיקה של הדגלים (Polling); בחומרה - שרשור Daisy Chain (הקרוב למעבד קודם) או Priority Encoder / בקר פסיקות.\n- **מחסנית:** שומרים בה את ה-`PC`, הדגלים והאוגרים, ומשחזרים אותם בחזרה. בגלל סדר ה-LIFO אפשר לקנן פסיקות.\nהערה: במחשב הבסיסי אין מחסנית; כתובת החזרה נשמרת ב-`M[0]` והביצוע עובר לכתובת 1.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "אפשור פסיקות",
+     "points": 3
+    },
+    {
+     "text": "עדיפויות בתוכנה או בחומרה",
+     "points": 3
+    },
+    {
+     "text": "תפקיד המחסנית",
+     "points": 4
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחשוב שהפסיקה נענית באמצע הוראה.",
+    "לשכוח לשמור את הדגלים, לא רק את ה-`PC`."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה מאפשר או חוסם פסיקות שניתנות למיסוך?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "דגל אפשור (IEN) ומסכה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "ה-Stack Pointer"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "דגל ה-Carry"
+      }
+     ],
+     "correctId": "a",
+     "explain": "במחשב הבסיסי `ION`/`IOF` שולטות ב-`IEN`."
+    },
+    {
+     "type": "choice",
+     "prompt": "איך נקבעת עדיפות ב-Daisy Chain?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לפי המיקום בשרשרת: הקרוב למעבד קודם"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "לפי זמן הביצוע של השגרה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "לפי גודל הנתון"
+      }
+     ],
+     "correctId": "a",
+     "explain": "אות האישור עובר מהתקן להתקן."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את שלבי הטיפול בפסיקה.",
+     "lines": [
+      "בסוף ההוראה הנוכחית המעבד מזהה בקשה מאופשרת",
+      "שמירת כתובת החזרה וחסימת פסיקות",
+      "ביצוע שגרת הטיפול",
+      "שחזור וחזרה לתוכנית"
+     ],
+     "explain": "זה סדר התהליך."
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 3,
+   "kind": "code",
+   "topic": "basic_prog",
+   "points": 12,
+   "question": "יש לכתוב קטע תוכנית לביצוע **הזזה** של נתון מהזיכרון.\nעבור **המחשב הבסיסי (Hardwired)** התוכנית כוללת:\n- קריאת הנתון מהזיכרון\n- הזזה **אריתמטית** (ביט אחד) ימינה\n- כתיבת התוצאה בזיכרון במקום הנתון המקורי\nהניחו: `PC = 22CH`, כתובת הנתון בזיכרון: `300H`.",
+   "solution": "בהזזה אריתמטית ימינה ביט הסימן נשמר. `CIR` מכניסה את `E` לביט 15, לכן קודם דואגים ש-`E` יהיה שווה לסימן.\n```asm\n      ORG 22C\n      LDA 300      / 22C  2300  AC = M[300]\n      CLE          / 22D  7400  E = 0\n      SPA          / 22E  7010  skip if AC >= 0\n      CME          / 22F  7100  negative: E = 1\n      CIR          / 230  7080  E -> AC(15)\n      STA 300      / 231  3300  M[300] = AC\n```\nדוגמה: `FFF9h` ($-7$) הופך ל-`FFFCh` ($-4$), ו-`0006h` הופך ל-`0003h`.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "טעינה ושמירה בכתובת `300`",
+     "points": 3
+    },
+    {
+     "text": "הכנת `E` לפי הסימן",
+     "points": 6
+    },
+    {
+     "text": "`CIR`",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`CIR` בלי להכין את `E`: נכנס ל-`AC(15)` ערך ישן.",
+    "להפוך את כיוון הדילוג: `SPA` מדלגת כשהמספר חיובי."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה צריך להיות ב-`E` לפני `CIR`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "ביט הסימן של הנתון"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "תמיד 0"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "תמיד 1"
+      }
+     ],
+     "correctId": "a",
+     "explain": "כך הסימן נשמר."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את התוכנית (ה-`CLE` כבר בוצע).",
+     "lines": [
+      "LDA 300",
+      "SPA",
+      "CME",
+      "CIR",
+      "STA 300"
+     ],
+     "explain": "טעינה, בדיקת סימן, תיקון `E` לשלילי, הזזה ושמירה.",
+     "code": true
+    },
+    {
+     "type": "text",
+     "prompt": "מה יהיה בתא `300` (4 ספרות הקס) אם היה בו `FFF9`?",
+     "accept": [
+      "FFFC",
+      "0xFFFC",
+      "FFFCh"
+     ],
+     "normalize": "lower",
+     "explain": "$-7$ בהזזה אריתמטית הוא $-4$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 3,
+   "kind": "code",
+   "topic": "microprog",
+   "points": 13,
+   "question": "עבור המחשב מסוג **Micro Programmed** התוכנית כוללת:\n- קריאת הנתון מהזיכרון\n- הזזה **לוגית** (ביט אחד) שמאלה (במקרה שהנתון הוא חיובי) או ימינה (במקרה שהנתון הוא שלילי)\n- כתיבת התוצאה בזיכרון במקום הנתון המקורי\nהערה: הוספת הוראה בשם `MYSH` עם `OPCODE = 1110`.",
+   "solution": "כתובת ההתחלה של השגרה: `0 1110 00` = $14\\cdot 4=56$. לכל קוד פעולה 4 מילים, לכן ממשיכים בכתובת פנויה (80).\n```\n        ORG 56\nMYSH:   NOP     I   CALL  INDRCT\n        READ    U   JMP   NEXT\n        DRTAC   U   JMP   NEXT\n        NOP     U   JMP   CHECK\n\n        ORG 80\nCHECK:  NOP     S   JMP   NEG\n        SHL     U   JMP   STORE\nNEG:    SHR     U   JMP   NEXT\nSTORE:  ACTDR   U   JMP   NEXT\n        WRITE   U   JMP   FETCH\n```\n`DRTAC` הכרחי: תנאי `S` וההזזות פועלים על `AC`. ה-`AR` לא משתנה, ולכן `WRITE` כותב לכתובת המקורית.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "כתובת 56 ו-`INDRCT`",
+     "points": 3
+    },
+    {
+     "text": "קריאה והעברה ל-`AC`",
+     "points": 3
+    },
+    {
+     "text": "הסתעפות על `S` והזזה נכונה",
+     "points": 4
+    },
+    {
+     "text": "כתיבה וחזרה ל-`FETCH`",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לבדוק את `S` לפני ש-`AC` קיבל את הנתון.",
+    "לשכוח `ACTDR` לפני `WRITE`."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "באיזו כתובת בזיכרון הבקרה מתחילה `MYSH` (במספר עשרוני)?",
+     "answer": 56,
+     "tol": 0,
+     "explain": "`0` + `1110` + `00`."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזו מיקרו-פעולה מעבירה את הנתון שנקרא אל `AC`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "DRTAC"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "ACTDR"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "DRTAR"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`AC <- DR`."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את תחילת השגרה.",
+     "lines": [
+      "NOP     I   CALL INDRCT",
+      "READ    U   JMP NEXT",
+      "DRTAC   U   JMP NEXT"
+     ],
+     "explain": "כתובת אפקטיבית, קריאה, העברה ל-`AC`.",
+     "code": true
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 5,
+   "question": "חשבו את גודל ה-TAG.",
+   "solution": "$512/16=32$ בלוקים, ו-$32/4=8$ סטים.\nהיסט: $\\log_2 16=4$ ביט. אינדקס: $\\log_2 8=3$ ביט.\n$$TAG=32-3-4=25$$",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "מספר הבלוקים והסטים",
+     "points": 2
+    },
+    {
+     "text": "היסט ואינדקס",
+     "points": 2
+    },
+    {
+     "text": "TAG של 25 ביט",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקחת אינדקס לפי מספר הבלוקים (5 ביט) ולא לפי מספר הסטים."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה סטים יש?",
+     "answer": 8,
+     "tol": 0,
+     "explain": "$32/4$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה ביטים יש ב-TAG?",
+     "answer": 25,
+     "tol": 0,
+     "explain": "$32-3-4$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c1"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 5,
+   "question": "ציינו את הביטים הנוספים (Status Bit) שיהיו ב-Cache.",
+   "solution": "לכל בלוק, מלבד ה-TAG והנתונים:\n- **Valid** (ביט אחד): האם הבלוק מכיל מידע תקף.\n- **Dirty** (ביט אחד): כי השיטה היא Write Back - האם הבלוק שונה וצריך לכתוב אותו לזיכרון כשמפנים אותו.\n- **LRU** (2 ביט): דירוג 0 עד 3 בין ארבעת הבלוקים בסט, 0 הוא האחרון שניגשו אליו.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "Valid",
+     "points": 1
+    },
+    {
+     "text": "Dirty בגלל Write Back",
+     "points": 2
+    },
+    {
+     "text": "מונה LRU של 2 ביט",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להשמיט את Dirty ב-Write Back."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזה ביט נדרש בגלל Write Back?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "Dirty"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "Valid"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "Parity"
+      }
+     ],
+     "correctId": "a",
+     "explain": "מסמן שהבלוק שונה ביחס לזיכרון."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה ביטים של LRU נדרשים לכל בלוק ב-4-way?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "4 דרגות."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c1"
+  },
+  {
+   "num": 4,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 15,
+   "question": "הניחו שהמחשב צריך לבצע את קטע התוכנית:\n```c\nvoid main()\n{\nint a[25];   // start address in memory: 00004dd0\nint b[25];   // start address in memory: 00004e50\nint i, j, suma, sumb, sumab[25], difab[25];\n...\nfor (i=0; i<25; i=i+2)\n{\n    suma += a[i];\n    sumb += b[i];\n    sumab[i] = suma + sumb;\n    difab[i] = sumb - suma;\n}\n}\n```\nנתון תוכן הזיכרון מכתובת `00004da0` עד `00004e9F`. מה יהיה תוכן ה-Cache וה-Hit Rate כאשר `i=6`?\nהערה: יש להתייחס רק לאחסון/שימוש של `a`, `b` - ווקטורים עם נתונים מסוג word.",
+   "solution": "word הוא 16 ביט (כמו בשאלה 1), ולכן כל איבר 2 בתים ובבלוק של 16 בתים יש 8 איברים.\nעד סוף האיטרציה `i=6` יש 8 גישות: `a[0], b[0], a[2], b[2], a[4], b[4], a[6], b[6]`. כולן בתוך `4dd0`-`4ddf` ו-`4e50`-`4e5f`.\n`4dd0` ו-`4e50` שניהם בסט 5 (`4DDh mod 8 = 5`, `4E5h mod 8 = 5`), ולכן נכנסים לבלוקים 20 ו-21 ללא פינוי.\n```\nset  block  valid  dirty  LRU  TAG   data\n5    20     1      0      1    9Bh   47 53 4d 20 4d 4f 44 45 4d 3a 0d 0a 00 20 31 2e\n5    21     1      0      0    9Ch   45 20 4c 49 53 54 0d 0a 00 20 34 2e 20 47 53 4d\n```\nשאר הבלוקים ריקים. יש 2 החטאות (`a[0]`, `b[0]`) ו-6 פגיעות:\n$$Hit\\ Rate=\\frac{6}{8}=75\\%$$\nהערה: בהנחה ש-`int` הוא 32 ביט היו 4 בלוקים ו-50%; כאן הלכנו לפי ההגדרה word בשאלה.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי 8 הגישות",
+     "points": 3
+    },
+    {
+     "text": "מיפוי לסט 5 ובלוקים 20, 21",
+     "points": 5
+    },
+    {
+     "text": "תוכן, TAG וביטי סטטוס",
+     "points": 4
+    },
+    {
+     "text": "Hit Rate 75%",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לספור את `i` בקפיצות של 1 למרות `i=i+2`.",
+    "להניח ש-`a` ו-`b` מפנים זה את זה: ב-4-way יש להם מקום באותו סט."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה גישות ל-`a` ול-`b` יש עד סוף האיטרציה `i=6`?",
+     "answer": 8,
+     "tol": 0,
+     "explain": "4 איטרציות, 2 גישות בכל אחת."
+    },
+    {
+     "type": "numeric",
+     "prompt": "לאיזה סט ממופים `4dd0` ו-`4e50`?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "`4DDh mod 8` ו-`4E5h mod 8`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה החטאות יש?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "בלוק אחד לכל וקטור."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו ה-Hit Rate באחוזים?",
+     "answer": 75,
+     "tol": 0,
+     "explain": "$6/8$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג",
+   "contextId": "c2"
+  },
+  {
+   "num": 5,
+   "kind": "computation",
+   "topic": "parallel",
+   "points": 7,
+   "question": "הניחו ש-75% מהתוכנית ניתן לבצע במקביל בעזרת 5 מעבדים.\n- חשבו את ה-SPEED UP (לעומת העבודה עם מעבד יחיד).\n- הסבירו האם החישוב הוא לפי החוק של Amdahl או לפי החוק של Gustafson.",
+   "solution": "$$S=\\frac{1}{0.25+0.75/5}=\\frac{1}{0.4}=2.5$$\nזה חוק **Amdahl**: התוכנית (כמות העבודה) קבועה, ושואלים בכמה מתקצר זמנה. Gustafson מניח שהבעיה גדלה עם מספר המעבדים (זמן קבוע), ושם היה מתקבל $0.25+0.75\\cdot 5=4$.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "נוסחת Amdahl",
+     "points": 3
+    },
+    {
+     "text": "$S=2.5$",
+     "points": 2
+    },
+    {
+     "text": "נימוק: עבודה קבועה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להציב $S=5$ כאילו כל התוכנית מקבילית."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מהו ה-Speed Up?",
+     "answer": 2.5,
+     "tol": 0.001,
+     "explain": "$1/0.4$."
+    },
+    {
+     "type": "choice",
+     "prompt": "למה זה Amdahl?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כי גודל התוכנית קבוע ובודקים את קיצור הזמן"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כי גודל הבעיה גדל עם מספר המעבדים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כי יש תלות בין ההוראות"
+      }
+     ],
+     "correctId": "a",
+     "explain": "Gustafson מניח הגדלה של הבעיה."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 5,
+   "kind": "computation",
+   "topic": "pipeline",
+   "points": 8,
+   "question": "הניחו שלמעבד יש Instruction Pipeline עם 5 שלבים.\n- חשבו את הזמן הדרוש לביצוע של 15 הוראות לא תלויות אחת בשנייה. הניחו שזמן ביצוע של כל הוראה (בלי pipeline) הוא `x`.\n- הסבירו האם יש הבדל בחישוב עבור pipeline מסוג \"Perfect Balanced\" לעומת \"Not Balanced\".\n- הסבירו האם בביצוע הלולאה משאלה 4 יש השהיה ולמה.",
+   "solution": "מספר מחזורי השלב: $5+(15-1)=19$.\n- **Perfect Balanced:** כל שלב $x/5$, ולכן $T=19x/5=3.8x$ (לעומת $15x$ בלי pipeline).\n- **Not Balanced:** מחזור השעון נקבע לפי השלב האיטי ביותר $t_{max}>x/5$, ולכן $T=19\\cdot t_{max}>3.8x$.\n- **הלולאה משאלה 4:** כן, יש השהיות:\n  - תלות נתונים (RAW): `suma += a[i]` צריך את הנתון שנטען מהזיכרון, ו-`sumab[i]`, `difab[i]` צריכים את `suma` ו-`sumb` שזה עתה חושבו.\n  - תלות בקרה: ההסתעפות בסוף הלולאה.\n  - בנוסף, החטאה ב-Cache עוצרת את ה-pipeline עד שהבלוק נטען.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "19 מחזורים ו-$3.8x$",
+     "points": 3
+    },
+    {
+     "text": "Not Balanced לפי השלב האיטי",
+     "points": 2
+    },
+    {
+     "text": "השהיות בלולאה והסיבה",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחשב $15x/5=3x$ ולשכוח את מילוי ה-pipeline."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה מחזורי שלב נדרשים?",
+     "answer": 19,
+     "tol": 0,
+     "explain": "$5+14$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "ב-pipeline מאוזן, הזמן הוא כמה כפול `x`?",
+     "answer": 3.8,
+     "tol": 0.001,
+     "explain": "$19/5$."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה קובע את מחזור השעון ב-pipeline לא מאוזן?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "השלב האיטי ביותר"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "ממוצע זמני השלבים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "השלב המהיר ביותר"
+      }
+     ],
+     "correctId": "a",
+     "explain": "כל השלבים מתקדמים יחד."
+    },
+    {
+     "type": "choice",
+     "prompt": "מדוע יש השהיה בלולאה?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "תלויות נתונים והסתעפות"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כי כל ההוראות בלתי תלויות"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כי מספר האיטרציות אי-זוגי"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`sumab` ו-`difab` תלויים בתוצאות שזה עתה חושבו."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c3"
+  }
+ ]
+}

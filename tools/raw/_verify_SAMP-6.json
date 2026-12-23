@@ -1,0 +1,84 @@
+{
+ "examCode": "SAMP-6",
+ "answers": {
+  "1": {
+   "answer": "1001110",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "wrong pitfall (word is a palindrome); prompt names direction",
+   "fixed": "wrong pitfall (word is a palindrome); prompt names direction"
+  },
+  "2": {
+   "answer": "tag 23; dirty only data cache write back",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3": {
+   "answer": "Cin=S0; input2 1,0,0,1",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "step prompt names the select order",
+   "fixed": "step prompt names the select order"
+  },
+  "4a": {
+   "answer": "ADD I, SNA, CMA, INC, STA, OUT",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "overflow remark added",
+   "fixed": "overflow remark added"
+  },
+  "4b": {
+   "answer": "AC=5000=20480 PC=242 IR=F400 AR=400 DR=7000 OUTR=00",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "4c": {
+   "answer": "27",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  }
+ }
+}

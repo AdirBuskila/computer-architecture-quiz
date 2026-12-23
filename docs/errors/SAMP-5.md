@@ -1,0 +1,2 @@
+- Q1: official solves `11001110011` (syndrome 6); the question's word is `10011111001` -> syndrome 2, data D6..D0 = 1001110. Proof: tools/verify/SAMP-5/check.py.
+- Q4a/b: official upper word / final AC = 8689; correct 868E (0x5348 + 0x3346). Full result 868E A690.

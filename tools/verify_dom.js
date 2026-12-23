@@ -12,6 +12,8 @@
 //        item type, summary, bank jump, blocked storage) for every needHelp course
 //  (b) DEMO-A checks, only when the template's demo data (exam DEMO-A / course DEMO) is built:
 //      every demo question right/wrong, progress counts, identical-line order step, the 2-level demo course.
+//  (c) the simulators (sim.js), on a small stub bank, so it runs before the real bank is built:
+//      node tools/verify_dom.js --only=sim
 // Env: APP_ROOT=<app folder> (default: the folder above tools/).
 // Build the demo first:  py tools/gen/gen_DEMO-A.py && py tools/build_questions.py
 const fs = require("fs"), path = require("path");
@@ -42,7 +44,9 @@ function boot(opts = {}) {
   }
   const scripts = [...window.document.querySelectorAll("script[src]")]
     .map(s => s.getAttribute("src")).filter(s => !/^(https?:)?\/\//.test(s)).map(s => s.split("?")[0]);
+  if (opts.bank) window.OPEN_BANK = JSON.parse(JSON.stringify(opts.bank));
   for (const f of scripts) {
+    if (opts.bank && ["questions.js", "learn.js", "courses.js"].includes(f)) continue;   // stub bank: the built data files are not needed
     if (f === "learn.js" && !fs.existsSync(path.join(ROOT, f))) continue;   // no briefs built yet
     try { window.eval(fs.readFileSync(path.join(ROOT, f), "utf8")); }
     catch (e) { errors.push(`eval ${f}: ${e.message}`); }
@@ -62,6 +66,89 @@ function boot(opts = {}) {
   };
   return A;
 }
+
+/* S. simulators (sim.js): own stub bank, independent of the built one. The logic itself: tools/verify/sim_parity.js */
+async function simSection() {
+  console.log("S. simulators");
+  const LOOPSRC = "ORG 100\nLDA A\nINC\nSTA A\nHLT\nA, DEC 6";
+  const Q = (num, topic, extra) => Object.assign({ id: `STUB-Q${num}`, examCode: "STUB", examLabel: "stub", num, topic, kind: "computation", question: "שאלה", questionHtml: "שאלה", solution: "פתרון", solutionHtml: "פתרון", official: false, solutionSource: "solved" }, extra);
+  const bank = { meta: { course: { storePrefix: CFG.storePrefix, title: CFG.titleHe, accent: CFG.accent, accent2: CFG.accent2 }, topics: CFG.topics.map(([key, label]) => ({ key, label })), exams: [{ examCode: "STUB" }] }, contexts: {},
+    questions: [Q(1, "basic_prog", { solution: "```\n" + LOOPSRC + "\n```" }), Q(2, "cache"), Q(3, "pipeline"), Q(4, "parallel"),
+      Q(5, "cache", { kind: "mcq", options: [{ id: "a", value: "1" }, { id: "b", value: "2" }], correctId: "a" }), Q(6, "cache")] };
+  // eval keeps app.js functions local; in a browser quit() is global and navurl.js calls it on back-to-home
+  const start = opts => { const A = boot(Object.assign({ bank }, opts)); A.window.quit = A.window.CC_APP.quit; return A; };
+  const kind = A => A.$("#simHost").dataset.kind, scr = A => A.$(".screen:not(.hidden)").id, search = A => A.window.location.search;
+  const act = (A, a) => A.click(A.$(`#simHost [data-act="${a}"]`)), f = (A, n) => A.$(`#simHost [data-f="${n}"]`);
+  const tick = () => new Promise(r => setTimeout(r, 30));
+  const stats = A => A.$$("#simHost .sim-stat").map(x => x.querySelector("b").textContent);
+  const nav = async (A, d) => { A.window.history[d](); await tick(); };
+  const topic = (A, t) => { A.click(A.$(`.topic-btn[data-topic="${t}"]`)); A.click(A.$("#startBtn")); };
+
+  const A = start(); await tick();
+  A.click(A.$("#simEntry")); await tick();
+  assert(scr(A) === "screen-sim" && kind(A) === "basic" && search(A) === "?sim=basic", "header button opens the simulators, URL " + search(A));
+  act(A, "run");
+  assert(/HLT/.test(A.$(".sim-msg.ok").textContent) && stats(A)[0] === "0004", "basic: the |a-b| preset runs to HLT, AC = 4");
+  assert(A.$$("#simHost .tall tbody tr").length === 9 && A.$("#simHost .sim-t").textContent.includes("(C)"), "basic: trace rows and the changed cell are listed");
+  act(A, "reset"); act(A, "step"); act(A, "step");
+  assert(A.$$("#simHost .tall tbody tr").length === 2 && stats(A)[4] === "10", "basic: reset, then two steps = 10 clocks");
+  A.input(f(A, "src"), "ORG 100\nLDA NOPE"); act(A, "run");
+  assert(/שורה 2/.test(A.$("#simHost .sim-err").textContent), "basic: an assembler error names its line");
+  A.input(f(A, "src"), "ORG 100\nX, BUN X"); A.input(f(A, "data"), ""); act(A, "run");
+  assert(/לולאה אינסופית/.test(A.$("#simHost .sim-msg.bad").textContent), "basic: the infinite-loop guard speaks up");
+  A.input(f(A, "src"), "<img src=x onerror=1>"); act(A, "run");
+  assert(!A.$("#simHost img"), "basic: typed markup is escaped");
+  A.click(A.$('#simHost [data-tab="cache"]')); await tick();
+  assert(search(A) === "?sim=cache" && stats(A).slice(0, 3).join() === "95.89%,70,3", "cache: tab switch updates the URL; the 26A-A Q3b loop gives 70 hits, 3 misses");
+  assert(A.$$(".sim-split b").map(b => b.textContent).join() === "24,4,4", "cache: split 24/4/4");
+  const c = f(A, "missOnly"); c.checked = true; A.input(c, "on");
+  assert(A.$$("#simHost tr.miss").length === 3 && !A.$("#simHost tr.hit"), "cache: misses-only filter");
+  A.input(f(A, "ways"), "0");
+  assert(A.$$(".sim-split b").map(b => b.textContent).join() === "28,4", "cache: fully associative has no set bits");
+  A.click(A.$('[data-seg="mode"][data-v="list"]')); A.input(f(A, "list"), "10 r\n10 w\nzz");
+  assert(/שורה 3/.test(A.$("#simHost .sim-err").textContent), "cache: a bad address names its line");
+  A.input(f(A, "list"), "10 r\n10 w");
+  assert(stats(A)[0] === "50%" && A.$$("#simHost tbody tr")[0].textContent.includes("00000010 - 0000001F"), "cache: address list");
+  A.click(A.$('#simHost [data-tab="pipeline"]')); await tick();
+  A.click(A.$('[data-seg="predict"][data-v="false"]'));
+  assert(stats(A)[0] === "21", "pipeline: 25A-A Q1b, wrong guess = 21 clocks");
+  A.click(A.$('[data-seg="predict"][data-v="true"]')); A.input(A.$("[data-taken-k]"), "1");
+  assert(stats(A)[0] === "16" && A.$$(".sim-pipe tbody tr").length === 6, "pipeline: branch taken = 16 clocks, 6 instructions");
+  assert(A.$(".sim-why").textContent.includes("$t1") && A.$$(".sim-pipe td.stall").length > 0, "pipeline: stalls are marked and explained");
+  A.click(A.$('[data-seg="forward"][data-v="true"]'));
+  assert(+stats(A)[0] < 16, "pipeline: forwarding is faster");
+  await nav(A, "back"); assert(kind(A) === "cache" && scr(A) === "screen-sim", "browser back: previous simulator");
+  await nav(A, "back"); await nav(A, "back"); assert(scr(A) === "screen-start" && search(A) === "", "browser back: home");
+  await nav(A, "forward"); assert(scr(A) === "screen-sim" && kind(A) === "basic", "browser forward: the simulator again");
+  A.click(A.$("#simBackBtn")); await tick(); assert(scr(A) === "screen-start" && search(A) === "", "our back button: home, clean URL");
+  for (const k of A.window.Sim.KINDS) { A.click(A.$(`#simCard [data-sim-open="${k}"]`)); await tick(); assert(kind(A) === k && search(A) === "?sim=" + k, `home card opens ${k}`); A.click(A.$("#simBackBtn")); await tick(); }
+
+  // from a question: the button sits with the solution, and going back returns to the same question
+  const B = start(); await tick();
+  topic(B, "cache"); await tick();
+  B.click(B.$("#nextBtn"));
+  if (B.$("#mcqOptions")) {
+    assert(!B.$("#qBody .sim-try"), "mcq: no button before answering");
+    B.click(B.$("#mcqOptions .opt")); assert(!!B.$("#mcqFeedback .sim-try"), "mcq: the button appears with the answer");
+  }
+  B.click(B.$("#nextBtn")); const at = B.qid();
+  B.click(B.$(".sol-panel .sim-try")); await tick();
+  assert(scr(B) === "screen-sim" && kind(B) === "cache" && search(B) === "?sim=cache", "the solution's button opens the cache simulator");
+  await nav(B, "back"); assert(scr(B) === "screen-question" && B.qid() === at && search(B) === "?practice=cache", "browser back returns to the same question");
+  B.click(B.$(".sol-panel .sim-try")); await tick(); B.click(B.$("#simBackBtn")); await tick();
+  assert(scr(B) === "screen-question" && B.qid() === at && search(B) === "?practice=cache", "our back button returns to the same question");
+  B.click(B.$("#quitBtn")); topic(B, "basic_prog"); B.click(B.$(".sim-try"));
+  assert(f(B, "src").value === LOOPSRC, "a program in the solution is loaded into the editor");
+  B.click(B.$("#brandHome")); topic(B, "parallel"); assert(!B.$("#screen-question .sim-try"), "no button on other topics");
+  for (const [q, k] of [["basic", "basic"], ["cache", "cache"], ["pipeline", "pipeline"], ["nope", "basic"]]) { const D = start({ search: "?sim=" + q }); assert(scr(D) === "screen-sim" && kind(D) === k && D.errors.length === 0, `deep link ?sim=${q} opens ${k}`); }
+  const T = start({ throwStorage: true }); T.click(T.$("#simEntry")); act(T, "run");
+  assert(A.errors.concat(B.errors, T.errors).length === 0, "simulators: no errors " + A.errors.concat(B.errors, T.errors).join(" | "));
+}
+
+(async () => {
+await simSection();
+if (process.argv.includes("--only=sim")) { console.log(fail ? `\n${fail} FAILED` : "\nall ok"); process.exit(fail ? 1 : 0); }
+if (!fs.existsSync(path.join(ROOT, "questions.js"))) { console.log("FAIL  questions.js is not built yet, the other sections cannot run"); process.exit(1); }
 const BANK = boot().window.OPEN_BANK;
 const QS = BANK.questions;
 const byId = id => QS.find(q => q.id === id);
@@ -126,12 +213,12 @@ console.log("1. boot");
   const A = boot();
   const B = A.window.OPEN_BANK;
   assert(B && Array.isArray(B.questions) && B.questions.length > 0, "OPEN_BANK loaded with questions: " + QS.length);
-  const SCRIPTS = ["questions.js", "learn.js", "courses.js", "normalize.js", "steps.js", "aiprompt.js", "app.js", "feedback.js", "course-ui.js"];
+  const SCRIPTS = ["questions.js", "learn.js", "courses.js", "normalize.js", "steps.js", "aiprompt.js", "sim.js", "navurl.js", "app.js", "feedback.js", "videos.js", "video-ui.js", "course-ui.js"];
   assert(A.scripts.join() === SCRIPTS.join(), "scripts: " + A.scripts.join(", "));
   assert(A.doc.documentElement.getAttribute("dir") === "rtl", "page is dir=rtl");
   assert(B.meta.course.storePrefix === CFG.storePrefix, `bank meta storePrefix == course.config.json (${CFG.storePrefix})`);
   assert(A.$$("#topicGrid .topic-btn").length === B.meta.topics.length + 1, "topic buttons = topics + all");
-  assert(A.doc.title === B.meta.course.title, "title configured from meta: " + A.doc.title);
+  assert(A.doc.title === B.meta.course.title + " — הכנה למבחן", "title configured from meta: " + A.doc.title);
   assert(A.doc.documentElement.style.getPropertyValue("--brand") === B.meta.course.accent, "accent applied to --brand");
   assert(!A.$("#startBtn").disabled, "start enabled");
   assert(A.errors.length === 0, "no errors: " + A.errors.join(" | "));
@@ -658,6 +745,58 @@ console.log("10. feedback links");
   assert(A.errors.length === 0 && A2.errors.length === 0, "no errors");
 }
 
+/* 8c. video course ("🎬 קורס וידאו": videos.js from tools/video/build_manifest.py + video-ui.js) */
+console.log("8c. video course");
+{
+  const A = boot(), w = A.window, VC = w.VIDEO_COURSE;
+  const all = (w.VIDEO_UI && w.VIDEO_UI.all) || [];
+  const VKEY = `${CFG.storePrefix}_video_v1`;
+  assert(A.scripts.includes("videos.js") && A.scripts.includes("video-ui.js"), "index.html loads videos.js and video-ui.js");
+  if (!all.length) {
+    assert(A.$$(".vid-entry").every(el => el.style.display === "none"), "no videos: the video entries are hidden");
+  } else {
+    const lv = c => (((w.COURSES || {})[c] || {}).levels || []);
+    assert(VC.courses.every(c => c.videos.every(v => lv(c.id).some(L => L.id === v.level))), `every one of ${all.length} videos maps to a guided level of its course`);
+    A.click(A.$("#vidEntry"));
+    assert(A.visible(A.$("#screen-video")) && A.visible(A.$("#vidListView")), "header entry opens the video list");
+    assert(A.$$("#vidCourses .vid-row").length === all.length, `video list shows ${all.length} videos`);
+    // no youtube id: local <video>, and on a load error the "not uploaded yet" note
+    const noYt = all.find(v => !v.youtube);
+    if (noYt) {
+      A.click(A.$(`.vid-row[data-vid="${noYt.id}"]`));
+      const vel = A.$("#vidFrame video");
+      assert(A.visible(A.$("#vidPlayView")) && !!vel && vel.getAttribute("src") === `videos/out/${noYt.id}/${noYt.id}.mp4`, `${noYt.id}: no youtube id -> local <video>`);
+      vel.dispatchEvent(new w.Event("error"));
+      assert(!!A.$("#vidFrame .vid-missing"), "video load error -> 'not uploaded yet' note");
+    }
+    const first = all[0], had = first.youtube; first.youtube = "AbCdEfGhIjK";
+    w.VIDEO_UI.openVideo(first.id);
+    const ifr = A.$("#vidFrame iframe");
+    assert(!!ifr && ifr.getAttribute("src").startsWith("https://www.youtube-nocookie.com/embed/AbCdEfGhIjK"), "youtube id -> youtube-nocookie embed");
+    if (had) first.youtube = had; else delete first.youtube;
+    assert(A.$("#vidPrev").disabled && !A.$("#vidNext").disabled, "first video: prev disabled, next enabled");
+    A.click(A.$("#vidNext"));
+    assert(A.$("#vidHead").textContent.includes(all[1].id), "next -> second video");
+    A.click(A.$("#vidWatchBtn"));
+    const st = JSON.parse(w.localStorage.getItem(VKEY) || "{}");
+    assert(st.watched && st.watched[all[1].id], `watched mark saved in ${VKEY}`);
+    A.click(A.$("#vidLevel"));
+    assert(A.visible(A.$("#screen-course")) && A.visible(A.$("#crsLessonView")), `${all[1].id} -> practice opens its guided lesson`);
+    const lb = A.$$("#crsLesson .vid-open").map(b => b.dataset.vid);
+    assert(lb.includes(all[1].id), `lesson shows its video button (${lb.join()})`);
+    A.click(A.$(`#crsLesson .vid-open[data-vid="${all[1].id}"]`));
+    assert(A.visible(A.$("#vidPlayView")) && A.$("#vidBack").textContent.includes("לשיעור"), "lesson button opens the player");
+    A.click(A.$("#vidBack"));
+    assert(A.visible(A.$("#crsLessonView")), "back from the player returns to the lesson");
+    w.VIDEO_UI.openVideo(first.id); A.click(A.$("#brandHome"));
+    assert(!A.visible(A.$("#screen-video")) && A.visible(A.$("#screen-start")), "brand click from the player goes home");
+    const D = boot({ search: `?video=${all[all.length - 1].id}` });
+    assert(D.visible(D.$("#vidPlayView")) && D.$("#vidHead").textContent.includes(all[all.length - 1].id), "?video=<ID> deep link opens the player");
+    assert(D.errors.length === 0, "video deep link: no errors" + (D.errors.length ? ": " + D.errors.join(" | ") : ""));
+  }
+  assert(A.errors.length === 0, "video course: no errors" + (A.errors.length ? ": " + A.errors.join(" | ") : ""));
+}
+
 // fenced code blocks in the built bank must all be dir=ltr
 {
   const qsrc = fs.readFileSync(path.join(ROOT, "questions.js"), "utf8");
@@ -668,3 +807,4 @@ console.log("10. feedback links");
 
 console.log(fail ? `\n${fail} FAILED` : "\nall ok");
 process.exit(fail ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

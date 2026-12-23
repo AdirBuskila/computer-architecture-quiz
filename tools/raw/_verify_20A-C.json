@@ -1,0 +1,83 @@
+{
+ "examCode": "20A-C",
+ "checkedBy": "tools/verify/20A-C/refute.py",
+ "items": {
+  "1א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "1ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree"
+   ]
+  },
+  "3א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree"
+   ]
+  },
+  "3ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "initial": "disagree",
+   "first_divergence": "step 4: LRU=0 had two right answers under the 4-way reading; prompt now states fully associative",
+   "fixed": true,
+   "steps_fixed": [
+    4
+   ]
+  },
+  "5": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  }
+ }
+}

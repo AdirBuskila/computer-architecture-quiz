@@ -1,0 +1,94 @@
+{
+ "examCode": "21A-A",
+ "checkedBy": "tools/verify/21A-A/refute.py",
+ "items": {
+  "1א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "1ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "3א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "initial": "disagree",
+   "first_divergence": "step 3: accept list extended with h / 0x forms",
+   "fixed": true,
+   "steps_fixed": [
+    3
+   ]
+  },
+  "3ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "3ג": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree"
+   ]
+  },
+  "3ד": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4א": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4ב": {
+   "verdict": "agree",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  }
+ }
+}

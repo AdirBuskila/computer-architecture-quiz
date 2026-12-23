@@ -33,7 +33,7 @@ const AI_DRAFT_NOTE = "טיוטת AI — טרם נבדק";
 })();
 (function applyTitle(){
   if(COURSE.title){
-    document.title = COURSE.title;
+    document.title = COURSE.title + " — הכנה למבחן";   // tab + link previews; the header keeps the bare name
     const h = document.getElementById("appTitle"); if(h) h.textContent = COURSE.title;
   }
   const sub = document.getElementById("appSub");
@@ -71,7 +71,7 @@ let P = loadProgress();
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden")); $("#"+id).classList.remove("hidden"); window.scrollTo({top:0,behavior:"smooth"}); }
+function show(id){ if(window.navUrl&&(id==="screen-start"||id==="screen-results")) navUrl(null); document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden")); $("#"+id).classList.remove("hidden"); window.scrollTo({top:0,behavior:"smooth"}); }
 function escapeHtml(s){ return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
 function textToHtml(s){ return escapeHtml(s).replace(/\n/g,"<br>"); }
 function hasHebrew(s){ return /[֐-׿]/.test(String(s)); }
@@ -85,14 +85,14 @@ function dedupePool(arr){
 }
 function qNum(q){ if(Number.isInteger(q.num)) return q.num; const m=String(q.id).match(/-Q(\d+)/); return m?parseInt(m[1],10):0; }
 function examLabelOf(q){ return q.examLabel || q.examCode || ""; }
-/* Exam-picker order: sample papers first, then real exams oldest -> newest. */
+/* Exam-picker order: finals newest -> oldest, then midterms and samples (SAMP-1 is the newest). */
 function examOrder(code){
   const c=String(code);
-  if(/^SAMP/.test(c)) return [0,0,c];
+  if(/^SAMP/.test(c)) return [1,0,c];
   const m=c.match(/^(\d{2})/);
-  return [1, m?2000+parseInt(m[1],10):9999, c];
+  return [0, m?2000+parseInt(m[1],10):0, c];
 }
-function byExamOrder(a,b){ const x=examOrder(a), y=examOrder(b); return (x[0]-y[0]) || (x[1]-y[1]) || String(x[2]).localeCompare(String(y[2])); }
+function byExamOrder(a,b){ const x=examOrder(a), y=examOrder(b); return (x[0]-y[0]) || (y[1]-x[1]) || (x[0] ? x[2].localeCompare(y[2]) : y[2].localeCompare(x[2])); }
 function sortQs(arr){
   return arr.slice().sort((a,b)=> byExamOrder(a.examCode,b.examCode) || qNum(a)-qNum(b) || String(a.partKey||"").localeCompare(String(b.partKey||"")));
 }
@@ -136,7 +136,7 @@ function optionHtml(o){
 
 /* ---------- session state ---------- */
 const S = { mode:"topic", topic:"all", pool:[], pos:0, views:{}, stepRes:{},
-  sim:{ minutes:240, endAt:0, timer:null, text:{}, mcq:{}, tf:{} } };
+  sim:{ minutes:180, endAt:0, timer:null, text:{}, mcq:{}, tf:{} } };
 
 /* ---------- progress records ---------- */
 function record(q, patch){
@@ -223,7 +223,7 @@ function initStart(){
 }
 
 /* ---------- session ---------- */
-function startSession(){
+function startSession(){ if(window.navUrl&&S.mode!=="course") navUrl(S.mode==="topic"&&S.topic?{practice:S.topic}:null);
   if(!QS.length) return;
   clearInterval(S.sim.timer);
   S.views={}; S.stepRes={};
@@ -231,7 +231,7 @@ function startSession(){
   if(!S.pool.length) return;
   S.pos = 0;
   if(S.mode==="sim"){
-    S.sim.minutes = parseInt($("#examMinutes").value,10) || 240;
+    S.sim.minutes = parseInt($("#examMinutes").value,10) || 180;
     S.sim.endAt = Date.now() + S.sim.minutes*60000;
     S.sim.text={}; S.sim.mcq={}; S.sim.tf={};
     S.sim.timer = setInterval(renderTimer,1000);
@@ -298,7 +298,8 @@ function paintMcq(q){
   const verdict = v.chosen==null ? "" : `<div class="verdict">${ok?"✓ נכון":"✗ לא נכון"}</div>`;
   fb.className = "feedback " + (v.chosen==null ? "neutral" : (ok?"good":"bad"));
   fb.innerHTML = verdict + (q.explanationHtml ? `<div class="expl">${iso(q.explanationHtml)}</div>` : `<div class="expl expl-none">אין הסבר במקור.</div>`)+
-    (acceptedIdsOf(q).length>1?`<span class="accept-note">בשאלה זו התקבלה יותר מתשובה אחת כנכונה.</span>`:"");
+    (acceptedIdsOf(q).length>1?`<span class="accept-note">בשאלה זו התקבלה יותר מתשובה אחת כנכונה.</span>`:"")+
+    simTryHtml(q);
 }
 function mcqBlock(q){
   const v=mcqView(q);
@@ -356,6 +357,7 @@ function solutionPanel(q){
     `<div class="solution-text">${iso(q.solutionHtml || escapeHtml(q.solution||""))}</div>`+
     (src?`<div class="src-note">${src}</div>`:"")+
     (q.confidence==="low"?`<div class="src-note warn">⚠ רמת ביטחון נמוכה בפתרון — מומלץ לאמת.</div>`:"")+
+    simTryHtml(q)+
     rubricHtml(q)+
     ((q.pitfallsHtml||[]).length?`<h4 class="sec-h">טעויות נפוצות</h4><ul class="pitfalls">${q.pitfallsHtml.map(p=>`<li>${iso(p)}</li>`).join("")}</ul>`:"")+
     `<div class="ai-grade-slot" data-qid="${escapeHtml(q.id)}"></div>`+
@@ -528,13 +530,63 @@ function renderResults(){
     }
     return `<details class="rev" open data-qid="${escapeHtml(q.id)}"><summary><span class="rev-n">${Number.isInteger(q.num)?"שאלה "+q.num+(q.part?" "+q.part:""):q.id}</span> `+
       `<span class="chip soft">${labelHtml(topicLabelOf(q))}</span> <span class="chip">${maxOf(q)} נק׳</span></summary>`+
-      `<div class="rev-body"><div class="rq">${questionHtml(q)}</div>${q.contextId?contextHtml(CTX[q.contextId]):""}${extrasHtml(q)}${mine}${reportRowHtml(q)}</div></details>`;
+      `<div class="rev-body"><div class="rq">${questionHtml(q)}</div>${q.contextId?contextHtml(CTX[q.contextId]):""}${extrasHtml(q)}${mine}${simTryHtml(q)}${reportRowHtml(q)}</div></details>`;
   }).join("");
   document.querySelectorAll("#resultsReview .rev").forEach(d=>{
     const q=S.pool.find(x=>x.id===d.dataset.qid);
     if(q.kind!=="mcq") bindRubric(d, q, renderTotal);
   });
 }
+
+/* ---------- simulators (sim.js) ----------
+   A question on basic_prog / cache / pipeline shows "נסו בסימולטור" with its solution. #screen-sim is a plain screen,
+   so going back (our button or the browser's) shows the screen underneath exactly as it was left. */
+let SIM_BACK = { id:"screen-start", search:"", y:0 };
+function simTryHtml(q){
+  const spec = window.Sim ? window.Sim.forQuestion(q, q.contextId ? CTX[q.contextId] : null) : null;
+  if(!spec) return "";
+  return `<div class="sim-try-row"><button type="button" class="btn ghost sim-try" data-sim-spec="${escapeHtml(JSON.stringify(spec))}">🧪 נסו בסימולטור: ${escapeHtml(window.Sim.TITLE[spec.kind])}</button></div>`;
+}
+function currentScreen(){ const s=document.querySelector(".screen:not(.hidden)"); return s ? s.id : "screen-start"; }
+function openSim(spec, fromUrl){
+  if(!window.Sim) return false;
+  const cur=currentScreen(), host=$("#simHost"), url=kind=>{ if(window.navUrl) navUrl({sim:kind}); };
+  if(!fromUrl && cur!=="screen-sim") SIM_BACK={ id:cur, search:location.search, y:window.scrollY||0 };
+  else if(fromUrl && cur!=="screen-sim" && cur!==SIM_BACK.id) SIM_BACK={ id:"screen-start", search:"", y:0 };
+  show("screen-sim");
+  window.Sim.page(host, spec, url);
+  if(!fromUrl) url(host.dataset.kind);
+  $("#simBackBtn").textContent = SIM_BACK.id==="screen-start" ? "⟵ לדף הבית" : "⟵ חזרה";
+  return true;
+}
+function simReturn(){ show(SIM_BACK.id); const y=SIM_BACK.y; setTimeout(()=>window.scrollTo({top:y, behavior:"instant"}), 0); }
+function closeSim(){
+  if(SIM_BACK.id==="screen-start"){ quit(); return; }
+  simReturn();
+  if(window.navUrl) navUrl(Object.fromEntries(new URLSearchParams(SIM_BACK.search)));
+}
+(function initSim(){
+  const entry=$("#simEntry"), card=$("#simCard");
+  if(!window.Sim){ entry.style.display="none"; card.style.display="none"; return; }
+  entry.onclick=()=>{ if(currentScreen()!=="screen-sim") openSim(null); };
+  card.querySelectorAll("[data-sim-open]").forEach(b=> b.onclick=()=>openSim({kind:b.dataset.simOpen}));
+  $("#simBackBtn").onclick=closeSim;
+  document.addEventListener("click", e=>{
+    const b=e.target.closest(".sim-try"); if(!b) return;
+    let spec=null; try{ spec=JSON.parse(b.dataset.simSpec); }catch(err){}
+    openSim(spec);
+  });
+  document.addEventListener("keydown", e=>{
+    if(e.key==="Escape" && currentScreen()==="screen-sim" && !/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName||"")) closeSim();
+  });
+  // back/forward: open the simulator, or return to the screen under it, in place (navurl.js would reload or restart the drill)
+  window.Sim.onPop = ()=>{
+    const kind=new URLSearchParams(location.search).get("sim");
+    if(kind!==null) return openSim({kind}, true);
+    else if(currentScreen()==="screen-sim" && SIM_BACK.id!=="screen-start" && location.search===SIM_BACK.search){ simReturn(); return true; }
+    return false;
+  };
+})();
 
 /* ---------- controls ---------- */
 function quit(){ clearInterval(S.sim.timer); S.views={}; initStart(); show("screen-start"); document.dispatchEvent(new Event("cc:home")); }
@@ -627,7 +679,7 @@ let openLearnAt = null;   // set by initLearn; used by the ?learn= deep link
     toc.querySelectorAll("button").forEach(b=> b.onclick=()=>{ go(+b.dataset.i); closeDrawer(); });
     built=true;
   }
-  function go(i){
+  function go(i){ if(window.navUrl){ const c=data[Math.max(0,Math.min(data.length-1,i))]; navUrl(c&&c.id?{learn:c.id}:null); }
     idx=Math.max(0,Math.min(data.length-1,i));
     const s=data[idx];
     // each brief is written to be read then practiced, so surface the practice entry point
@@ -731,11 +783,12 @@ function startTopicPractice(topic){
   initStart(); startSession();
   return true;
 }
-/* deep links: index.html?practice=<topicKey>  |  index.html?learn=<chapterId> */
+/* deep links: index.html?practice=<topicKey>  |  index.html?learn=<chapterId>  |  index.html?sim=basic|cache|pipeline */
 function autoStartFromURL(){
-  let t, c;
-  try{ const u=new URLSearchParams(location.search); t=u.get("practice"); c=u.get("learn"); }catch(e){ return; }
-  if(t) startTopicPractice(t);
+  let t, c, k;
+  try{ const u=new URLSearchParams(location.search); t=u.get("practice"); c=u.get("learn"); k=u.get("sim"); }catch(e){ return; }
+  if(k!==null) openSim({kind:k}, true);
+  else if(t) startTopicPractice(t);
   else if(c && openLearnAt) openLearnAt(c);
 }
 
@@ -749,6 +802,7 @@ window.CC_APP = {
   contextHtml, extrasHtml, questionHtml, optionHtml, examLabelOf, acceptedIdsOf, isAccepted,
   topicCount: topic => topicPool(topic).length,
   practiceTopic: startTopicPractice,
+  simTryHtml,
 };
 
 /* ---------- boot ---------- */

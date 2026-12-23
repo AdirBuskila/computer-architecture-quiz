@@ -1,0 +1,1024 @@
+{
+ "examCode": "15B-A",
+ "examLabel": "2015 סמסטר ב' מועד א'",
+ "year": 2015,
+ "examDate": "25.6.2015",
+ "sourceFile": "15B-A exam",
+ "solutionFile": "15B-A solution",
+ "contexts": {
+  "c2": {
+   "kind": "text",
+   "title": "שאלה 2 - המחשב הבסיסי",
+   "text": "במחשב הבסיסי (HARDWARE WIRED) תוכן האוגר PC הוא `22F` ותוכן הזיכרון הוא:\n```\nכתובת  22A   22B   22C   22F   230   231   232   233   234\nתוכן   B22B  7000  722E  F080  222A  7200  7020  122B  B22C\n```"
+  },
+  "c5": {
+   "kind": "code",
+   "title": "שאלה 5 - קטע תכנית",
+   "code": "void main ()\n{\nint a[100], sumab[100], difab[100];\nint i, j, suma, sumb, sumc, sumd;\nfloat divcd[100], mulcd[100];\n...\nfor (i=0; i<100; i++)\n {\nsuma += a[i];\nsumc += b[i];\nsumab[i] = suma + sumb;\ndifab[i] = sumb - suma;\nsumb += a[i]*i;\nsumd += b[i]*i;\ndivcd[i] = sumc / (sumd+1.1);\nmulcd[i] = sumc * sumd;\n}\n\nfor (i=0; i<100; i++)\ncout << divcd[i];\n}"
+  }
+ },
+ "questions": [
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "error_codes",
+   "points": 10,
+   "question": "הנח שהתקבלה סידרת הסיביות (CODE WORD) שנשלחו בקוד HAMMING: `000011100101` (LSB - השמאלית היא הראשונה).\nכתוב את הנתון שנשלח (DATA). ציין האם היו שגיאות בתקשורת.",
+   "solution": "הפתרון הרשמי עם תיקון: בפתרון הרשמי נקבעה שגיאה בסיבית 6 ונתון `AAH`, אבל הזוגיות של P4 (סיביות 4,5,6,7,12) תקינה. השגיאה היא בסיבית 2.\n```\nbit   1  2  3  4  5  6  7  8  9 10 11 12\nrecv  0  0  0  0  1  1  1  0  0  1  0  1\nrole P1 P2 D0 P4 D1 D2 D3 P8 D4 D5 D6 D7\n```\nבדיקות זוגיות (זוגית):\n- P1 (1,3,5,7,9,11): שתי אחדות, תקין.\n- P2 (2,3,6,7,10,11): שלוש אחדות, **שגוי**.\n- P4 (4,5,6,7,12): ארבע אחדות, תקין.\n- P8 (8-12): שתי אחדות, תקין.\nהתסמונת היא $2$: שגיאה אחת, בסיבית הזוגיות P2 עצמה. הנתון לא נפגע.\nסיביות הנתונים D0 עד D7: `01110101`, ו-D0 היא הסיבית הנמוכה, ולכן `DATA = 10101110 = AEH`.\nהערה: ההנחה היא ש-D0 (מיקום 3) היא ה-LSB, כמו בפתרון הרשמי.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "פריסת הסיביות למיקומים",
+     "points": 2
+    },
+    {
+     "text": "בדיקת ארבע סיביות הזוגיות",
+     "points": 4
+    },
+    {
+     "text": "מיקום השגיאה",
+     "points": 2
+    },
+    {
+     "text": "כתיבת הנתון",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לתקן סיבית נתונים כשהשגיאה היא בסיבית זוגיות.",
+    "לכתוב את הנתון מ-D0 ל-D7 כאילו D0 היא ה-MSB."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מהי התסמונת (מספר הסיבית השגויה)?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "רק בדיקת P2 נכשלת."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה סוג הסיבית השגויה?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "סיבית זוגיות, ולכן הנתון תקין"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "סיבית נתונים, וצריך להפוך אותה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "יש שתי שגיאות ואי אפשר לתקן"
+      }
+     ],
+     "correctId": "a",
+     "explain": "מיקום 2 הוא חזקה של 2."
+    },
+    {
+     "type": "choice",
+     "prompt": "מהו הנתון שנשלח (D7 עד D0)?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`AEH`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`AAH`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`75H`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`B8H`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`10101110`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 1,
+   "kind": "computation",
+   "topic": "serial_comm",
+   "points": 10,
+   "question": "הנח שהתקבלה בתקשורת RS 232 סידרת הסיביות: `000011100101` (השמאלית היא הראשונה), כאשר נתון פרמטרי התקשורת: 8 סיביות DATA, PARITY: אי-זוגי, 2 סיביות STOP.\nכתוב את הנתון שנשלח (DATA). ציין האם היו שגיאות בתקשורת.",
+   "solution": "```\nstart  data (lsb first)  parity  stop\n0      00011100          1       01\n```\n- **Parity error:** בנתון שלוש אחדות ועם סיבית הזוגיות ארבע - מספר זוגי, בעוד שנדרש אי-זוגי.\n- **Frame error:** סיביות ה-STOP צריכות להיות `11`, והתקבל `01`.\nלכן הנתון שנשלח **אינו ידוע**. (מה שהתקבל בשדה הנתונים הוא `00111000 = 38H`, אבל אי אפשר לסמוך עליו.)",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "פירוק המסגרת",
+     "points": 3
+    },
+    {
+     "text": "זיהוי Parity error",
+     "points": 3
+    },
+    {
+     "text": "זיהוי Frame error",
+     "points": 2
+    },
+    {
+     "text": "מסקנה לגבי הנתון",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקרוא את הנתון מה-MSB.",
+    "לספור רק את האחדות בנתון בלי סיבית הזוגיות."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזו סיבית היא הראשונה במסגרת?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "סיבית START שערכה `0`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "סיבית הזוגיות"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "ה-MSB של הנתון"
+      }
+     ],
+     "correctId": "a",
+     "explain": "קו RS232 מתחיל ב-start."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה אחדות יש בנתון ובסיבית הזוגיות יחד?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "שלוש בנתון ועוד אחת."
+    },
+    {
+     "type": "choice",
+     "prompt": "אילו שגיאות זוהו?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "שגיאת זוגיות ושגיאת מסגרת"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "רק שגיאת זוגיות"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "רק שגיאת מסגרת"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "אין שגיאות"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ארבע אחדות בזוגיות אי-זוגית, ו-STOP שאינו `11`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "basic_control",
+   "points": 10,
+   "question": "תאר את ההוראות שהמחשב יבצע. הסבר מה מבצעת את התוכנית הנ\"ל. ציין תוכן הזיכרון (במידה שיש שינוי) ותוכן האוגר AC בסיום.",
+   "solution": "הפתרון הרשמי עם תיקון: `F080` היא ION (ולא IOF), ומאותה טבלה `M[22A]=B22B` ולכן `AC` בסוף הוא `BDD5` (ולא `BEE5`).\n```\naddr  code  instruction   AC after\n22F   F080  ION           (interrupts enabled)\n230   222A  LDA 22A       B22B\n231   7200  CMA           4DD4\n232   7020  INC           4DD5\n233   122B  ADD 22B       BDD5\n234   B22C  STA 22C I     BDD5  ->  M[22E]\n```\nב-`22C` כתוב `722E`, ולכן הכתובת האפקטיבית היא `22E`.\nהתוכנית מאפשרת פסיקות ומחשבת `M[22B] - M[22A]` (חיסור בעזרת משלים ל-2), ושומרת את התוצאה ב-`22E`.\nבסיום: `AC = BDD5`, `M[22E] = BDD5`.\nהערה: כמספרים מסומנים יש כאן גלישה ($7000H$ פחות מספר שלילי גדול), ולכן `BDD5` נראה שלילי.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "פענוח ההוראות",
+     "points": 3
+    },
+    {
+     "text": "ערכי AC",
+     "points": 3
+    },
+    {
+     "text": "כתיבה עקיפה ל-22E",
+     "points": 2
+    },
+    {
+     "text": "הסבר מה התוכנית עושה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`F080` היא ION ואילו IOF היא `F040`.",
+    "`B22C` היא STA בכתובת עקיפה: כותבים ל-`22E` ולא ל-`22C`."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מהי ההוראה `F080`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "ION"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "IOF"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "OUT"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "HLT"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ION היא `F080`, IOF היא `F040`."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה ב-AC אחרי CMA?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`4DD4`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`4EE4`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`4DD5`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`B22B`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "משלים ל-1 של `B22B`."
+    },
+    {
+     "type": "choice",
+     "prompt": "לאיזו כתובת כותבת `B22C`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`22E`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`22C`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`722E`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "מיעון עקיף: 12 הסיביות הנמוכות של `M[22C]`."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה ב-AC בסיום?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`BDD5`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`BEE5`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`4DD5`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`422B`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`4DD5 + 7000`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c2"
+  },
+  {
+   "num": 2,
+   "kind": "code",
+   "topic": "basic_prog",
+   "points": 6,
+   "question": "הוסף הוראות כדי שהתכנית תשמור בזיכרון בכתובת `22D` את הערך המוחלט של האוגר AC. מה יהיה תוכן האוגר PC בסיום?",
+   "solution": "ממשיכים מכתובת `235`:\n```\nORG 235\nSNA         / 235: 7008   AC < 0 -> skip the BUN\nBUN 239     / 236: 4239   AC >= 0 -> store as is\nCMA         / 237: 7200\nINC         / 238: 7020   AC = -AC\nSTA 22D     / 239: 322D\n```\nבסיום $PC = 23A$. עבור הנתונים כאן `AC = BDD5` שלילי, ולכן `M[22D] = 422B`.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "בדיקת סימן ודילוג",
+     "points": 3
+    },
+    {
+     "text": "משלים ל-2",
+     "points": 1
+    },
+    {
+     "text": "שמירה ב-22D",
+     "points": 1
+    },
+    {
+     "text": "ערך PC",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח את ה-BUN: SNA מדלגת על הוראה אחת בלבד, ו-AC חיובי היה נהפך לשלילי."
+   ],
+   "steps": [
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את ההוראה החסרה.",
+     "lines": [
+      "SNA",
+      "___",
+      "CMA",
+      "INC",
+      "STA 22D"
+     ],
+     "blankIndex": 1,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "BUN 239"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "BUN 237"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "BUN 23A"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "BSA 239"
+      }
+     ],
+     "correctId": "a",
+     "explain": "כש-AC אינו שלילי קופצים ישר לשמירה.",
+     "code": true
+    },
+    {
+     "type": "choice",
+     "prompt": "מה ערך PC בסיום?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`23A`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`239`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`235`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "ההוראה האחרונה נמצאת ב-`239`."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה נכתב בכתובת `22D`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`422B`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`BDD5`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`4DD5`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`422A`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "המשלים ל-2 של `BDD5`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c2"
+  },
+  {
+   "num": 2,
+   "kind": "computation",
+   "topic": "io_interrupts",
+   "points": 4,
+   "question": "הנח שבזמן ביצוע התוכנית המחשב מקבל פסיקה. תאר בקצרה את שלבי הטיפול בפסיקה.",
+   "solution": "התוכנית ביצעה ION, ולכן הפסיקות מאופשרות:\n1. מסיימים את ההוראה הנוכחית.\n2. בודקים שיש אפשור לפסיקות.\n3. שומרים את ה-PC (ואת הדגלים) בזיכרון / במחסנית.\n4. חוסמים פסיקות נוספות ומבצעים את שגרת הטיפול.\n5. מאפשרים שוב פסיקות וחוזרים לתוכנית הראשית.\nהערה: במחשב הבסיסי כתובת החזרה נשמרת בכתובת $0$ והביצוע ממשיך מכתובת $1$.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "סיום ההוראה ובדיקת IEN",
+     "points": 1
+    },
+    {
+     "text": "שמירת PC ודגלים",
+     "points": 1
+    },
+    {
+     "text": "ביצוע השגרה",
+     "points": 1
+    },
+    {
+     "text": "אפשור וחזרה",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לקטוע הוראה באמצע: הפסיקה מטופלת רק אחרי סיומה."
+   ],
+   "steps": [
+    {
+     "type": "order",
+     "prompt": "סדרו את שלבי הטיפול.",
+     "lines": [
+      "סיום ההוראה הנוכחית",
+      "שמירת ה-PC והדגלים",
+      "ביצוע שגרת הפסיקה",
+      "אפשור פסיקות וחזרה לתוכנית"
+     ],
+     "explain": "שומרים, מטפלים, חוזרים.",
+     "code": false
+    },
+    {
+     "type": "choice",
+     "prompt": "האם התוכנית הזו יכולה לקבל פסיקה?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כן, היא ביצעה ION"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "לא, היא ביצעה IOF"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "לא, במחשב הבסיסי אין פסיקות"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`F080` מדליקה את IEN."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ג",
+   "contextId": "c2"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "alu_arith",
+   "points": 12,
+   "question": "בעזרת רכיבים מסוג: MUX, Full Adder 1 bit ו-NOT בנה המעגל המבצע את הפעולות הבאות:\n```\nS2 S1 S0  Output     Micro-operation\n0  0  0   R = A      TRANSFER A\n0  0  1   R = A - B  SUBTRACT A - B\n0  1  0   R = A + B  ADD A + B\n0  1  1   R = A + 1  INCREMENT A\n1  0  0   R = A - 1  DECREMENT A\n1  0  1   R = B + 1  INCREMENT B\n1  1  0   R = B - 1  DECREMENT B\n1  1  1   R = B      TRANSFER B\n```\n- כניסות: A (4 סיביות: A3...A0), B (4 סיביות: B3...B0).\n- שלוש אותות בקרה: S2, S1, S0.\n- התוצאה: R (4 סיביות: R3...R0).\n**הערות:** שרטט את המעגל רק עבור 2 סיביות (0, 1). הסבר את הפתרון.",
+   "solution": "לכל סיבית Full Adder אחד, ולפני כל כניסה שלו (X, Y) מרבב 8 ל-1 שנבחר לפי `S2 S1 S0`. ה-Cin של סיבית 0 הוא S0, והנשא עובר מ-FA0 ל-FA1.\n```\nS2 S1 S0  X = MUX1  Y = MUX2  Cin  R\n0  0  0   A(i)      0         0    A\n0  0  1   A(i)      not B(i)  1    A + B' + 1 = A - B\n0  1  0   A(i)      B(i)      0    A + B\n0  1  1   A(i)      0         1    A + 1\n1  0  0   A(i)      1         0    A + 1111 = A - 1\n1  0  1   B(i)      0         1    B + 1\n1  1  0   B(i)      1         0    B + 1111 = B - 1\n1  1  1   B(i)      1         1    B + 1111 + 1 = B\n```\n```\n S2 S1 S0 -> select of all four MUXes\n\n  [MUX1 bit0]--X0--+-------+\n                   |  FA0  |--> R0\n  [MUX2 bit0]--Y0--+-------+\n             S0 --> Cin    | C1\n                           v\n  [MUX1 bit1]--X1--+-------+\n                   |  FA1  |--> R1\n  [MUX2 bit1]--Y1--+-------+--> C2\n```\n`1` בעמודה Y פירושו אחד קבוע בכל סיבית, כלומר המספר `1111` שהוא $-1$.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "מבנה: FA לכל סיבית ומרבבים בכניסות",
+     "points": 4
+    },
+    {
+     "text": "טבלת X, Y, Cin",
+     "points": 6
+    },
+    {
+     "text": "שרשור הנשא והסבר",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לשכוח ש-Cin קיים רק בסיבית 0.",
+    "בחיסור לשכוח את ה-`+1` של המשלים ל-2."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה מזינים ל-Y ול-Cin כדי לקבל $A - B$?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "Y = not B, Cin = 1"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "Y = B, Cin = 1"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "Y = not B, Cin = 0"
+      }
+     ],
+     "correctId": "a",
+     "explain": "$A + B' + 1$."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה ערך Y נותן $A - 1$ כאשר Cin = 0?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "אחדות בכל הסיביות"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "אפסים בכל הסיביות"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "B"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`1111` הוא $-1$ במשלים ל-2."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה אות בקרה אפשר לחבר ישירות ל-Cin?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "S0"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "S1"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "S2"
+      }
+     ],
+     "correctId": "a",
+     "explain": "עמודת Cin זהה לעמודת S0."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א"
+  },
+  {
+   "num": 3,
+   "kind": "computation",
+   "topic": "logic_circuits",
+   "points": 8,
+   "question": "בעזרת FLIP FLOP מסוג JK ושערים לוגיים תכנן/צייר מעגל המאפשר המרת נתונים בינאריים לפורמט NRZI (עבור USB). הסבר את הפתרון.",
+   "solution": "ב-NRZI של USB: סיבית נתון `0` הופכת את רמת הקו, סיבית `1` משאירה אותה. כלומר Q צריך להתחלף כשהנתון `0`.\nמחברים את ה-JK כדלג D ($J = D$, $K = \\overline{D}$) ומזינים:\n$$D = data \\oplus \\overline{Q}$$\n```\ndata ---->\\\n          XOR ---+--------> J |JK| Q --+--> NRZI\nnot Q --->/      |             |  |    |\n                 +--> NOT ---> K |  |    |\nclock -----------------------> CK|  | not Q (back to XOR)\n```\n- `data = 1`: $D = Q$, הקו לא משתנה.\n- `data = 0`: $D = \\overline{Q}$, הקו מתהפך.\nמתחילים עם $Q = 1$ (מצב מנוחה), ונתון נכנס בקצב השעון.\nהערה: פתרון פשוט יותר ושקול: $J = K = \\overline{data}$. ב-USB מלא נדרשת גם הוספת `0` אחרי שש אחדות (bit stuffing).",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "כלל NRZI: 0 מתהפך, 1 נשאר",
+     "points": 3
+    },
+    {
+     "text": "כניסות J ו-K נכונות",
+     "points": 3
+    },
+    {
+     "text": "הסבר ושעון",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לחבר $J = K = data$: אז דווקא `1` הופך את הקו.",
+    "לשכוח שהמצב ההתחלתי הוא `1`."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מתי רמת הקו מתהפכת ב-NRZI של USB?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "כשסיבית הנתון היא `0`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כשסיבית הנתון היא `1`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "בכל מחזור שעון"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`0` מתחלף, `1` נשאר."
+    },
+    {
+     "type": "choice",
+     "prompt": "איזה חיבור של J ו-K מממש זאת ישירות?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$J = K = \\overline{data}$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$J = K = data$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$J = data$, $K = \\overline{data}$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "$J = K = 1$ הופך, $J = K = 0$ שומר."
+    },
+    {
+     "type": "choice",
+     "prompt": "קו במנוחה `1`, והנתונים `0` ואז `1` ואז `0`. מהי הסדרה היוצאת?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`001`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`101`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`010`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`110`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "מתהפך, נשאר, מתהפך."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב"
+  },
+  {
+   "num": 4,
+   "kind": "code",
+   "topic": "microprog",
+   "points": 15,
+   "question": "עבור המחשב מסוג MICROPROGRAMMED כתוב מיקרו-תוכנית סימבולית כדי להוסיף את ההוראה ROLM (ROTATE **LEFT** MEMORY 1 BIT) עם OPCODE 1100:\n```\nSymbol  Opcode  Symbolic Function\nROLM    1100    M[EA] <- ROLM M[EA]\n\nM[EA]     after rotate\n01010101  10101010\n11010100  10101001\n```",
+   "solution": "הפתרון הרשמי עם תיקון: בשורה `DRTAC S JMP PLUS` התנאי S בודק את AC **לפני** הטעינה (ה-AC הישן של התוכנית), ולא את הנתון שנטען מהזיכרון: בשרטוטי הקורס AC ו-CAR נטענים באותה פעימת שעון. לכן הטעינה והבדיקה הופרדו לשתי מיקרו-הוראות.\n```\nORG 48\nROLM: NOP    I  CALL INDRCT\n      READ   U  JMP NEXT     / DR <- M[EA]\n      DRTAC  U  JMP TEST     / AC <- DR\nORG 70\nTEST: NOP    S  JMP PLUS     / MSB of the data = 1\n      SHL    U  JMP MEM\nPLUS: SHL    U  JMP NEXT\n      INCAC  U  JMP NEXT     / carry the MSB into bit 0\nMEM:  ACTDR  U  JMP NEXT\n      WRITE  U  JMP FETCH\n```\nSHL מכניסה `0` לסיבית הימנית. כאשר ה-MSB היה `1` מוסיפים INCAC, וכך הוא חוזר בסיבית 0.\nהערה: הפתרון הרשמי מניח שהתנאי נבדק אחרי ביצוע המיקרו-פעולה. תחת ההנחה הזו גם השורה `DRTAC S JMP PLUS` עובדת, והתוכנית שכאן נכונה בשני המקרים. הדוגמאות בשאלה הן ברוחב 8 סיביות, אבל האוגר הוא של 16 סיביות. AC נדרס במהלך הביצוע.",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "indirect וקריאת הנתון",
+     "points": 3
+    },
+    {
+     "text": "בדיקת ה-MSB של הנתון",
+     "points": 5
+    },
+    {
+     "text": "הזזה והחזרת הסיבית",
+     "points": 4
+    },
+    {
+     "text": "כתיבה וחזרה ל-FETCH",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לבדוק את S באותה מיקרו-הוראה של DRTAC: נבדק ה-AC הקודם.",
+    "להסתפק ב-SHL: זו הזזה ולא סיבוב."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "לפי שרטוטי הקורס (AC ו-CAR נטענים באותה פעימה), מדוע לא בודקים את S באותה שורה של DRTAC?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "התנאי נדגם מה-AC שלפני הטעינה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "DRTAC ו-S שייכים לאותו שדה"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "S בודק את DR ולא את AC"
+      }
+     ],
+     "correctId": "a",
+     "explain": "העדכון והקפיצה קורים באותה פעימת שעון."
+    },
+    {
+     "type": "choice",
+     "prompt": "כשה-MSB הוא `1`, מה משלים את הסיבוב אחרי SHL?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "INCAC"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "COM"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "SHR"
+      }
+     ],
+     "correctId": "a",
+     "explain": "סיבית 0 ריקה, והוספת 1 ממלאת אותה."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את ענף ה-MSB השווה ל-1.",
+     "lines": [
+      "DRTAC",
+      "NOP S",
+      "SHL",
+      "INCAC",
+      "ACTDR",
+      "WRITE"
+     ],
+     "explain": "טעינה, בדיקה, סיבוב, כתיבה.",
+     "code": true
+    }
+   ],
+   "stepsSource": "ai-verified"
+  },
+  {
+   "num": 5,
+   "kind": "computation",
+   "topic": "cache",
+   "points": 18,
+   "question": "הנח שלמחשב יש DATA CACHE מסוג 4 WAYS SET ASSOCIATIVE MAPPED עם LRU REPLACEMENT הכולל סה\"כ 512 בתים מחולקים ל-8 BLOCKs.\n- חשב את גודל ה-TAG (הנח שלמחשב יש 32 סיביות כתובת).\n- תאר את התוכן של ה-CACHE אחרי מילוי ה-BLOCK הראשון. ציין איזה מידע קיים ב-CACHE בנוסף לנתונים מזיכרון.\n- חשב את ה-HIT RATE **בביצוע הלולאה להצגת התוצאות בלבד**, כאשר:\n  - כתובת התחלתית של המערך DIF (כלומר `divcd`) היא `20255050H`.\n  - כל נתון `divcd[i]` הוא מסוג REAL SINGLE PRECISION (32 סיביות).\n  - לפני ביצוע הלולאה הנ\"ל אין נתונים מסוג `divcd[i]` ב-CACHE.",
+   "solution": "**TAG:** גודל בלוק $512/8 = 64$ בתים, ולכן $6$ סיביות היסט. $8/4 = 2$ קבוצות, סיבית אינדקס אחת. $TAG = 32 - 1 - 6 = 25$.\n**מילוי הבלוק הראשון:** `divcd[0]` בכתובת `20255050` נמצא בבלוק `20255040-2025507F`, קבוצה 1 (סיבית 6 היא `1`). הוא נטען לבלוק 4, ומכיל `divcd[0..11]` (ו-16 הבתים שלפני תחילת המערך).\n```\nset  block  valid  tag      data                       LRU\n1    4      1      0404AA0  20255040-2025507F          0\n```\nבנוסף לנתונים נשמרים ב-CACHE: סיבית valid, ה-TAG ומונה LRU (וסיבית dirty במדיניות write back).\n**HIT RATE:** בבלוק הראשון $12$ איברים, אחריו $5$ בלוקים מלאים של $16$, ובבלוק האחרון $8$. בסך הכל $7$ החטאות:\n$$HitRate = \\frac{11 + 5 \\cdot 15 + 7}{100} = 93\\%$$\nהערה: בפתרון הרשמי הכתובות כתובות כ-`2015....` במקום `2025....`. זה משנה רק את ערך ה-TAG.",
+   "solutionSource": "official-pdf",
+   "official": true,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "גודל TAG",
+     "points": 5
+    },
+    {
+     "text": "תוכן הבלוק הראשון והמידע הנוסף",
+     "points": 6
+    },
+    {
+     "text": "HIT RATE",
+     "points": 7
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להתחיל את הבלוק ב-`divcd[0]`: הכתובת אינה מיושרת לבלוק של 64 בתים.",
+    "לחשב אינדקס לפי 8 בלוקים ולא לפי 2 קבוצות."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מהו גודל ה-TAG בסיביות?",
+     "answer": 25,
+     "tol": 0,
+     "explain": "$32-1-6$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה איברים של `divcd` נמצאים בבלוק הראשון?",
+     "answer": 12,
+     "tol": 0,
+     "explain": "$(64-16)/4$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה החטאות יש בלולאת ההדפסה?",
+     "answer": 7,
+     "tol": 0,
+     "explain": "בלוק חלקי, 5 מלאים ועוד אחרון."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו ה-HIT RATE באחוזים?",
+     "answer": 93,
+     "tol": 0,
+     "explain": "$93/100$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "א",
+   "contextId": "c5"
+  },
+  {
+   "num": 5,
+   "kind": "code",
+   "topic": "parallel",
+   "points": 7,
+   "question": "הסבר איך ניתן לשפר זמן ביצוע קטע התכנית הנ\"ל בעזרת PARALLEL COMPUTING.",
+   "solution": "הפתרון הרשמי עם תיקון: בפתרון הרשמי `sumb` מתעדכן לפני `sumab` ו-`difab`, ולולאת ה-float רצה עם הערכים **הסופיים** של `sumc`, `sumd`. שני השינויים משנים את התוצאות.\nפירוק פונקציונלי (MIMD): יש שתי שרשראות בלתי תלויות, אחת על `a` ואחת על `b`. כל ליבה מריצה אחת מהן בסדר המקורי:\n```\n// core 1: uses a only\nfor (i=0; i<100; i++) {\n    suma += a[i];\n    sumab[i] = suma + sumb;\n    difab[i] = sumb - suma;\n    sumb += a[i]*i;\n}\n// core 2: uses b only\nfor (i=0; i<100; i++) {\n    sumc += b[i];\n    sumd += b[i]*i;\n    divcd[i] = sumc / (sumd + 1.1);\n    mulcd[i] = sumc * sumd;\n}\n// after core 2 has finished\nfor (i=0; i<100; i++)\n    cout << divcd[i];\n```\nבנוסף, בתוך כל ליבה אפשר לנצל pipeline ויחידות שלמים / floating point נפרדות (superscalar).",
+   "solutionSource": "solved",
+   "official": false,
+   "confidence": "high",
+   "rubric": [
+    {
+     "text": "זיהוי שתי קבוצות בלתי תלויות",
+     "points": 3
+    },
+    {
+     "text": "שמירה על סדר התלויות בכל קבוצה",
+     "points": 3
+    },
+    {
+     "text": "הדפסה אחרי החישוב",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להקדים את `sumb += a[i]*i` לפני `sumab[i]`.",
+    "לחשב את `divcd` אחרי שהלולאה שמחשבת את `sumc` כבר הסתיימה."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "איזו חלוקה לשתי ליבות שומרת על התוצאות?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "ליבה לחישובים על `a`, וליבה לחישובים על `b`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "ליבה לכל חישובי ה-int ואחריה ליבה לחישובי ה-float"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "ליבה לאיטרציות 0-49 וליבה לאיטרציות 50-99, בלי שינוי נוסף"
+      }
+     ],
+     "correctId": "a",
+     "explain": "`divcd` תלוי בערכי `sumc`, `sumd` של אותה איטרציה, והסכומים המצטברים תלויים באיטרציות קודמות."
+    },
+    {
+     "type": "findbug",
+     "prompt": "שורה אחת משנה את התוצאות. מצאו אותה.",
+     "lines": [
+      "suma += a[i];",
+      "sumab[i] = suma + sumb + a[i]*i;",
+      "difab[i] = sumb - suma;",
+      "sumb += a[i]*i;"
+     ],
+     "bugIndex": 1,
+     "explain": "`sumab[i]` משתמש ב-`sumb` שלפני העדכון.",
+     "code": true
+    },
+    {
+     "type": "choice",
+     "prompt": "מתי אפשר להתחיל את לולאת ההדפסה?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "אחרי שלולאת `divcd` הסתיימה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "לפני שמתחילים לחשב"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "במקביל לחישוב `sumc` הראשון, בלי סנכרון"
+      }
+     ],
+     "correctId": "a",
+     "explain": "היא קוראת את `divcd`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "part": "ב",
+   "contextId": "c5"
+  }
+ ]
+}

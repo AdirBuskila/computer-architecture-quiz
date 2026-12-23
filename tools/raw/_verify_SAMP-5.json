@@ -1,0 +1,110 @@
+{
+ "examCode": "SAMP-5",
+ "answers": {
+  "1": {
+   "answer": "1001110 (positions order 0111001)",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "wrong pitfall (word is a palindrome); prompt names direction",
+   "fixed": "wrong pitfall (word is a palindrome); prompt names direction"
+  },
+  "2a": {
+   "answer": "BE6,7,0,1; misaligned",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "2b": {
+   "answer": "tag 25; no dirty",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3a": {
+   "answer": "Cin=S0, inputs as table",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "3b": {
+   "answer": "shift",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "4a": {
+   "answer": "32-bit add, 868EA690",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "distractor 'reset E' was a true effect of CIL, replaced",
+   "fixed": "distractor 'reset E' was a true effect of CIL, replaced"
+  },
+  "4b": {
+   "answer": "AC=868E PC=209",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  },
+  "4c": {
+   "answer": "46",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "steps": [
+    "agree",
+    "agree"
+   ],
+   "firstDivergence": "",
+   "fixed": ""
+  }
+ }
+}

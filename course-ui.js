@@ -92,16 +92,17 @@
     $("#crsMap").querySelectorAll(".crs-lvl").forEach(b => b.onclick = () => openLesson(LV.find(L => L.id === b.dataset.id)));
     const real = $("#crsOverall [data-act=real]"); if(real) real.onclick = realExam;
   }
-  function openMap(id){ if(id) C = course(id); cur = null; S = null; renderMap(); view("crsMapView"); }
+  function openMap(id){ if(window.navUrl){ const cid=id||((typeof C!=="undefined"&&C)?C.id:null); if(cid) navUrl({course:cid, level:null}); } if(id) C = course(id); cur = null; S = null; renderMap(); view("crsMapView"); }
 
   /* ---------- lesson ---------- */
   const nReal = L => L.questions.filter(q => q.bankId).length;
-  function openLesson(L){
+  function openLesson(L){ if(window.navUrl){ const cid=(typeof C!=="undefined"&&C)?C.id:null; if(cid&&L) navUrl({course:cid, level:L.id}); }
     cur = L; S = null;
     $("#crsLesson").innerHTML =
       `<div class="q-head"><span class="chip">שלב ${L.order} מתוך ${C.levels.length}</span>` +
       `<span class="chip soft">${L.questions.length} שאלות${nReal(L) ? ` · ${nReal(L)} מהמבחנים` : ""}</span></div>` +
       `<h2 class="learn-h">${esc(L.icon || "")} ${titleH(L)}</h2><p class="sub crs-goal">${goalH(L)}</p>` +
+      (window.VIDEO_UI ? window.VIDEO_UI.lessonButtons(L.id, C.id) : "") +   // video-ui.js: "▶ צפו בסרטון של השלב"
       `<div class="lesson-body">${lessonHtml(L)}</div>` +
       (NOTE[L.source] ? `<div class="crs-note">${NOTE[L.source]}</div>` : "");
     view("crsLessonView");
@@ -123,7 +124,7 @@
       return { key: q.id, bank: false, type: "mcq", q, recap: q.recapHtml || "" };
     }).filter(Boolean);
   }
-  function startLevel(L){
+  function startLevel(L){ if(window.navUrl){ const cid=(typeof C!=="undefined"&&C)?C.id:null; if(cid&&L) navUrl({course:cid, level:L.id, play:true}); }
     cur = L;
     S = { L, items: items(L), i: 0, run: {} };
     if(!S.items.length) return openLesson(L);
@@ -140,8 +141,9 @@
     nb.classList.remove("hidden");
     nb.focus({ preventScroll: true });
   }
+  const simTry = q => APP.simTryHtml ? APP.simTryHtml(q.topic ? q : Object.assign({ topic: C.meta.topic }, q)) : "";   // "try it in the simulator" (sim.js)
   const solutionPanel = (q, open) => (q.solutionHtml || q.solution)
-    ? `<details class="panel crs-sol"${open ? " open" : ""}><summary><span class="sum-t">פתרון מלא</span></summary><div class="panel-body"><div class="solution-text">${isolate(q.solutionHtml || esc(q.solution))}</div>${srcNote(q)}</div></details>` : "";
+    ? `<details class="panel crs-sol"${open ? " open" : ""}><summary><span class="sum-t">פתרון מלא</span></summary><div class="panel-body"><div class="solution-text">${isolate(q.solutionHtml || esc(q.solution))}</div>${srcNote(q)}${simTry(q)}</div></details>` : "";
 
   function renderQuestion(){
     const it = S.items[S.i], q = it.q, n = S.items.length;
@@ -191,7 +193,7 @@
       fb.innerHTML = `<div class="verdict">${ok ? "✓ נכון" : "✗ לא נכון"}</div>` +
         (expl ? `<div class="expl">${expl}</div>` : `<div class="expl expl-none">אין הסבר במקור.</div>`) +
         (acc.length > 1 ? `<span class="accept-note">בשאלה זו התקבלה יותר מתשובה אחת כנכונה.</span>` : "") +
-        (it.bank ? srcNote(q) : "");
+        (it.bank ? srcNote(q) : "") + simTry(q);
       settle(it, ok);
     });
   }

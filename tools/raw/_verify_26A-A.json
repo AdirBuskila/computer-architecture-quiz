@@ -1,0 +1,130 @@
+{
+ "answers": {
+  "1a": {
+   "answer": "16 F8 FF FF 00 40 FD C4",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "1b": {
+   "answer": "S 11110000 11001010 00000010 FF FF F8 16 P",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "1c": {
+   "answer": "32 shifts, 5 ops",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2a": {
+   "answer": "official fails exactly on odd negative sums; CLE fixes all 21316 pairs",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "2b": {
+   "answer": "16 clocks per instruction, same results",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "3a": {
+   "answer": "0B, 0A",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "3b": {
+   "answer": "blocks 8,12,16 tag 082020 lru 0; 70/73",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "3c": {
+   "answer": "move lw cnt after la, add: 1 clock saved",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "FIXED: missing printed note with the chart format",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  },
+  "4a": {
+   "answer": "von Neumann no, Harvard yes",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree"
+   ]
+  },
+  "4b": {
+   "answer": "add 4; E/M; MIMD, MISD",
+   "confident": true,
+   "agrees": true,
+   "transcriptionIssues": "",
+   "firstDivergence": "",
+   "steps": [
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ]
+  }
+ }
+}

@@ -1,0 +1,597 @@
+{
+ "courseId": "cache",
+ "levels": [
+  {
+   "id": "C01",
+   "order": 1,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C01-Q1",
+     "question": "המעבד ביקש בית אחד ולא מצא אותו ב-Cache. מה מביאים מהזיכרון?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "את כל הבלוק שמכיל את הבית הזה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "רק את הבית שביקשו"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "את כל המערך שהבית שייך אליו"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "בלוק שמתחיל בדיוק בכתובת של הבית"
+      }
+     ]
+    },
+    {
+     "id": "C01-Q2",
+     "step": {
+      "type": "numeric",
+      "prompt": "היו 20 גישות לזיכרון, מתוכן 3 החטאות. מהו ה-HIT RATE באחוזים?"
+     }
+    },
+    {
+     "id": "C01-Q3",
+     "step": {
+      "type": "numeric",
+      "prompt": "זמן גישה בפגיעה הוא 1, זמן גישה בהחטאה הוא 15, וה-HIT RATE הוא 90%. מהו זמן הגישה הממוצע?"
+     }
+    },
+    {
+     "id": "C01-Q4",
+     "question": "לולאה קוראת את `a[0]`, אחר כך את `a[1]`, אחר כך את `a[2]`. איזו תכונה גורמת לכך שיהיו פגיעות?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לוקאליות בזמן: אותה כתובת נקראת שוב"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "לוקאליות במרחב: כתובות סמוכות נמצאות באותו בלוק"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "ה-Cache גדול יותר מהזיכרון הראשי"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "שיטת הכתיבה של ה-Cache"
+      }
+     ]
+    },
+    {
+     "id": "C01-Q5",
+     "step": {
+      "type": "numeric",
+      "prompt": "בלוק בגודל 16 בתים, ה-Cache ריק, והמערך של 8 איברים בגודל 4 בתים כל אחד מתחיל בתחילת בלוק. קוראים את כל האיברים לפי הסדר. מהו ה-HIT RATE באחוזים?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "order": 2,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C02-Q1",
+     "step": {
+      "type": "numeric",
+      "prompt": "Cache בגודל 1KB עם בלוקים של 16 בתים. כמה בלוקים יש בו?"
+     }
+    },
+    {
+     "id": "C02-Q2",
+     "step": {
+      "type": "numeric",
+      "prompt": "Cache בגודל 1KB, בלוקים של 16 בתים, 4-way. כמה sets יש?"
+     }
+    },
+    {
+     "id": "C02-Q3",
+     "step": {
+      "type": "numeric",
+      "prompt": "כתובת של 32 סיביות. Cache בגודל 2KB, בלוקים של 32 בתים, 2-way. כמה סיביות ל-TAG?"
+     }
+    },
+    {
+     "id": "C02-Q4",
+     "question": "כתובת של 32 סיביות. Cache בגודל 512 בתים, 32 בלוקים, 4-way. מה גודל ה-TAG?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "23 סיביות"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "28 סיביות"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "25 סיביות"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "29 סיביות"
+      }
+     ]
+    },
+    {
+     "id": "C02-Q5",
+     "step": {
+      "type": "numeric",
+      "prompt": "כתובת של 32 סיביות, Cache מסוג fully associative עם בלוקים של 16 בתים. כמה סיביות ל-TAG?"
+     }
+    },
+    {
+     "id": "C02-Q6",
+     "step": {
+      "type": "order",
+      "prompt": "סדרו את שלבי החישוב של גודל ה-TAG ב-cache מסוג N-way.",
+      "lines": [
+       "מחלקים את מספר הבלוקים ב-N ומקבלים את מספר ה-sets",
+       "לוקחים $\\log_2$ של מספר ה-sets ומקבלים את סיביות ה-set",
+       "מחסרים מ-32 את סיביות ה-set ואת סיביות ה-byte ומקבלים את ה-TAG",
+       "מחלקים את גודל ה-Cache בגודל הבלוק ומקבלים את מספר הבלוקים"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "order": 3,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C03-Q1",
+     "step": {
+      "type": "numeric",
+      "prompt": "Cache של 32 בלוקים בגודל 16 בתים, direct mapped. באיזה בלוק תשב הכתובת `4DA4H`?"
+     }
+    },
+    {
+     "id": "C03-Q2",
+     "step": {
+      "type": "numeric",
+      "prompt": "אותו Cache (32 בלוקים של 16 בתים), והפעם 4-way. לאיזה set שייכת הכתובת `4DA4H`?"
+     }
+    },
+    {
+     "id": "C03-Q3",
+     "step": {
+      "type": "numeric",
+      "prompt": "בהמשך (4-way, ה-Cache ריק): באיזה מספר בלוק ב-Cache תשב הכתובת `4DA4H`?"
+     }
+    },
+    {
+     "id": "C03-Q4",
+     "question": "Cache ריק של 32 בלוקים בגודל 16 בתים, 2-way. לאן נכנסת הכתובת `4E56H`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "set 5, block 5"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "set 6, block 12"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "set 5, block 20"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "set 5, block 10"
+      }
+     ]
+    },
+    {
+     "id": "C03-Q5",
+     "step": {
+      "type": "text",
+      "prompt": "Cache של 32 בלוקים בגודל 16 בתים, 4-way. מהו ה-TAG של הכתובת `4E56H`? כתבו בהקסה.",
+      "normalize": "lower"
+     }
+    },
+    {
+     "id": "C03-Q6",
+     "question": "Cache מסוג fully associative, ריק, בלוקים של 16 בתים. קוראים מהכתובת `4E56H`. מה יקרה?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "הנתון ייכנס לבלוק 0, עם TAG `4E5H`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "הנתון ייכנס לבלוק 5, עם TAG `4E5H`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "הנתון ייכנס לבלוק 0, עם TAG `4E56H`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "הנתון ייכנס לבלוק 6, עם TAG `4EH`"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "order": 4,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C04-Q1",
+     "question": "set מלא של 4 בלוקים עם המונים: A=2, B=0, C=3, D=1. מגיעה החטאה על בלוק חדש E. את מי מפנים?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "את B"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "את C"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "את A"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "את D"
+      }
+     ]
+    },
+    {
+     "id": "C04-Q2",
+     "question": "אותו set (A=2, B=0, C=3, D=1). E נכנס במקום C. מה המונים אחרי כן?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "A=2, B=0, E=0, D=1"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "A=2, B=0, E=3, D=1"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "A=3, B=1, E=0, D=2"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "A=1, B=3, E=0, D=2"
+      }
+     ]
+    },
+    {
+     "id": "C04-Q3",
+     "question": "שוב A=2, B=0, C=3, D=1, אבל הפעם קוראים את A (פגיעה). מה המונים אחרי כן?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "A=0, B=1, C=3, D=2"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "A=0, B=1, C=4, D=2"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "A=0, B=0, C=3, D=1"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "A=3, B=0, C=2, D=1"
+      }
+     ]
+    },
+    {
+     "id": "C04-Q4",
+     "step": {
+      "type": "numeric",
+      "prompt": "Cache fully associative של 4 בלוקים, ריק. ניגשים לבלוקים של הזיכרון לפי הסדר: `1, 2, 3, 4, 1, 5, 2`. כמה החטאות?"
+     }
+    },
+    {
+     "id": "C04-Q5",
+     "step": {
+      "type": "numeric",
+      "prompt": "Cache ריק של 8 בלוקים בגודל 8 בתים, 2-way (4 sets). קוראים מהכתובות (בהקסה) `00, 20, 00, 40, 20`. מהו ה-HIT RATE באחוזים?"
+     }
+    },
+    {
+     "id": "C04-Q6",
+     "step": {
+      "type": "order",
+      "prompt": "סדרו את מה שקורה בהחטאה כשה-set מלא (data cache בשיטת write back).",
+      "lines": [
+       "בוחרים לפינוי את הבלוק עם מונה ה-LRU הגדול ביותר",
+       "אם הבלוק שנבחר מסומן dirty, כותבים אותו לזיכרון",
+       "מביאים את הבלוק החדש מהזיכרון לאותו מקום ורושמים את ה-TAG שלו",
+       "מאפסים את המונה של החדש ומעלים ב-1 את השאר",
+       "משווים את ה-TAG של הכתובת לכל הבלוקים ב-set ואין התאמה"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "order": 5,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C05-Q1",
+     "step": {
+      "type": "text",
+      "prompt": "תוכנית של 9 הוראות מתחילה בכתובת `3008H`. הוראות 1 עד 3 לפני הלולאה, הוראות 4 עד 9 הן הלולאה, והיא מתבצעת 8 פעמים. מה הכתובת של הוראה מספר 5 (בהקסה)?",
+      "normalize": "lower"
+     }
+    },
+    {
+     "id": "C05-Q2",
+     "step": {
+      "type": "numeric",
+      "prompt": "אותה תוכנית (9 הוראות מכתובת `3008H`), בלוקים של 16 בתים. כמה בלוקים שונים של זיכרון היא תופסת?"
+     }
+    },
+    {
+     "id": "C05-Q3",
+     "question": "ה-Cache: 512 בתים, בלוקים של 16, 4-way, ריק. באיזה set ובלוק יושבות הוראות 7 עד 9 (הבלוק `3020H`)?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "set 2, block 2"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "set 1, block 4"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "set 2, block 8"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "set 0, block 2"
+      }
+     ]
+    },
+    {
+     "id": "C05-Q4",
+     "step": {
+      "type": "numeric",
+      "prompt": "כמה שליפות הוראה יש בסך הכל בתוכנית (3 לפני הלולאה, 6 בלולאה, 8 איטרציות)?"
+     }
+    },
+    {
+     "id": "C05-Q5",
+     "step": {
+      "type": "numeric",
+      "prompt": "מהו ה-HIT RATE של התוכנית הזו באחוזים? (ה-Cache ריק בהתחלה, עגלו לשתי ספרות אחרי הנקודה.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "order": 6,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C06-Q1",
+     "step": {
+      "type": "numeric",
+      "prompt": "`float a[60]` (4 בתים לאיבר) מתחיל בכתובת `1000H`. בלוקים של 32 בתים, ה-Cache ריק. קוראים את כל המערך פעם אחת. כמה החטאות?"
+     }
+    },
+    {
+     "id": "C06-Q2",
+     "step": {
+      "type": "numeric",
+      "prompt": "מהו ה-HIT RATE של הסריקה הזו (60 קריאות) באחוזים? עגלו לשתי ספרות."
+     }
+    },
+    {
+     "id": "C06-Q3",
+     "step": {
+      "type": "numeric",
+      "prompt": "`float x[40]` מתחיל בכתובת `2010H`, בלוקים של 64 בתים. כמה איברים נמצאים בבלוק הראשון?"
+     }
+    },
+    {
+     "id": "C06-Q4",
+     "step": {
+      "type": "numeric",
+      "prompt": "אותו מערך `x[40]` מ-`2010H`, בלוקים של 64. כמה החטאות בסריקה אחת (ה-Cache ריק)?"
+     }
+    },
+    {
+     "id": "C06-Q5",
+     "question": "`int a[20]` (4 בתים), מתחיל בתחילת בלוק, בלוקים של 16 בתים, ה-Cache ריק. הלולאה מבצעת לכל איבר `a[i] = a[i] + 1`. מה ה-HIT RATE?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "75%"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "87.5%"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "50%"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "12.5%"
+      }
+     ]
+    },
+    {
+     "id": "C06-Q6",
+     "step": {
+      "type": "numeric",
+      "prompt": "`float d[100]` מ-`20155020H`. Cache של 256 בתים, 8 בלוקים של 32 בתים, 2-way, ריק. אחרי קריאת כל המערך לפי הסדר, ב-set 1 יש שני בלוקים. מה האינדקס של האיבר הראשון בבלוק עם LRU=1?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "order": 7,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C07-Q1",
+     "question": "בשיטת write back, מתי נכתב לזיכרון בלוק שהשתנה?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "מיד עם כל כתיבה של המעבד"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "בקריאה הבאה מאותו בלוק"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כשמפנים אותו מה-Cache"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "אף פעם, הזיכרון לא מתעדכן"
+      }
+     ]
+    },
+    {
+     "id": "C07-Q2",
+     "step": {
+      "type": "numeric",
+      "prompt": "data cache בשיטת write through. המעבד כותב 10 פעמים לאותו בלוק. כמה כתיבות לזיכרון יהיו?"
+     }
+    },
+    {
+     "id": "C07-Q3",
+     "step": {
+      "type": "numeric",
+      "prompt": "data cache בשיטת write back, direct mapped, ריק. X ו-Y הם שני בלוקים של זיכרון שנופלים על אותו בלוק ב-Cache. מבצעים: כתיבה ל-X, קריאה מ-Y, קריאה מ-X. כמה פעמים נכתב בלוק לזיכרון?"
+     }
+    },
+    {
+     "id": "C07-Q4",
+     "question": "אילו נתונים נשמרים בכל בלוק (מלבד הנתונים עצמם) ב-data cache מסוג 4-way עם LRU ו-write back?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "TAG, Valid, מונה LRU של 2 סיביות, Dirty"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "TAG, Valid, מונה LRU של 4 סיביות, Dirty"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "TAG, Valid, מונה LRU של 2 סיביות"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "הכתובת המלאה, Valid, Dirty"
+      }
+     ]
+    },
+    {
+     "id": "C07-Q5",
+     "step": {
+      "type": "numeric",
+      "prompt": "data cache מסוג 8-way עם LRU ו-write back. כמה סיביות סטטוס יש בכל בלוק (בלי ה-TAG ובלי הנתונים)?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "order": 8,
+   "boss": true,
+   "questions": [
+    {
+     "id": "bank:15B-B-Q3b",
+     "bankId": "15B-B-Q3b"
+    },
+    {
+     "id": "bank:20A-A-Q3a",
+     "bankId": "20A-A-Q3a"
+    },
+    {
+     "id": "bank:15B-A-Q5a",
+     "bankId": "15B-A-Q5a"
+    },
+    {
+     "id": "bank:20B-A-Q4b",
+     "bankId": "20B-A-Q4b"
+    },
+    {
+     "id": "bank:26A-B-Q2a",
+     "bankId": "26A-B-Q2a"
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # STATUS - computer-architecture
 
-Resume here: phase 6 QA finished, phase 7 (ship) in progress.
+Resume here: live since 2026-12-23 at https://adirbuskila.github.io/computer-architecture-quiz/
 Engine: open. Exams 2015-2026, 180 minutes. The app has its own link and is not on the link-tree deck.
 
 - 25 sittings: 18 finals and 7 midterm / sample sets. 252 questions, 1 on hold (`docs/ASK_ADIR.md`).

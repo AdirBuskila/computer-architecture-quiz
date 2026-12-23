@@ -1,0 +1,110 @@
+{
+  "slug": "computer-architecture",
+  "titleHe": "מבוא לארכיטקטורת מחשבים",
+  "descriptionHe": "תרגול מבחנים - מבוא לארכיטקטורת מחשבים",
+  "accent": "#f59e0b",
+  "accent2": "#7c3aed",
+  "sourceFolder": "C:/Users/Adir/Desktop/BSC/../Rockey",
+  "topics": [
+    [
+      "number_rep",
+      "ייצוג מספרים ו-Endian"
+    ],
+    [
+      "floating_point",
+      "נקודה צפה IEEE-754"
+    ],
+    [
+      "error_codes",
+      "Hamming, Parity ו-CRC"
+    ],
+    [
+      "serial_comm",
+      "תקשורת טורית"
+    ],
+    [
+      "logic_circuits",
+      "מעגלים לוגיים"
+    ],
+    [
+      "alu_arith",
+      "ALU ואלגוריתם Booth"
+    ],
+    [
+      "basic_prog",
+      "תכנות המחשב הבסיסי"
+    ],
+    [
+      "basic_control",
+      "בקרה במחשב הבסיסי"
+    ],
+    [
+      "microprog",
+      "מחשב Microprogrammed"
+    ],
+    [
+      "mips_prog",
+      "תכנות MIPS"
+    ],
+    [
+      "pipeline",
+      "Pipeline"
+    ],
+    [
+      "cache",
+      "זיכרון מטמון"
+    ],
+    [
+      "memory_org",
+      "ארגון זיכרון"
+    ],
+    [
+      "io_interrupts",
+      "קלט/פלט, פסיקות ו-DMA"
+    ],
+    [
+      "parallel",
+      "מחשוב מקבילי"
+    ]
+  ],
+  "briefs": [],
+  "needHelp": [
+    {
+      "id": "numbers",
+      "title": "מספרים בזיכרון",
+      "icon": "🔢",
+      "topic": "floating_point",
+      "entry": "מתבלבלים בין Endian, משלים ל-2 ו-Float?"
+    },
+    {
+      "id": "serial",
+      "title": "תקשורת טורית",
+      "icon": "📡",
+      "topic": "serial_comm",
+      "entry": "לא בטוחים איך כותבים את סדרת הסיביות?"
+    },
+    {
+      "id": "basicprog",
+      "title": "תוכניות למחשב הבסיסי",
+      "icon": "🖥️",
+      "topic": "basic_prog",
+      "entry": "נתקעים בכתיבת תוכנית למחשב הבסיסי?"
+    },
+    {
+      "id": "cache",
+      "title": "זיכרון מטמון",
+      "icon": "🗄️",
+      "topic": "cache",
+      "entry": "לא יודעים איך למלא את טבלת ה-Cache?"
+    },
+    {
+      "id": "pipeline",
+      "title": "Pipeline של MIPS",
+      "icon": "⛓️",
+      "topic": "pipeline",
+      "entry": "לא רואים איפה נוצרות ההשהיות?"
+    }
+  ],
+  "storePrefix": "computer-architecture",
+  "includeDrafts": false
+}
